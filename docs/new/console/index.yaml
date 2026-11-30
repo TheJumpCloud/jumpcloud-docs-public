@@ -5155,7 +5155,8 @@ paths:
             Bad request. Including a read-only property from
             [Agent](#componentschemasagent) returns HTTP 400. When the
             organization has reached its agent limit, `status` is
-            `agentOrgCapExceeded`.
+            `agentOrgCapExceeded`. Validation codes include `invalidName`,
+            `invalidEmail` and `invalidDescription`.
           content:
             application/json:
               schema:
@@ -5230,9 +5231,9 @@ paths:
             Bad request — validation failure. The `status` field carries a stable
             machine code in lowerCamelCase (aligned with JSON field names);
             `message` describes the failure for humans. Common codes include
-            `nullName`, `invalidName`, `invalidEmail`, `invalidOwnerId`,
-            `invalidOwner`, `stateNotUpdatable`, `ownerIdClearForbidden`, and
-            `emptyPatch`.
+            `nullName`, `invalidName`, `invalidEmail`, `invalidDescription`,
+            `invalidOwnerId`, `invalidOwner`, `stateNotUpdatable`,
+            `ownerIdClearForbidden`, and `emptyPatch`.
             Including a read-only property from
             [Agent](#componentschemasagent) also returns HTTP 400.
           content:
@@ -5515,7 +5516,9 @@ paths:
         "400":
           description: |
             Bad request — validation failure. Common codes include
-            `invalidTokenEndpointAuthMethod` and `invalid json`.
+            `invalidTokenEndpointAuthMethod`, `invalidClientId` and `invalid json`.
+            A malformed agent ID or a blank client ID returns `invalid argument`
+            with no `status` code.
           content:
             application/json:
               schema:
@@ -5544,6 +5547,15 @@ paths:
       responses:
         "204":
           description: Credential deleted successfully. Already-issued gateway access tokens stay valid until they expire or are revoked.
+        "400":
+          description: |
+            Bad request. `status` is `invalidClientId` when the client ID holds
+            an ASCII control character or invalid UTF-8. A malformed agent ID or
+            a blank client ID returns `invalid argument` with no `status` code.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/api_v2.Error"
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":
@@ -54158,16 +54170,35 @@ components:
           type: string
           minLength: 1
           maxLength: 256
-          description: Agent name
+          description: |
+            Agent name. Leading and trailing whitespace is trimmed. Create and
+            update refuse a name that holds an ASCII control character (U+0000-U+001F,
+            U+007F) with 400 `invalidName`.
         description:
           type: string
           maxLength: 256
-          description: Free-text description of this agent
+          description: |
+            Free-text description of this agent. Leading and trailing whitespace
+            is trimmed. Create and update refuse a description that holds an ASCII
+            control character other than tab, line feed and carriage return
+            (U+0000-U+0008, U+000B, U+000C, U+000E-U+001F, U+007F) with 400
+            `invalidDescription`.
         email:
           type: string
           format: email
           maxLength: 256
-          description: Company email address for this agent
+          description: |
+            Company email address for this agent. Leading and trailing Unicode
+            whitespace (including non-ASCII spaces, NEL and line and paragraph
+            separators) is trimmed first. Create and update then refuse, with 400
+            `invalidEmail`, an email that holds control characters (ASCII and C1
+            controls), invisible or blank characters (zero-width and bidi format
+            characters, non-ASCII spaces, line and paragraph separators, fillers,
+            variation selectors, the braille blank) anywhere in the trimmed value,
+            including in a display name or comment. On create, a leading or
+            trailing line feed, carriage return, vertical tab or form feed is
+            refused with 400 `invalidEmail` rather than trimmed.
+            Non-ASCII letters and the ASCII space are allowed.
         ownerId:
           type: string
           nullable: true
@@ -54196,16 +54227,35 @@ components:
           type: string
           minLength: 1
           maxLength: 256
-          description: Agent name
+          description: |
+            Agent name. Leading and trailing whitespace is trimmed. Create and
+            update refuse a name that holds an ASCII control character (U+0000-U+001F,
+            U+007F) with 400 `invalidName`.
         email:
           type: string
           format: email
           maxLength: 256
-          description: Company email address for this agent
+          description: |
+            Company email address for this agent. Leading and trailing Unicode
+            whitespace (including non-ASCII spaces, NEL and line and paragraph
+            separators) is trimmed first. Create and update then refuse, with 400
+            `invalidEmail`, an email that holds control characters (ASCII and C1
+            controls), invisible or blank characters (zero-width and bidi format
+            characters, non-ASCII spaces, line and paragraph separators, fillers,
+            variation selectors, the braille blank) anywhere in the trimmed value,
+            including in a display name or comment. On create, a leading or
+            trailing line feed, carriage return, vertical tab or form feed is
+            refused with 400 `invalidEmail` rather than trimmed.
+            Non-ASCII letters and the ASCII space are allowed.
         description:
           type: string
           maxLength: 256
-          description: Free-text description of this agent
+          description: |
+            Free-text description of this agent. Leading and trailing whitespace
+            is trimmed. Create and update refuse a description that holds an ASCII
+            control character other than tab, line feed and carriage return
+            (U+0000-U+0008, U+000B, U+000C, U+000E-U+001F, U+007F) with 400
+            `invalidDescription`.
         ownerId:
           type: string
           minLength: 24
@@ -54233,16 +54283,35 @@ components:
           type: string
           minLength: 1
           maxLength: 256
-          description: Agent name
+          description: |
+            Agent name. Leading and trailing whitespace is trimmed. Create and
+            update refuse a name that holds an ASCII control character (U+0000-U+001F,
+            U+007F) with 400 `invalidName`.
         email:
           type: string
           format: email
           maxLength: 256
-          description: Company email address for this agent
+          description: |
+            Company email address for this agent. Leading and trailing Unicode
+            whitespace (including non-ASCII spaces, NEL and line and paragraph
+            separators) is trimmed first. Create and update then refuse, with 400
+            `invalidEmail`, an email that holds control characters (ASCII and C1
+            controls), invisible or blank characters (zero-width and bidi format
+            characters, non-ASCII spaces, line and paragraph separators, fillers,
+            variation selectors, the braille blank) anywhere in the trimmed value,
+            including in a display name or comment. On create, a leading or
+            trailing line feed, carriage return, vertical tab or form feed is
+            refused with 400 `invalidEmail` rather than trimmed.
+            Non-ASCII letters and the ASCII space are allowed.
         description:
           type: string
           maxLength: 256
-          description: Free-text description of this agent
+          description: |
+            Free-text description of this agent. Leading and trailing whitespace
+            is trimmed. Create and update refuse a description that holds an ASCII
+            control character other than tab, line feed and carriage return
+            (U+0000-U+0008, U+000B, U+000C, U+000E-U+001F, U+007F) with 400
+            `invalidDescription`.
         ownerId:
           type: string
           minLength: 24
@@ -76507,7 +76576,10 @@ components:
       name: client_id
       in: path
       required: true
-      description: Inbound OAuth credential's client ID.
+      description: |
+        Inbound OAuth credential's client ID. A client ID that holds an ASCII
+        control character (U+0000-U+001F, U+007F) or invalid UTF-8 is refused
+        with 400 `invalidClientId`; a well-formed unknown ID returns 404.
       schema:
         type: string
         minLength: 1
