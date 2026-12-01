@@ -89625,10 +89625,10 @@ components:
           type: string
           title: Not adding an instrumentation annotation since this could potentially contain sensitive info
         assignedLicenses:
-          type: string
+          type: integer
           format: int64
         availableLicenses:
-          type: string
+          type: integer
           format: int64
         details:
           type: string
@@ -89639,7 +89639,7 @@ components:
           items:
             $ref: '#/components/schemas/devices.SoftwareAppAppleVpp.DeviceFamily'
         totalLicenses:
-          type: string
+          type: integer
           format: int64
     devices.SoftwareAppAppleVpp.DeviceFamily:
       type: string
