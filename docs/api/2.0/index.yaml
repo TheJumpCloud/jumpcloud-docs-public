@@ -56679,8 +56679,9 @@ paths:
       parameters:
         - name: editionType
           description: |-
-            Deprecated and ignored. Product activation is reported by isPam and isPwm on the reply.
-            Kept for compatibility.
+            Product the caller asks about: "pam" or "pwm" (empty is treated as "pwm"). isPam, isPwm and
+            isExpired describe the tenant and do not depend on it. isTrial and subscriptionEndDateUtc are
+            only populated for "pam", so callers that omit it, such as Password Vault, see no change.
           in: query
           required: false
           schema:
@@ -68672,8 +68673,9 @@ paths:
       parameters:
         - name: editionType
           description: |-
-            Deprecated and ignored. Product activation is reported by isPam and isPwm on the reply.
-            Kept for compatibility.
+            Product the caller asks about: "pam" or "pwm" (empty is treated as "pwm"). isPam, isPwm and
+            isExpired describe the tenant and do not depend on it. isTrial and subscriptionEndDateUtc are
+            only populated for "pam", so callers that omit it, such as Password Vault, see no change.
           in: query
           required: false
           schema:
@@ -92369,7 +92371,11 @@ components:
         isPwm:
           type: boolean
           description: True when the organization has Password Vault activated.
+        isTrial:
+          type: boolean
         jumpcloudSsoApplicationId:
+          type: string
+        subscriptionEndDateUtc:
           type: string
         vaultoneConsoleUrl:
           type: string
