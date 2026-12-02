@@ -2527,7 +2527,7 @@ paths:
               examples:
                 - name: test radius
                   networkSourceIp: 0.0.0.0
-                  sharedSecret: example-secret-radius-password
+                  sharedSecret: secretradiuspassword
                   tagsNames:
                     - tag1
               properties:
@@ -2602,7 +2602,7 @@ paths:
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
               --header 'x-org-id: SOME_STRING_VALUE' \
-              --data '{"name":"test radius","networkSourceIp":"0.0.0.0","sharedSecret":"example-secret-radius-password","tagsNames":["tag1"]}'
+              --data '{"name":"test radius","networkSourceIp":"0.0.0.0","sharedSecret":"secretradiuspassword","tagsNames":["tag1"]}'
         - lang: Python
           source: |-
             import requests
@@ -2612,7 +2612,7 @@ paths:
             payload = {
                 "name": "test radius",
                 "networkSourceIp": "0.0.0.0",
-                "sharedSecret": "example-secret-radius-password",
+                "sharedSecret": "secretradiuspassword",
                 "tagsNames": ["tag1"]
             }
             headers = {
@@ -2630,7 +2630,7 @@ paths:
             $headers.Add("x-org-id", "SOME_STRING_VALUE")
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/radiusservers/{id}' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"name":"test radius","networkSourceIp":"0.0.0.0","sharedSecret":"example-secret-radius-password","tagsNames":["tag1"]}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/radiusservers/{id}' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"name":"test radius","networkSourceIp":"0.0.0.0","sharedSecret":"secretradiuspassword","tagsNames":["tag1"]}'
     delete:
       description: |-
         This endpoint allows you to delete RADIUS servers in your organization.

@@ -26389,7 +26389,7 @@ paths:
           x-examples:
             example-1:
               subdomain: mysyncrodomain
-              apiToken: 00000000-0000-0000-0000-000000000000
+              apiToken: c18d01e8-b531-45cb-bf33-cd3962ae0b94
           content:
             application/json:
               schema:
@@ -39771,7 +39771,7 @@ paths:
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
               --header 'x-org-id: SOME_STRING_VALUE' \
-              --data '{"auth":{"basic":{"password":"examplePassword123","username":"exampleUsername"},"oauth":{"code":"exampleOauthCode123"}},"name":"exampleName","reportUrl":"exampleReportUrl"}'
+              --data '{"auth":{"basic":{"password":"in tempor ipsum quis","username":"mollit ex"},"oauth":{"code":"non laborum dolore"}},"name":"dolore tempor","reportUrl":"est sit laboris"}'
         - lang: Python
           source: |-
             import requests
@@ -39781,13 +39781,13 @@ paths:
             payload = {
                 "auth": {
                     "basic": {
-                        "password": "examplePassword123",
-                        "username": "exampleUsername"
+                        "password": "in tempor ipsum quis",
+                        "username": "mollit ex"
                     },
-                    "oauth": {"code": "exampleOauthCode123"}
+                    "oauth": {"code": "non laborum dolore"}
                 },
-                "name": "exampleName",
-                "reportUrl": "exampleReportUrl"
+                "name": "dolore tempor",
+                "reportUrl": "est sit laboris"
             }
             headers = {
                 "x-org-id": "SOME_STRING_VALUE",
@@ -39804,7 +39804,7 @@ paths:
             $headers.Add("x-org-id", "SOME_STRING_VALUE")
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/workdays' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"auth":{"basic":{"password":"examplePassword123","username":"exampleUsername"},"oauth":{"code":"exampleOauthCode123"}},"name":"exampleName","reportUrl":"exampleReportUrl"}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/workdays' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"auth":{"basic":{"password":"in tempor ipsum quis","username":"mollit ex"},"oauth":{"code":"non laborum dolore"}},"name":"dolore tempor","reportUrl":"est sit laboris"}'
     x-functionalities-tags:
       - workday
   /workdays/{id}:
@@ -40094,7 +40094,7 @@ paths:
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
               --header 'x-org-id: SOME_STRING_VALUE' \
-              --data '{"auth":{"basic":{"password":"examplePassword123","username":"exampleUsername"},"oauth":{"code":"exampleOauthCode123"}}}'
+              --data '{"auth":{"basic":{"password":"mollit cillum","username":"veniam dolore"},"oauth":{"code":"minim ad ea dolor"}}}'
         - lang: Python
           source: |-
             import requests
@@ -40103,10 +40103,10 @@ paths:
 
             payload = {"auth": {
                     "basic": {
-                        "password": "examplePassword123",
-                        "username": "exampleUsername"
+                        "password": "mollit cillum",
+                        "username": "veniam dolore"
                     },
-                    "oauth": {"code": "exampleOauthCode123"}
+                    "oauth": {"code": "minim ad ea dolor"}
                 }}
             headers = {
                 "x-org-id": "SOME_STRING_VALUE",
@@ -40123,7 +40123,7 @@ paths:
             $headers.Add("x-org-id", "SOME_STRING_VALUE")
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/workdays/{workday_id}/auth' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"auth":{"basic":{"password":"examplePassword123","username":"exampleUsername"},"oauth":{"code":"exampleOauthCode123"}}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/workdays/{workday_id}/auth' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"auth":{"basic":{"password":"mollit cillum","username":"veniam dolore"},"oauth":{"code":"minim ad ea dolor"}}}'
     x-functionalities-tags:
       - workday
   /workdays/{workday_id}/import:
@@ -51491,17 +51491,14 @@ paths:
               --url https://console.jumpcloud.com/api/v2/reports/custom \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"associatedOrganizationObjectIds":["string"],"enterpriseManaged":true,"reportView":{"configuration":{"columnSettings":{"fixed":["string"]}},"description":"string","displayName":"string","id":"string","resources":["string"],"searchRequest":{"aggregations":[{"field":["string"],"function":"function_unknown","name":"string"}],"cacheToken":"string","fields":{"exclude":["string"],"include":["string"]},"filters":[{"field":"string","filters":[{}],"operation":"operation_unknown","query":{},"unit":"string","value":null}],"limit":0,"metadata":{"context":[{"key":"string","value":"string"}],"searchPurpose":"unspecified","source":"string"},"pagination":{"offset":0,"pageSize":0},"requestCache":true,"sort":[{"field":"string","order":"asc"}]},"updatedBySource":"unspecified"}}'
+              --data '{"reportView":{"configuration":{"columnSettings":{"fixed":["string"]}},"description":"string","displayName":"string","id":"string","resources":["string"],"searchRequest":{"aggregations":[{"field":["string"],"function":"function_unknown","name":"string"}],"cacheToken":"string","fields":{"exclude":["string"],"include":["string"]},"filters":[{"field":"string","filters":[{}],"operation":"operation_unknown","query":{},"unit":"string","value":null}],"limit":0,"metadata":{"context":[{"key":"string","value":"string"}],"searchPurpose":"unspecified","source":"string"},"pagination":{"offset":0,"pageSize":0},"requestCache":true,"sort":[{"field":"string","order":"asc"}]},"updatedBySource":"unspecified"}}'
         - lang: Python
           source: |-
             import requests
 
             url = "https://console.jumpcloud.com/api/v2/reports/custom"
 
-            payload = {
-                "associatedOrganizationObjectIds": ["string"],
-                "enterpriseManaged": True,
-                "reportView": {
+            payload = {"reportView": {
                     "configuration": {"columnSettings": {"fixed": ["string"]}},
                     "description": "string",
                     "displayName": "string",
@@ -51554,8 +51551,7 @@ paths:
                         ]
                     },
                     "updatedBySource": "unspecified"
-                }
-            }
+                }}
             headers = {
                 "x-api-key": "REPLACE_KEY_VALUE",
                 "content-type": "application/json"
@@ -51569,7 +51565,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/reports/custom' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"associatedOrganizationObjectIds":["string"],"enterpriseManaged":true,"reportView":{"configuration":{"columnSettings":{"fixed":["string"]}},"description":"string","displayName":"string","id":"string","resources":["string"],"searchRequest":{"aggregations":[{"field":["string"],"function":"function_unknown","name":"string"}],"cacheToken":"string","fields":{"exclude":["string"],"include":["string"]},"filters":[{"field":"string","filters":[{}],"operation":"operation_unknown","query":{},"unit":"string","value":null}],"limit":0,"metadata":{"context":[{"key":"string","value":"string"}],"searchPurpose":"unspecified","source":"string"},"pagination":{"offset":0,"pageSize":0},"requestCache":true,"sort":[{"field":"string","order":"asc"}]},"updatedBySource":"unspecified"}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/reports/custom' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"reportView":{"configuration":{"columnSettings":{"fixed":["string"]}},"description":"string","displayName":"string","id":"string","resources":["string"],"searchRequest":{"aggregations":[{"field":["string"],"function":"function_unknown","name":"string"}],"cacheToken":"string","fields":{"exclude":["string"],"include":["string"]},"filters":[{"field":"string","filters":[{}],"operation":"operation_unknown","query":{},"unit":"string","value":null}],"limit":0,"metadata":{"context":[{"key":"string","value":"string"}],"searchPurpose":"unspecified","source":"string"},"pagination":{"offset":0,"pageSize":0},"requestCache":true,"sort":[{"field":"string","order":"asc"}]},"updatedBySource":"unspecified"}}'
   /reports/custom/{objectId}:
     get:
       summary: Get a Custom Report
@@ -59351,16 +59347,14 @@ paths:
               --url https://console.jumpcloud.com/api/v2/reports/custom-reports \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"associatedOrganizationObjectIds":["string"],"customReport":{"columns":["string"],"description":"string","displayName":"string","filters":[{"field":"string","operation":"string","value":"string"}],"id":"string","primaryObject":"string","searchRequest":{"aggregations":[{"field":["string"],"function":"function_unknown","name":"string"}],"cacheToken":"string","fields":{"exclude":["string"],"include":["string"]},"filters":[{"field":"string","filters":[{}],"operation":"operation_unknown","query":{},"unit":"string","value":null}],"limit":0,"metadata":{"context":[{"key":"string","value":"string"}],"searchPurpose":"unspecified","source":"string"},"pagination":{"offset":0,"pageSize":0},"requestCache":true,"sort":[{"field":"string","order":"asc"}]},"secondaryObjects":["string"]},"enterpriseManaged":true}'
+              --data '{"customReport":{"columns":["string"],"description":"string","displayName":"string","filters":[{"field":"string","operation":"string","value":"string"}],"id":"string","primaryObject":"string","searchRequest":{"aggregations":[{"field":["string"],"function":"function_unknown","name":"string"}],"cacheToken":"string","fields":{"exclude":["string"],"include":["string"]},"filters":[{"field":"string","filters":[{}],"operation":"operation_unknown","query":{},"unit":"string","value":null}],"limit":0,"metadata":{"context":[{"key":"string","value":"string"}],"searchPurpose":"unspecified","source":"string"},"pagination":{"offset":0,"pageSize":0},"requestCache":true,"sort":[{"field":"string","order":"asc"}]},"secondaryObjects":["string"]}}'
         - lang: Python
           source: |-
             import requests
 
             url = "https://console.jumpcloud.com/api/v2/reports/custom-reports"
 
-            payload = {
-                "associatedOrganizationObjectIds": ["string"],
-                "customReport": {
+            payload = {"customReport": {
                     "columns": ["string"],
                     "description": "string",
                     "displayName": "string",
@@ -59420,9 +59414,7 @@ paths:
                         ]
                     },
                     "secondaryObjects": ["string"]
-                },
-                "enterpriseManaged": True
-            }
+                }}
             headers = {
                 "x-api-key": "REPLACE_KEY_VALUE",
                 "content-type": "application/json"
@@ -59436,7 +59428,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/reports/custom-reports' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"associatedOrganizationObjectIds":["string"],"customReport":{"columns":["string"],"description":"string","displayName":"string","filters":[{"field":"string","operation":"string","value":"string"}],"id":"string","primaryObject":"string","searchRequest":{"aggregations":[{"field":["string"],"function":"function_unknown","name":"string"}],"cacheToken":"string","fields":{"exclude":["string"],"include":["string"]},"filters":[{"field":"string","filters":[{}],"operation":"operation_unknown","query":{},"unit":"string","value":null}],"limit":0,"metadata":{"context":[{"key":"string","value":"string"}],"searchPurpose":"unspecified","source":"string"},"pagination":{"offset":0,"pageSize":0},"requestCache":true,"sort":[{"field":"string","order":"asc"}]},"secondaryObjects":["string"]},"enterpriseManaged":true}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/reports/custom-reports' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"customReport":{"columns":["string"],"description":"string","displayName":"string","filters":[{"field":"string","operation":"string","value":"string"}],"id":"string","primaryObject":"string","searchRequest":{"aggregations":[{"field":["string"],"function":"function_unknown","name":"string"}],"cacheToken":"string","fields":{"exclude":["string"],"include":["string"]},"filters":[{"field":"string","filters":[{}],"operation":"operation_unknown","query":{},"unit":"string","value":null}],"limit":0,"metadata":{"context":[{"key":"string","value":"string"}],"searchPurpose":"unspecified","source":"string"},"pagination":{"offset":0,"pageSize":0},"requestCache":true,"sort":[{"field":"string","order":"asc"}]},"secondaryObjects":["string"]}}'
   /reports/custom-reports/{customReportId}:
     get:
       summary: Get a Custom Report Builder report
@@ -82112,10 +82104,10 @@ components:
       examples:
         - auth:
             basic:
-              password: examplePassword123
-              username: exampleUsername
+              password: mollit cillum
+              username: veniam dolore
             oauth:
-              code: exampleOauthCode123
+              code: minim ad ea dolor
       title: Auth Input Object
       type: object
     bulk-scheduled-statechange-create:
@@ -86082,12 +86074,12 @@ components:
       examples:
         - auth:
             basic:
-              password: examplePassword123
-              username: exampleUsername
+              password: in tempor ipsum quis
+              username: mollit ex
             oauth:
-              code: exampleOauthCode123
-          name: exampleName
-          reportUrl: exampleReportUrl
+              code: non laborum dolore
+          name: dolore tempor
+          reportUrl: est sit laboris
       properties:
         auth:
           $ref: '#/components/schemas/auth-input'
@@ -89901,15 +89893,6 @@ components:
     jumpcloud.insights.CreateReportViewRequest:
       type: object
       properties:
-        associatedOrganizationObjectIds:
-          type: array
-          items:
-            type: string
-            format: byte
-          description: Organization object ids to associate when enterprise_managed is true
-        enterpriseManaged:
-          type: boolean
-          description: When true, create as a shared enterprise-managed report
         reportView:
           $ref: '#/components/schemas/jumpcloud.insights.ReportView'
     jumpcloud.insights.ListReportTemplatesResponse:
@@ -93257,17 +93240,8 @@ components:
     jumpcloud.insights.CreateCustomReportRequest:
       type: object
       properties:
-        associatedOrganizationObjectIds:
-          type: array
-          items:
-            type: string
-            format: byte
-          description: Organization object ids to associate when enterprise_managed is true
         customReport:
           $ref: '#/components/schemas/jumpcloud.insights.CustomReport'
-        enterpriseManaged:
-          type: boolean
-          description: When true, create as a shared enterprise-managed report
     jumpcloud.insights.CustomReport:
       type: object
       properties:
@@ -93359,13 +93333,6 @@ components:
       properties:
         customReport:
           $ref: '#/components/schemas/jumpcloud.insights.CustomReport'
-        managedBy:
-          type: string
-          description: Enterprise when provider-scoped; otherwise owner organization object id (hex) for org-local reports
-        organizationCount:
-          type: integer
-          format: int64
-          description: Number of organizations the saved report is scoped to
         reportType:
           type: string
           description: report_view or custom_report

@@ -1444,7 +1444,7 @@ paths:
               examples:
                 - name: test radius
                   networkSourceIp: 0.0.0.0
-                  sharedSecret: example-secret-radius-password
+                  sharedSecret: secretradiuspassword
                   tagsNames:
                     - tag1
               properties:
@@ -20545,7 +20545,7 @@ paths:
           x-examples:
             example-1:
               subdomain: mysyncrodomain
-              apiToken: 00000000-0000-0000-0000-000000000000
+              apiToken: c18d01e8-b531-45cb-bf33-cd3962ae0b94
           content:
             application/json:
               schema:
@@ -60583,10 +60583,10 @@ components:
       examples:
         - auth:
             basic:
-              password: examplePassword123
-              username: exampleUsername
+              password: mollit cillum
+              username: veniam dolore
             oauth:
-              code: exampleOauthCode123
+              code: minim ad ea dolor
       title: Auth Input Object
       type: object
     bulk-scheduled-statechange-create:
@@ -64512,12 +64512,12 @@ components:
       examples:
         - auth:
             basic:
-              password: examplePassword123
-              username: exampleUsername
+              password: in tempor ipsum quis
+              username: mollit ex
             oauth:
-              code: exampleOauthCode123
-          name: exampleName
-          reportUrl: exampleReportUrl
+              code: non laborum dolore
+          name: dolore tempor
+          reportUrl: est sit laboris
       properties:
         auth:
           $ref: "#/components/schemas/auth-input"
@@ -68331,15 +68331,6 @@ components:
     jumpcloud.insights.CreateReportViewRequest:
       type: object
       properties:
-        associatedOrganizationObjectIds:
-          type: array
-          items:
-            type: string
-            format: byte
-          description: Organization object ids to associate when enterprise_managed is true
-        enterpriseManaged:
-          type: boolean
-          description: When true, create as a shared enterprise-managed report
         reportView:
           $ref: "#/components/schemas/jumpcloud.insights.ReportView"
     jumpcloud.insights.ListReportTemplatesResponse:
@@ -71687,17 +71678,8 @@ components:
     jumpcloud.insights.CreateCustomReportRequest:
       type: object
       properties:
-        associatedOrganizationObjectIds:
-          type: array
-          items:
-            type: string
-            format: byte
-          description: Organization object ids to associate when enterprise_managed is true
         customReport:
           $ref: "#/components/schemas/jumpcloud.insights.CustomReport"
-        enterpriseManaged:
-          type: boolean
-          description: When true, create as a shared enterprise-managed report
     jumpcloud.insights.CustomReport:
       type: object
       properties:
@@ -71789,13 +71771,6 @@ components:
       properties:
         customReport:
           $ref: "#/components/schemas/jumpcloud.insights.CustomReport"
-        managedBy:
-          type: string
-          description: Enterprise when provider-scoped; otherwise owner organization object id (hex) for org-local reports
-        organizationCount:
-          type: integer
-          format: int64
-          description: Number of organizations the saved report is scoped to
         reportType:
           type: string
           description: report_view or custom_report
