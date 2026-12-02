@@ -30,7 +30,7 @@ info:
     + __Aigw Events__: Logs activity related to aigw.
     + __AI Admin Events__: Logs activity related to ai-admin.
     + __ADBridge Events__: Logs activity related to adbridge.
-    + __Generic DI Events__: Logs activity related to generic di events
+    + __Generic DI Events__: Logs generic Directory Insights activity, including Access Certification, Access Posture, SIEM, Certificate Authority, and GCEP.
 
     ## Retrieving the MSP Admin API Key
 
@@ -146,7 +146,7 @@ info:
     + __aigw__: Logs activity related to aigw.
     + __ai_admin__: Logs activity related to ai-admin.
     + __adbridge_user__: Logs activity related to adbridge user link events.
-    + __generic_di__: Logs activity related to generic di events.
+    + __generic_di__: Logs generic Directory Insights activity, including Access Certification, Access Posture, SIEM, Certificate Authority, and GCEP.
 
     If you specify an invalid or unknown value for "service", the system responds with the list of supported values.
 
@@ -1303,6 +1303,9 @@ info:
      service                       | string            | generic-di                                                                                                                                                                        | JumpCloud service that generated the event.                                                                                           |
      organization                  | keyword           | 507f1f77bcf86cd799439011                                                                                                                                                          | Organization ID associated with the event.                                                                                            |
      provider                      | uuid              | 5c86b6cf9fdce00001d3800c                                                                                                                                                          | Provider organization ID, if applicable.                                                                                              |
+     campaign_id                   | string            | 607f1f77bcf86cd799439012                                                                                                                                                          | Access Certification campaign identifier. Present on campaign and run events.                                                         |
+     campaign_run_id               | string            | 707f1f77bcf86cd799439013                                                                                                                                                          | Access Certification campaign run identifier. Present on run, review, remediation, and audit events.                                  |
+     updated_fields                | array             | `["name", "review_duration_days"]`                                                                                                                                                | Flat list of changed attribute names on Access Certification campaign update (mirrors `changes.field`).                               |
      resource                      | object            | `{"id": "671766674dd4bd0001ec87e2", "type": "finding", "name": "Default", "detection_type": "user_dormant", "source": "jc", "entity_type": "identity", "entity_subtype": "human", "entity_id": "user-1", "scope": "identity", "severity": "medium"}` | Resource acted upon. Access Posture findings add detection_type, source, entity_type, entity_subtype, entity_id, scope, and severity. |
      changes                       | Nested objects    | `[{"field": "state", "from": "ACTIVATED", "to": "SUSPENDED"}]`                                                                                                                    | Array of changes made to the resource, if applicable.                                                                                 |
      initiated_by                  | object            | `{"id": "60d4d8f72c6b9226e875781a", "type": "admin", "email": "admin@example.com", "name": "Admin User", "username": "admin"}`                                                    | Object that describes who or what initiated the event.                                                                                |
@@ -1955,6 +1958,21 @@ info:
 
      Event                                                 | Description                                                              |
      ----------------------------------------------------- | ------------------------------------------------------------------------ |
+     access_certification_campaign_created                 | A new access certification campaign was created.                         |
+     access_certification_campaign_updated                 | An access certification campaign was updated.                            |
+     access_certification_campaign_deleted                 | An access certification campaign was deleted.                            |
+     access_certification_campaign_started                 | A campaign run moved to active review.                                   |
+     access_certification_campaign_ended_early             | A campaign run was closed before the scheduled review end.               |
+     access_certification_campaign_extended                | A campaign run review deadline was extended.                             |
+     access_certification_campaign_completed               | A campaign run completed review and moved to remediation or closed.      |
+     access_certification_review_item_assigned             | A review item was assigned or reassigned to a reviewer.                  |
+     access_certification_review_decision_submitted        | A reviewer submitted a keep, revoke, or override decision.               |
+     access_certification_review_reminder                  | A review reminder was sent to a reviewer.                                |
+     access_certification_review_phase_completed           | A campaign review phase completed for a stage.                           |
+     access_certification_remediation_action_executed      | A remediation action was executed for one user identity.                 |
+     access_certification_remediation_completed            | Campaign-level remediation reached a terminal status.                    |
+     access_certification_settings_updated                 | Org access certification settings were updated.                          |
+     access_certification_audit_report_accessed            | Presigned audit export download URLs were issued for a campaign run.     |
      risk_event_created                                    | A new access risk event is created.                                      |
      risk_event_resolved                                   | An access risk event is resolved by an administrator.                    |
      risk_events_bulk_resolved                             | Access risk events are bulk-resolved or bulk-dismissed by an administrator. |
