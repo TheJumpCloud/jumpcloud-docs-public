@@ -52991,7 +52991,6 @@ components:
       description: Apply one decision (and optional justification) to many review items
       required:
         - reviewItemIds
-        - decision
       properties:
         reviewItemIds:
           type: array
@@ -53026,6 +53025,7 @@ components:
                 enum:
                   - success
                   - error
+                  - skipped
               response:
                 $ref: '#/components/schemas/jumpcloud.http.accesscertification.RecordDecisionResponse'
               error:
@@ -53106,6 +53106,12 @@ components:
           $ref: '#/components/schemas/jumpcloud.http.accesscertification.RemediationPolicy'
         notificationPreferences:
           $ref: '#/components/schemas/jumpcloud.http.accesscertification.CampaignNotificationPreferences'
+        smartSuggestions:
+          $ref: '#/components/schemas/jumpcloud.http.accesscertification.CampaignSmartSuggestionsConfig'
+    jumpcloud.http.accesscertification.CampaignSmartSuggestionsConfig:
+      type: object
+      description: Per-campaign smart suggestion settings (wizard Step 3)
+      properties: {}
     jumpcloud.http.accesscertification.CampaignNotificationPlatform:
       type: object
       description: Notification platform configuration for a campaign (email, Slack, or webhook)
@@ -53707,7 +53713,7 @@ components:
       type: object
       description: |-
         Access certification settings for your organization. Controls whether the feature is enabled,
-        AI suggestions, and default notification platform configuration.
+        smart suggestions, and default notification platform configuration.
       required:
         - featureEnabled
         - platforms
@@ -54057,7 +54063,10 @@ components:
         lastAccessedAt:
           type: string
           format: date-time
-          description: SSO last login from search-api authentication.last_login (application scope; frozen at activate; display only)
+          description: >-
+            Last SSO login to the campaign application from search-api
+            di_events_last_sso_auth_flattened.timestamp (application scope; frozen at
+            activate; display only). Omitted when no SSO login exists for that app.
     jumpcloud.http.accesscertification.ScheduleConfig:
       type: object
       description: Campaign schedule — one-time or recurring, start date, and review duration

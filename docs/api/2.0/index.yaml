@@ -682,7 +682,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/access-certification/campaigns \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"status":"scheduled","config":{"name":"string","description":"string","enabled":true,"scope":{"scopeType":"application","applicationId":"string","userGroupId":"string"},"schedule":{"frequency":"one_time","cadence":"monthly","reviewStartAt":"2019-08-24T14:15:22Z","reviewDurationDays":1},"reviewerChain":{"stages":[{"stageIndex":1,"reviewerType":"administrator","fallbackApproverUserId":"string","resourceOwnerUserId":"string","reviewerUserGroupId":"string","allGroupMembersMustReview":false}],"completionMode":"any","responseWindowDaysPerReviewer":1,"requireJustification":true,"allowReassign":true},"remediationPolicy":{"onRevoke":"no_action","ifNoResponse":"no_action","remediationDelayDays":0,"remediationCustomAt":"2019-08-24T14:15:22Z"},"notificationPreferences":{"platforms":[{"type":"email","enabled":true,"channelIds":["string"]}]}}}'
+              --data '{"status":"scheduled","config":{"name":"string","description":"string","enabled":true,"scope":{"scopeType":"application","applicationId":"string","userGroupId":"string"},"schedule":{"frequency":"one_time","cadence":"monthly","reviewStartAt":"2019-08-24T14:15:22Z","reviewDurationDays":1},"reviewerChain":{"stages":[{"stageIndex":1,"reviewerType":"administrator","fallbackApproverUserId":"string","resourceOwnerUserId":"string","reviewerUserGroupId":"string","allGroupMembersMustReview":false}],"completionMode":"any","responseWindowDaysPerReviewer":1,"requireJustification":true,"allowReassign":true},"remediationPolicy":{"onRevoke":"no_action","ifNoResponse":"no_action","remediationDelayDays":0,"remediationCustomAt":"2019-08-24T14:15:22Z"},"notificationPreferences":{"platforms":[{"type":"email","enabled":true,"channelIds":["string"]}]},"smartSuggestions":{}}}'
         - lang: Python
           source: |-
             import requests
@@ -734,7 +734,8 @@ paths:
                                 "enabled": True,
                                 "channelIds": ["string"]
                             }
-                        ]}
+                        ]},
+                    "smartSuggestions": {}
                 }
             }
             headers = {
@@ -750,7 +751,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/access-certification/campaigns' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"status":"scheduled","config":{"name":"string","description":"string","enabled":true,"scope":{"scopeType":"application","applicationId":"string","userGroupId":"string"},"schedule":{"frequency":"one_time","cadence":"monthly","reviewStartAt":"2019-08-24T14:15:22Z","reviewDurationDays":1},"reviewerChain":{"stages":[{"stageIndex":1,"reviewerType":"administrator","fallbackApproverUserId":"string","resourceOwnerUserId":"string","reviewerUserGroupId":"string","allGroupMembersMustReview":false}],"completionMode":"any","responseWindowDaysPerReviewer":1,"requireJustification":true,"allowReassign":true},"remediationPolicy":{"onRevoke":"no_action","ifNoResponse":"no_action","remediationDelayDays":0,"remediationCustomAt":"2019-08-24T14:15:22Z"},"notificationPreferences":{"platforms":[{"type":"email","enabled":true,"channelIds":["string"]}]}}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/access-certification/campaigns' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"status":"scheduled","config":{"name":"string","description":"string","enabled":true,"scope":{"scopeType":"application","applicationId":"string","userGroupId":"string"},"schedule":{"frequency":"one_time","cadence":"monthly","reviewStartAt":"2019-08-24T14:15:22Z","reviewDurationDays":1},"reviewerChain":{"stages":[{"stageIndex":1,"reviewerType":"administrator","fallbackApproverUserId":"string","resourceOwnerUserId":"string","reviewerUserGroupId":"string","allGroupMembersMustReview":false}],"completionMode":"any","responseWindowDaysPerReviewer":1,"requireJustification":true,"allowReassign":true},"remediationPolicy":{"onRevoke":"no_action","ifNoResponse":"no_action","remediationDelayDays":0,"remediationCustomAt":"2019-08-24T14:15:22Z"},"notificationPreferences":{"platforms":[{"type":"email","enabled":true,"channelIds":["string"]}]},"smartSuggestions":{}}}'
   /access-certification/campaign-runs:
     get:
       tags:
@@ -1648,7 +1649,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/access-certification/campaigns/{campaignId} \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"status":"scheduled","config":{"name":"string","description":"string","enabled":true,"scope":{"scopeType":"application","applicationId":"string","userGroupId":"string"},"schedule":{"frequency":"one_time","cadence":"monthly","reviewStartAt":"2019-08-24T14:15:22Z","reviewDurationDays":1},"reviewerChain":{"stages":[{"stageIndex":1,"reviewerType":"administrator","fallbackApproverUserId":"string","resourceOwnerUserId":"string","reviewerUserGroupId":"string","allGroupMembersMustReview":false}],"completionMode":"any","responseWindowDaysPerReviewer":1,"requireJustification":true,"allowReassign":true},"remediationPolicy":{"onRevoke":"no_action","ifNoResponse":"no_action","remediationDelayDays":0,"remediationCustomAt":"2019-08-24T14:15:22Z"},"notificationPreferences":{"platforms":[{"type":"email","enabled":true,"channelIds":["string"]}]}}}'
+              --data '{"status":"scheduled","config":{"name":"string","description":"string","enabled":true,"scope":{"scopeType":"application","applicationId":"string","userGroupId":"string"},"schedule":{"frequency":"one_time","cadence":"monthly","reviewStartAt":"2019-08-24T14:15:22Z","reviewDurationDays":1},"reviewerChain":{"stages":[{"stageIndex":1,"reviewerType":"administrator","fallbackApproverUserId":"string","resourceOwnerUserId":"string","reviewerUserGroupId":"string","allGroupMembersMustReview":false}],"completionMode":"any","responseWindowDaysPerReviewer":1,"requireJustification":true,"allowReassign":true},"remediationPolicy":{"onRevoke":"no_action","ifNoResponse":"no_action","remediationDelayDays":0,"remediationCustomAt":"2019-08-24T14:15:22Z"},"notificationPreferences":{"platforms":[{"type":"email","enabled":true,"channelIds":["string"]}]},"smartSuggestions":{}}}'
         - lang: Python
           source: |-
             import requests
@@ -1700,7 +1701,8 @@ paths:
                                 "enabled": True,
                                 "channelIds": ["string"]
                             }
-                        ]}
+                        ]},
+                    "smartSuggestions": {}
                 }
             }
             headers = {
@@ -1716,7 +1718,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/access-certification/campaigns/{campaignId}' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"status":"scheduled","config":{"name":"string","description":"string","enabled":true,"scope":{"scopeType":"application","applicationId":"string","userGroupId":"string"},"schedule":{"frequency":"one_time","cadence":"monthly","reviewStartAt":"2019-08-24T14:15:22Z","reviewDurationDays":1},"reviewerChain":{"stages":[{"stageIndex":1,"reviewerType":"administrator","fallbackApproverUserId":"string","resourceOwnerUserId":"string","reviewerUserGroupId":"string","allGroupMembersMustReview":false}],"completionMode":"any","responseWindowDaysPerReviewer":1,"requireJustification":true,"allowReassign":true},"remediationPolicy":{"onRevoke":"no_action","ifNoResponse":"no_action","remediationDelayDays":0,"remediationCustomAt":"2019-08-24T14:15:22Z"},"notificationPreferences":{"platforms":[{"type":"email","enabled":true,"channelIds":["string"]}]}}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/access-certification/campaigns/{campaignId}' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"status":"scheduled","config":{"name":"string","description":"string","enabled":true,"scope":{"scopeType":"application","applicationId":"string","userGroupId":"string"},"schedule":{"frequency":"one_time","cadence":"monthly","reviewStartAt":"2019-08-24T14:15:22Z","reviewDurationDays":1},"reviewerChain":{"stages":[{"stageIndex":1,"reviewerType":"administrator","fallbackApproverUserId":"string","resourceOwnerUserId":"string","reviewerUserGroupId":"string","allGroupMembersMustReview":false}],"completionMode":"any","responseWindowDaysPerReviewer":1,"requireJustification":true,"allowReassign":true},"remediationPolicy":{"onRevoke":"no_action","ifNoResponse":"no_action","remediationDelayDays":0,"remediationCustomAt":"2019-08-24T14:15:22Z"},"notificationPreferences":{"platforms":[{"type":"email","enabled":true,"channelIds":["string"]}]},"smartSuggestions":{}}}'
     delete:
       tags:
         - Access Certification
@@ -74409,7 +74411,6 @@ components:
       description: Apply one decision (and optional justification) to many review items
       required:
         - reviewItemIds
-        - decision
       properties:
         reviewItemIds:
           type: array
@@ -74444,6 +74445,7 @@ components:
                 enum:
                   - success
                   - error
+                  - skipped
               response:
                 $ref: '#/components/schemas/jumpcloud.http.accesscertification.RecordDecisionResponse'
               error:
@@ -74524,6 +74526,12 @@ components:
           $ref: '#/components/schemas/jumpcloud.http.accesscertification.RemediationPolicy'
         notificationPreferences:
           $ref: '#/components/schemas/jumpcloud.http.accesscertification.CampaignNotificationPreferences'
+        smartSuggestions:
+          $ref: '#/components/schemas/jumpcloud.http.accesscertification.CampaignSmartSuggestionsConfig'
+    jumpcloud.http.accesscertification.CampaignSmartSuggestionsConfig:
+      type: object
+      description: Per-campaign smart suggestion settings (wizard Step 3)
+      properties: {}
     jumpcloud.http.accesscertification.CampaignNotificationPlatform:
       type: object
       description: Notification platform configuration for a campaign (email, Slack, or webhook)
@@ -75124,7 +75132,7 @@ components:
       type: object
       description: |-
         Access certification settings for your organization. Controls whether the feature is enabled,
-        AI suggestions, and default notification platform configuration.
+        smart suggestions, and default notification platform configuration.
       required:
         - featureEnabled
         - platforms
@@ -75474,7 +75482,7 @@ components:
         lastAccessedAt:
           type: string
           format: date-time
-          description: SSO last login from search-api authentication.last_login (application scope; frozen at activate; display only)
+          description: Last SSO login to the campaign application from search-api di_events_last_sso_auth_flattened.timestamp (application scope; frozen at activate; display only). Omitted when no SSO login exists for that app.
     jumpcloud.http.accesscertification.ScheduleConfig:
       type: object
       description: Campaign schedule — one-time or recurring, start date, and review duration
