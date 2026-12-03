@@ -186,6 +186,11 @@
         rust: ['reqwest'],
         swift: ['nsurlsession'],
       },
+      authentication: {
+        securitySchemes: {
+          'x-api-key': { value: '{API_KEY}' },
+        },
+      },
       generateTagSlug: (tag) => String(tag?.name ?? tag ?? '').replace(/\s+/g, '-'),
       // Scalar defaults use {docSlug}/description/{heading-slug}, matching build_landing_heading_href().
       generateOperationSlug: (operation) => {
@@ -290,6 +295,14 @@
         .introduction-section .custom-scroll > .group:has(> span.rounded-lg.border),
         .introduction-section .custom-scroll > .group:has(> a[href]) {
           display: none !important;
+        }
+        /* Scalar masks auth values in code samples as "·····"; ours is a placeholder, so show it. */
+        .scalar-app .credential .credential-value {
+          color: inherit;
+          font-size: inherit;
+        }
+        .scalar-app .credential::after {
+          content: none;
         }
         .response-card .scalar-code-block pre {
           white-space: pre !important;
