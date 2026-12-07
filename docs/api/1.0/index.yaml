@@ -7396,6 +7396,24 @@ components:
               templatingRequired:
                 description: Whether this command requires templating before execution.
                 type: boolean
+              createdBy:
+                description: Email of the admin who created the command. Server-set; read-only.
+                type: string
+                readOnly: true
+              updatedBy:
+                description: Email of the admin who last updated the command. Server-set; read-only.
+                type: string
+                readOnly: true
+              createdAt:
+                description: ISO 8601 timestamp of when the command was created. Server-set; read-only.
+                type: string
+                format: date-time
+                readOnly: true
+              updatedAt:
+                description: ISO 8601 timestamp of when the command was last updated. Server-set; read-only.
+                type: string
+                format: date-time
+                readOnly: true
               managedBy:
                 description: Command owner type (`enterprise` or `organization`).
                 type: string

@@ -58433,17 +58433,22 @@ paths:
 
               **Filter structure**: `<field>:<operator>:<value>`.
 
-              **field** = A supported collection field name (camelCase): identityObjectId, identityType, identityIdentifier, actorType, score, occurrenceCount, level, resolutionStatus, resolutionState, firstOccurrenceAt, lastOccurrenceAt, loginResource, loginStatus, countryCode, city, riskFactorCode.
+              **field** = A supported collection field name (camelCase): identityObjectId, identityType, identityIdentifier, actorType, interactionType, score, occurrenceCount, level, resolutionStatus, resolutionState, firstOccurrenceAt, lastOccurrenceAt, loginResource, loginStatus, countryCode, city, riskFactorCode.
 
-              **operator** =  Supported operators are: eq, ne, gt, ge, lt, le, search, in. For **actorType**, supported operators are **eq** and **in** only.
+              **operator** =  Supported operators are: eq, ne, gt, ge, lt, le, search, in. For **actorType** and **interactionType**, supported operators are **eq** and **in** only.
 
               **value** = Populate with the value you want to search for. Is case sensitive. Supports wild cards.
+
+              **loginResource** values include TARGET_RESOURCE_TYPE_JUMPCLOUD_API (JumpCloud API) alongside User Portal, Admin Portal, Application, and Device.
 
               **Example** `GET /api/v2/identityrisk/events?filter=level:eq:RISK_LEVEL_MEDIUM`
               **Example for users** `GET /api/v2/identityrisk/events?filter=identityIdentifier:in:user1,user2`
               **Example for score** `GET /api/v2/identityrisk/events?filter=score:gt:50`
               **Example for actor type** `GET /api/v2/identityrisk/events?filter=actorType:eq:ACTOR_TYPE_HUMAN`
               **Example for actor types** `GET /api/v2/identityrisk/events?filter=actorType:in:ACTOR_TYPE_HUMAN,ACTOR_TYPE_ADMIN_API_KEY`
+              **Example for login resource** `GET /api/v2/identityrisk/events?filter=loginResource:eq:TARGET_RESOURCE_TYPE_JUMPCLOUD_API`
+              **Example for interaction type** `GET /api/v2/identityrisk/events?filter=interactionType:eq:INTERACTION_TYPE_AUTOMATED`
+              **Example for interaction types** `GET /api/v2/identityrisk/events?filter=interactionType:in:INTERACTION_TYPE_INTERACTIVE,INTERACTION_TYPE_AUTOMATED`
           in: query
           required: false
           explode: true
@@ -92896,6 +92901,8 @@ components:
           format: byte
         identityType:
           $ref: '#/components/schemas/jumpcloud.identity_risk.IdentityType'
+        interactionType:
+          $ref: '#/components/schemas/jumpcloud.identity_risk.InteractionType'
         lastOccurrenceAt:
           type:
             - string
@@ -93089,6 +93096,7 @@ components:
         - TARGET_RESOURCE_TYPE_ADMIN_PORTAL
         - TARGET_RESOURCE_TYPE_APPLICATION
         - TARGET_RESOURCE_TYPE_DEVICE
+        - TARGET_RESOURCE_TYPE_JUMPCLOUD_API
       default: TARGET_RESOURCE_TYPE_UNSPECIFIED
       description: TargetResourceType is the type of resource targeted by the event (e.g. Device for login_attempt).
     jumpcloud.healthmonitoring.PollRuleCondition:
@@ -97798,6 +97806,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/jumpcloud.privileged_access.CredentialLinkedResource'
+    jumpcloud.identity_risk.InteractionType:
+      type: string
+      enum:
+        - INTERACTION_TYPE_UNSPECIFIED
+        - INTERACTION_TYPE_INTERACTIVE
+        - INTERACTION_TYPE_AUTOMATED
+      default: INTERACTION_TYPE_UNSPECIFIED
+      description: InteractionType classifies whether activity was interactive (human-driven UI) vs automated (API/script).
   parameters:
     jumpcloud.http.accesscertification.limit:
       name: limit
