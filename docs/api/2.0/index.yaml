@@ -2471,7 +2471,9 @@ paths:
             [Agent](#componentschemasagent) returns HTTP 400. When the
             organization has reached its agent limit, `status` is
             `agentOrgCapExceeded`. Validation codes include `invalidName`,
-            `invalidEmail` and `invalidDescription`.
+            `invalidEmail` and `invalidDescription`. An email that is not a
+            valid address returns `invalidEmail` with the message "email is
+            not a valid address".
           content:
             application/json:
               schema:
@@ -2612,7 +2614,9 @@ paths:
             `message` describes the failure for humans. Common codes include
             `nullName`, `invalidName`, `invalidEmail`, `invalidDescription`,
             `invalidOwnerId`, `invalidOwner`, `stateNotUpdatable`,
-            `ownerIdClearForbidden`, and `emptyPatch`.
+            `ownerIdClearForbidden`, and `emptyPatch`. An email that is not a
+            valid address returns `invalidEmail` with the message "email is
+            not a valid address".
             Including a read-only property from
             [Agent](#componentschemasagent) also returns HTTP 400.
           content:
@@ -75659,10 +75663,17 @@ components:
             controls), invisible or blank characters (zero-width and bidi format
             characters, non-ASCII spaces, line and paragraph separators, fillers,
             variation selectors, the braille blank) anywhere in the trimmed value,
-            including in a display name or comment. On create, a leading or
-            trailing line feed, carriage return, vertical tab or form feed is
-            refused with 400 `invalidEmail` rather than trimmed.
-            Non-ASCII letters and the ASCII space are allowed.
+            including in a display name or comment. An empty or whitespace-only
+            email is refused with 400 `invalidEmail` and the message "email
+            cannot be empty or whitespace-only". The address (without a display
+            name or comment around it) must be a valid email address:
+            ASCII letters, digits and ``.!#$%&'*+/=?^_`{|}~-`` before `@`, and
+            dot-separated labels of ASCII letters, digits and hyphens after it,
+            with no hyphen at either end of a label. A local part that starts or
+            ends with a dot or holds `..` is refused, and a quoted local part is
+            accepted only when it reads the same unquoted (`"bot"@example.com`
+            is stored as `bot@example.com`). Any other address is refused with
+            400 `invalidEmail` and the message "email is not a valid address".
         ownerId:
           type: string
           nullable: true
@@ -75707,10 +75718,17 @@ components:
             controls), invisible or blank characters (zero-width and bidi format
             characters, non-ASCII spaces, line and paragraph separators, fillers,
             variation selectors, the braille blank) anywhere in the trimmed value,
-            including in a display name or comment. On create, a leading or
-            trailing line feed, carriage return, vertical tab or form feed is
-            refused with 400 `invalidEmail` rather than trimmed.
-            Non-ASCII letters and the ASCII space are allowed.
+            including in a display name or comment. An empty or whitespace-only
+            email is refused with 400 `invalidEmail` and the message "email
+            cannot be empty or whitespace-only". The address (without a display
+            name or comment around it) must be a valid email address:
+            ASCII letters, digits and ``.!#$%&'*+/=?^_`{|}~-`` before `@`, and
+            dot-separated labels of ASCII letters, digits and hyphens after it,
+            with no hyphen at either end of a label. A local part that starts or
+            ends with a dot or holds `..` is refused, and a quoted local part is
+            accepted only when it reads the same unquoted (`"bot"@example.com`
+            is stored as `bot@example.com`). Any other address is refused with
+            400 `invalidEmail` and the message "email is not a valid address".
         description:
           type: string
           maxLength: 256
@@ -75763,10 +75781,17 @@ components:
             controls), invisible or blank characters (zero-width and bidi format
             characters, non-ASCII spaces, line and paragraph separators, fillers,
             variation selectors, the braille blank) anywhere in the trimmed value,
-            including in a display name or comment. On create, a leading or
-            trailing line feed, carriage return, vertical tab or form feed is
-            refused with 400 `invalidEmail` rather than trimmed.
-            Non-ASCII letters and the ASCII space are allowed.
+            including in a display name or comment. An empty or whitespace-only
+            email is refused with 400 `invalidEmail` and the message "email
+            cannot be empty or whitespace-only". The address (without a display
+            name or comment around it) must be a valid email address:
+            ASCII letters, digits and ``.!#$%&'*+/=?^_`{|}~-`` before `@`, and
+            dot-separated labels of ASCII letters, digits and hyphens after it,
+            with no hyphen at either end of a label. A local part that starts or
+            ends with a dot or holds `..` is refused, and a quoted local part is
+            accepted only when it reads the same unquoted (`"bot"@example.com`
+            is stored as `bot@example.com`). Any other address is refused with
+            400 `invalidEmail` and the message "email is not a valid address".
         description:
           type: string
           maxLength: 256
@@ -97970,6 +97995,13 @@ components:
 
         Supported fields include `state`, `name`, and `email`. Supported
         operators include `eq`, `ne`, `search`, and `in`.
+
+        Surrounding whitespace is trimmed from each field, operator, value
+        and `in` element before the character check, so edge whitespace such
+        as a trailing tab is accepted. A clause whose field, operator, value
+        or `in` element still holds a control character (U+0000-U+001F,
+        U+007F) or invalid UTF-8 after trimming returns 400 with the message
+        "filter cannot contain control characters or invalid UTF-8".
 
         **EX:** `filter=state:eq:suspended`
 
