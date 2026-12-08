@@ -3292,10 +3292,13 @@ paths:
                   results:
                     - id: 6924631f16a853000117a678
                       value: In stock
+                      editable: true
                     - id: 6924631f16a853000117a679
                       value: Deployed
+                      editable: true
                     - id: 6924631f16a853000117a67a
                       value: Retired
+                      editable: true
                   totalCount: 3
           content:
             application/json:
@@ -3929,7 +3932,7 @@ paths:
     patch:
       tags:
         - Assets
-      summary: Batch update device assets
+      summary: Update device assets in batch
       description: Update multiple device assets with a single field value change
       operationId: batchUpdateDeviceAssets
       x-scopes:
@@ -4628,7 +4631,7 @@ paths:
     patch:
       tags:
         - Assets
-      summary: Batch update accessory assets
+      summary: Update accessory assets in batch
       description: Update multiple accessory assets with a single field value change
       operationId: batchUpdateAccessoryAssets
       x-scopes:
@@ -5215,7 +5218,7 @@ paths:
     patch:
       tags:
         - Assets
-      summary: Batch update location assets
+      summary: Update location assets in batch
       description: Update multiple location assets with a single field value change
       operationId: batchUpdateLocationAssets
       x-scopes:
@@ -76527,6 +76530,7 @@ components:
       required:
         - id
         - value
+        - editable
       properties:
         id:
           type: string
