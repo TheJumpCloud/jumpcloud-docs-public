@@ -65215,6 +65215,24 @@ components:
           type: array
           items:
             type: string
+    AuthnPolicyServiceAccountTarget:
+      title: AuthnPolicyServiceAccountTarget
+      type: object
+      description: Service Accounts this policy applies to. Valid only with type admin_portal and IP address conditions. exclusions is only allowed when all is true.
+      properties:
+        all:
+          type: boolean
+          description: When true the policy applies to every Service Account in the organization.
+        inclusions:
+          type: array
+          items:
+            type: string
+          description: Service Account object IDs. Required and non-empty when all is false.
+        exclusions:
+          type: array
+          items:
+            type: string
+          description: Service Account object IDs excluded from the policy. Only allowed when all is true.
     AuthnPolicySelfService:
       title: AuthnPolicySelfService
       type: object
@@ -65267,6 +65285,8 @@ components:
           $ref: "#/components/schemas/AuthnPolicyUserGroupTarget"
         users:
           $ref: "#/components/schemas/AuthnPolicyUserTarget"
+        serviceAccounts:
+          $ref: "#/components/schemas/AuthnPolicyServiceAccountTarget"
     AuthnPolicyType:
       title: AuthnPolicyType
       type: string

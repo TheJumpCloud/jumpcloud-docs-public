@@ -41037,7 +41037,7 @@ paths:
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
               --header 'x-org-id: SOME_STRING_VALUE' \
-              --data '{"name":"string","description":"string","disabled":true,"monitorOnly":true,"effect":{"action":"allow","obligations":{"mfa":{"required":true,"interval":{"preset":"string","custom":{"value":0,"unit":"string"}}},"userVerification":{"requirement":"none"},"mfaFactors":[{"type":"DURT"}]},"custom_error_message":{"message":"string","enabled":true,"primary_help":{"text":"string","url":"string"},"secondary_help":{"text":"string","url":"string"}},"self_service":{"email":true,"mfa":true}},"targets":{"excludedApplications":["string"],"resources":[{"type":"admin_portal","groups":["password_reset"],"id":"string"}],"userAttributes":{"exclusions":[{"field":"string","operator":"EQ","value":null}],"inclusions":[{"field":"string","operator":"EQ","value":null}]},"userGroups":{"inclusions":["string"],"exclusions":["string"]},"users":{"inclusions":["string"]}},"type":"user_portal","conditions":{}}'
+              --data '{"name":"string","description":"string","disabled":true,"monitorOnly":true,"effect":{"action":"allow","obligations":{"mfa":{"required":true,"interval":{"preset":"string","custom":{"value":0,"unit":"string"}}},"userVerification":{"requirement":"none"},"mfaFactors":[{"type":"DURT"}]},"custom_error_message":{"message":"string","enabled":true,"primary_help":{"text":"string","url":"string"},"secondary_help":{"text":"string","url":"string"}},"self_service":{"email":true,"mfa":true}},"targets":{"excludedApplications":["string"],"resources":[{"type":"admin_portal","groups":["password_reset"],"id":"string"}],"userAttributes":{"exclusions":[{"field":"string","operator":"EQ","value":null}],"inclusions":[{"field":"string","operator":"EQ","value":null}]},"userGroups":{"inclusions":["string"],"exclusions":["string"]},"users":{"inclusions":["string"]},"serviceAccounts":{"all":true,"inclusions":["string"],"exclusions":["string"]}},"type":"user_portal","conditions":{}}'
         - lang: Python
           source: |-
             import requests
@@ -41111,7 +41111,12 @@ paths:
                         "inclusions": ["string"],
                         "exclusions": ["string"]
                     },
-                    "users": {"inclusions": ["string"]}
+                    "users": {"inclusions": ["string"]},
+                    "serviceAccounts": {
+                        "all": True,
+                        "inclusions": ["string"],
+                        "exclusions": ["string"]
+                    }
                 },
                 "type": "user_portal",
                 "conditions": {}
@@ -41131,7 +41136,7 @@ paths:
             $headers.Add("x-org-id", "SOME_STRING_VALUE")
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/authn/policies' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"name":"string","description":"string","disabled":true,"monitorOnly":true,"effect":{"action":"allow","obligations":{"mfa":{"required":true,"interval":{"preset":"string","custom":{"value":0,"unit":"string"}}},"userVerification":{"requirement":"none"},"mfaFactors":[{"type":"DURT"}]},"custom_error_message":{"message":"string","enabled":true,"primary_help":{"text":"string","url":"string"},"secondary_help":{"text":"string","url":"string"}},"self_service":{"email":true,"mfa":true}},"targets":{"excludedApplications":["string"],"resources":[{"type":"admin_portal","groups":["password_reset"],"id":"string"}],"userAttributes":{"exclusions":[{"field":"string","operator":"EQ","value":null}],"inclusions":[{"field":"string","operator":"EQ","value":null}]},"userGroups":{"inclusions":["string"],"exclusions":["string"]},"users":{"inclusions":["string"]}},"type":"user_portal","conditions":{}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/authn/policies' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"name":"string","description":"string","disabled":true,"monitorOnly":true,"effect":{"action":"allow","obligations":{"mfa":{"required":true,"interval":{"preset":"string","custom":{"value":0,"unit":"string"}}},"userVerification":{"requirement":"none"},"mfaFactors":[{"type":"DURT"}]},"custom_error_message":{"message":"string","enabled":true,"primary_help":{"text":"string","url":"string"},"secondary_help":{"text":"string","url":"string"}},"self_service":{"email":true,"mfa":true}},"targets":{"excludedApplications":["string"],"resources":[{"type":"admin_portal","groups":["password_reset"],"id":"string"}],"userAttributes":{"exclusions":[{"field":"string","operator":"EQ","value":null}],"inclusions":[{"field":"string","operator":"EQ","value":null}]},"userGroups":{"inclusions":["string"],"exclusions":["string"]},"users":{"inclusions":["string"]},"serviceAccounts":{"all":true,"inclusions":["string"],"exclusions":["string"]}},"type":"user_portal","conditions":{}}'
     x-functionalities-tags:
       - policies
   /authn/policies/{id}:
@@ -41328,7 +41333,7 @@ paths:
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
               --header 'x-org-id: SOME_STRING_VALUE' \
-              --data '{"name":"string","description":"string","disabled":true,"monitorOnly":true,"effect":{"action":"allow","obligations":{"mfa":{"required":true,"interval":{"preset":"string","custom":{"value":0,"unit":"string"}}},"userVerification":{"requirement":"none"},"mfaFactors":[{"type":"DURT"}]},"custom_error_message":{"message":"string","enabled":true,"primary_help":{"text":"string","url":"string"},"secondary_help":{"text":"string","url":"string"}},"self_service":{"email":true,"mfa":true}},"targets":{"excludedApplications":["string"],"resources":[{"type":"admin_portal","groups":["password_reset"],"id":"string"}],"userAttributes":{"exclusions":[{"field":"string","operator":"EQ","value":null}],"inclusions":[{"field":"string","operator":"EQ","value":null}]},"userGroups":{"inclusions":["string"],"exclusions":["string"]},"users":{"inclusions":["string"]}},"type":"user_portal","conditions":{}}'
+              --data '{"name":"string","description":"string","disabled":true,"monitorOnly":true,"effect":{"action":"allow","obligations":{"mfa":{"required":true,"interval":{"preset":"string","custom":{"value":0,"unit":"string"}}},"userVerification":{"requirement":"none"},"mfaFactors":[{"type":"DURT"}]},"custom_error_message":{"message":"string","enabled":true,"primary_help":{"text":"string","url":"string"},"secondary_help":{"text":"string","url":"string"}},"self_service":{"email":true,"mfa":true}},"targets":{"excludedApplications":["string"],"resources":[{"type":"admin_portal","groups":["password_reset"],"id":"string"}],"userAttributes":{"exclusions":[{"field":"string","operator":"EQ","value":null}],"inclusions":[{"field":"string","operator":"EQ","value":null}]},"userGroups":{"inclusions":["string"],"exclusions":["string"]},"users":{"inclusions":["string"]},"serviceAccounts":{"all":true,"inclusions":["string"],"exclusions":["string"]}},"type":"user_portal","conditions":{}}'
         - lang: Python
           source: |-
             import requests
@@ -41402,7 +41407,12 @@ paths:
                         "inclusions": ["string"],
                         "exclusions": ["string"]
                     },
-                    "users": {"inclusions": ["string"]}
+                    "users": {"inclusions": ["string"]},
+                    "serviceAccounts": {
+                        "all": True,
+                        "inclusions": ["string"],
+                        "exclusions": ["string"]
+                    }
                 },
                 "type": "user_portal",
                 "conditions": {}
@@ -41422,7 +41432,7 @@ paths:
             $headers.Add("x-org-id", "SOME_STRING_VALUE")
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/authn/policies/{id}' -Method PATCH -Headers $headers -ContentType 'application/json' -Body '{"name":"string","description":"string","disabled":true,"monitorOnly":true,"effect":{"action":"allow","obligations":{"mfa":{"required":true,"interval":{"preset":"string","custom":{"value":0,"unit":"string"}}},"userVerification":{"requirement":"none"},"mfaFactors":[{"type":"DURT"}]},"custom_error_message":{"message":"string","enabled":true,"primary_help":{"text":"string","url":"string"},"secondary_help":{"text":"string","url":"string"}},"self_service":{"email":true,"mfa":true}},"targets":{"excludedApplications":["string"],"resources":[{"type":"admin_portal","groups":["password_reset"],"id":"string"}],"userAttributes":{"exclusions":[{"field":"string","operator":"EQ","value":null}],"inclusions":[{"field":"string","operator":"EQ","value":null}]},"userGroups":{"inclusions":["string"],"exclusions":["string"]},"users":{"inclusions":["string"]}},"type":"user_portal","conditions":{}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/authn/policies/{id}' -Method PATCH -Headers $headers -ContentType 'application/json' -Body '{"name":"string","description":"string","disabled":true,"monitorOnly":true,"effect":{"action":"allow","obligations":{"mfa":{"required":true,"interval":{"preset":"string","custom":{"value":0,"unit":"string"}}},"userVerification":{"requirement":"none"},"mfaFactors":[{"type":"DURT"}]},"custom_error_message":{"message":"string","enabled":true,"primary_help":{"text":"string","url":"string"},"secondary_help":{"text":"string","url":"string"}},"self_service":{"email":true,"mfa":true}},"targets":{"excludedApplications":["string"],"resources":[{"type":"admin_portal","groups":["password_reset"],"id":"string"}],"userAttributes":{"exclusions":[{"field":"string","operator":"EQ","value":null}],"inclusions":[{"field":"string","operator":"EQ","value":null}]},"userGroups":{"inclusions":["string"],"exclusions":["string"]},"users":{"inclusions":["string"]},"serviceAccounts":{"all":true,"inclusions":["string"],"exclusions":["string"]}},"type":"user_portal","conditions":{}}'
     x-functionalities-tags:
       - policies
   /iplists/{id}:
@@ -86757,6 +86767,24 @@ components:
           type: array
           items:
             type: string
+    AuthnPolicyServiceAccountTarget:
+      title: AuthnPolicyServiceAccountTarget
+      type: object
+      description: Service Accounts this policy applies to. Valid only with type admin_portal and IP address conditions. exclusions is only allowed when all is true.
+      properties:
+        all:
+          type: boolean
+          description: When true the policy applies to every Service Account in the organization.
+        inclusions:
+          type: array
+          items:
+            type: string
+          description: Service Account object IDs. Required and non-empty when all is false.
+        exclusions:
+          type: array
+          items:
+            type: string
+          description: Service Account object IDs excluded from the policy. Only allowed when all is true.
     AuthnPolicySelfService:
       title: AuthnPolicySelfService
       type: object
@@ -86809,6 +86837,8 @@ components:
           $ref: '#/components/schemas/AuthnPolicyUserGroupTarget'
         users:
           $ref: '#/components/schemas/AuthnPolicyUserTarget'
+        serviceAccounts:
+          $ref: '#/components/schemas/AuthnPolicyServiceAccountTarget'
     AuthnPolicyType:
       title: AuthnPolicyType
       type: string
