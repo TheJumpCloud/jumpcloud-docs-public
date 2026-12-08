@@ -68184,6 +68184,8 @@ components:
           type: string
         isConfigEnabled:
           type: boolean
+        origin:
+          $ref: "#/components/schemas/devices.SoftwareAppAppleVppOrigin"
         supportedDeviceFamilies:
           type: array
           items:
@@ -76343,6 +76345,17 @@ components:
         - INTERACTION_TYPE_AUTOMATED
       default: INTERACTION_TYPE_UNSPECIFIED
       description: InteractionType classifies whether activity was interactive (human-driven UI) vs automated (API/script).
+    devices.SoftwareAppAppleVppOrigin:
+      type: string
+      enum:
+        - ORIGIN_UNSPECIFIED
+        - IMPORT
+        - CREATED
+      default: ORIGIN_UNSPECIFIED
+      description: |-
+        SoftwareAppAppleVppOrigin records how a VPP app configuration came to exist in JumpCloud.
+        IMPORT: created by importing the app from the Apple (ABM) VPP token location.
+        CREATED: created by an admin as an additional JumpCloud configuration (CreateVPPConfiguration).
     api_v2.Error:
       title: Error
       type: object
