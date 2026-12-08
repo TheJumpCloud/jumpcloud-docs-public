@@ -27249,7 +27249,7 @@ paths:
             $headers.Add("content-type", "application/json")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/providers/{provider_id}' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"name":"string","settings":{"allowMfaOverride":true,"requireAdminMFA":true},"contact":{"name":"string","email":"string"}}'
     get:
-      description: This endpoint returns details about a provider
+      description: This endpoint returns details about a provider. When the feature is enabled, `defaultOrganization` is included only for admins with access to this provider's Enterprise Configuration (primary) organization.
       operationId: providers_getProvider
       parameters:
         - $ref: '#/components/parameters/trait_fields_fields'
@@ -81475,6 +81475,11 @@ components:
             - OU
         contact:
           $ref: '#/components/schemas/ProviderContact'
+        defaultOrganization:
+          description: The enterprise default organization ID. When the feature is enabled, returned only to admins with access to this provider's Enterprise Configuration (primary) organization. Null if no default has been designated.
+          type:
+            - string
+            - 'null'
     ProviderSettingsPut:
       additionalProperties: false
       properties:
@@ -87085,12 +87090,29 @@ components:
               command:
                 type: string
                 description: The ID of the command, from savedAgentCommands.
+              createDate:
+                type: string
+                format: date-time
+                description: When the workflow was queued.
+              executedBy:
+                description: Admin email that dispatched the run, or empty/null when unknown.
+                type:
+                  - string
+                  - 'null'
+              name:
+                type: string
+                description: The command name.
               system:
                 type: string
                 description: The ID of the device the command is bound to.
               pendingCount:
                 type: integer
                 description: The number of devices that still haven't received the directive.
+              targetDeviceCount:
+                description: Number of devices targeted when the run was dispatched (progress denominator). Null when unknown.
+                type:
+                  - integer
+                  - 'null'
     InstallActionType:
       type: string
       enum:

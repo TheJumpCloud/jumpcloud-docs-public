@@ -1162,6 +1162,8 @@ paths:
       description: |-
         This endpoint returns Organization Details.
 
+        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `ep_default_organization`. For other callers the field is omitted, even if explicitly requested.
+
         #### Sample Request
 
         ```
@@ -1203,6 +1205,8 @@ paths:
     get:
       description: |-
         This endpoint returns a particular Organization.
+
+        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `ep_default_organization`. For other callers the field is omitted, even if explicitly requested.
 
         #### Sample Request
 
@@ -21027,7 +21031,7 @@ paths:
       x-scopes:
         - providers
     get:
-      description: This endpoint returns details about a provider
+      description: This endpoint returns details about a provider. When the feature is enabled, `defaultOrganization` is included only for admins with access to this provider's Enterprise Configuration (primary) organization.
       operationId: getApiV2ProvidersByProviderId
       parameters:
         - $ref: "#/components/parameters/api_v2.trait_fields_fields"
@@ -50133,6 +50137,9 @@ components:
           type:
             - string
             - "null"
+        ep_default_organization:
+          type: boolean
+          description: Whether this organization is the enterprise default, derived from the provider's defaultOrganization. When the feature is enabled, returned only to admins with access to the provider's Enterprise Configuration (primary) organization.
         provider:
           type:
             - string
@@ -50642,6 +50649,9 @@ components:
                 type:
                   - string
                   - "null"
+              ep_default_organization:
+                description: Whether this organization is the enterprise default. When the feature is enabled, returned only to admins with access to the provider's Enterprise Configuration (primary) organization.
+                type: boolean
             type: object
           type: array
         totalCount:
@@ -59964,6 +59974,11 @@ components:
             - OU
         contact:
           $ref: "#/components/schemas/ProviderContact"
+        defaultOrganization:
+          description: The enterprise default organization ID. When the feature is enabled, returned only to admins with access to this provider's Enterprise Configuration (primary) organization. Null if no default has been designated.
+          type:
+            - string
+            - "null"
     ProviderSettingsPut:
       additionalProperties: false
       properties:
@@ -65533,12 +65548,29 @@ components:
               command:
                 type: string
                 description: The ID of the command, from savedAgentCommands.
+              createDate:
+                type: string
+                format: date-time
+                description: When the workflow was queued.
+              executedBy:
+                description: Admin email that dispatched the run, or empty/null when unknown.
+                type:
+                  - string
+                  - "null"
+              name:
+                type: string
+                description: The command name.
               system:
                 type: string
                 description: The ID of the device the command is bound to.
               pendingCount:
                 type: integer
                 description: The number of devices that still haven't received the directive.
+              targetDeviceCount:
+                description: Number of devices targeted when the run was dispatched (progress denominator). Null when unknown.
+                type:
+                  - integer
+                  - "null"
     InstallActionType:
       type: string
       enum:

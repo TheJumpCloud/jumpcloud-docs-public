@@ -1971,6 +1971,8 @@ paths:
       description: |-
         This endpoint returns Organization Details.
 
+        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `ep_default_organization`. For other callers the field is omitted, even if explicitly requested.
+
         #### Sample Request
 
         ```
@@ -2036,6 +2038,8 @@ paths:
     get:
       description: |-
         This endpoint returns a particular Organization.
+
+        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `ep_default_organization`. For other callers the field is omitted, even if explicitly requested.
 
         #### Sample Request
 
@@ -7580,6 +7584,9 @@ components:
           type:
             - string
             - 'null'
+        ep_default_organization:
+          type: boolean
+          description: Whether this organization is the enterprise default, derived from the provider's defaultOrganization. When the feature is enabled, returned only to admins with access to the provider's Enterprise Configuration (primary) organization.
         provider:
           type:
             - string
@@ -8089,6 +8096,9 @@ components:
                 type:
                   - string
                   - 'null'
+              ep_default_organization:
+                description: Whether this organization is the enterprise default. When the feature is enabled, returned only to admins with access to the provider's Enterprise Configuration (primary) organization.
+                type: boolean
             type: object
           type: array
         totalCount:
