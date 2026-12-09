@@ -5091,3 +5091,13 @@ operations:
     base_path: /api/v2
     legacy_operation_id: PamCredentialsService_UnlinkResources
     standardized_operation_id: postApiV2PrivilegedAccessCredentialsByIdLinkedResourcesUnlink
+  - method: get
+    host_root_path: /api/v2/healthmonitoring/rules/{id}/organizations
+    base_path: /api/v2
+    legacy_operation_id: RulesService_GetAssociations
+    standardized_operation_id: getApiV2HealthmonitoringRulesByIdOrganizations
+  - method: post
+    host_root_path: /api/v2/healthmonitoring/rules/{id}/organizations
+    base_path: /api/v2
+    legacy_operation_id: RulesService_ManageAssociation
+    standardized_operation_id: postApiV2HealthmonitoringRulesByIdOrganizations

@@ -49078,7 +49078,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/healthmonitoring/rules \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"rule":{"alertFrequencySettings":{"countPerResource":true,"enabled":true,"eventThresholdCount":0,"monitoringWindow":{"unit":"string","value":0}},"alertsEnabled":true,"category":"RULE_CATEGORY_UNSPECIFIED","conditions":[{"eventType":"string","filters":{},"objectId":"string"}],"conditionsRelation":"LOGICAL_OPERATOR_UNSPECIFIED","description":"string","detectPreExistingAnamolies":true,"eventFilters":[{"eventTypes":["string"],"filterSource":"FILTER_SOURCE_UNSPECIFIED","referenceFields":["string"],"resolutionCondition":"string","violationCondition":"string"}],"eventType":"string","excludeSuspendedUsers":true,"groupObjectIds":["string"],"labels":"RULE_LABEL_UNSPECIFIED","name":"string","notificationChannelObjectIds":["string"],"notifyOnAcknowledgement":true,"notifyOnResolution":true,"notifyOnViolation":true,"notifyPrimaryUserOfDevice":true,"osFamily":"RULE_OS_FAMILY_UNSPECIFIED","pollConditions":[{"enabled":true,"objectId":"string","thresholdValue":0}],"postExpiryEnabled":true,"ruleSubtype":"string","ruleType":"RULE_TYPE_UNSPECIFIED","scopeType":"string","selectedScopeValues":["string"],"severity":"RULE_SEVERITY_UNSPECIFIED","status":"RULE_STATUS_UNSPECIFIED","templateObjectId":"string"}}'
+              --data '{"rule":{"alertFrequencySettings":{"countPerResource":true,"enabled":true,"eventThresholdCount":0,"monitoringWindow":{"unit":"string","value":0}},"alertsEnabled":true,"category":"RULE_CATEGORY_UNSPECIFIED","conditions":[{"eventType":"string","filters":{},"objectId":"string"}],"conditionsRelation":"LOGICAL_OPERATOR_UNSPECIFIED","description":"string","detectPreExistingAnamolies":true,"enterpriseSharingMode":"ENTERPRISE_SHARING_MODE_UNSPECIFIED","eventFilters":[{"eventTypes":["string"],"filterSource":"FILTER_SOURCE_UNSPECIFIED","referenceFields":["string"],"resolutionCondition":"string","violationCondition":"string"}],"eventType":"string","excludeSuspendedUsers":true,"groupObjectIds":["string"],"labels":"RULE_LABEL_UNSPECIFIED","name":"string","notificationChannelObjectIds":["string"],"notifyOnAcknowledgement":true,"notifyOnResolution":true,"notifyOnViolation":true,"notifyPrimaryUserOfDevice":true,"osFamily":"RULE_OS_FAMILY_UNSPECIFIED","pollConditions":[{"enabled":true,"objectId":"string","thresholdValue":0}],"postExpiryEnabled":true,"ruleSubtype":"string","ruleType":"RULE_TYPE_UNSPECIFIED","scopeType":"string","selectedScopeValues":["string"],"severity":"RULE_SEVERITY_UNSPECIFIED","status":"RULE_STATUS_UNSPECIFIED","templateObjectId":"string"}}'
         - lang: Python
           source: |-
             import requests
@@ -49107,6 +49107,7 @@ paths:
                     "conditionsRelation": "LOGICAL_OPERATOR_UNSPECIFIED",
                     "description": "string",
                     "detectPreExistingAnamolies": True,
+                    "enterpriseSharingMode": "ENTERPRISE_SHARING_MODE_UNSPECIFIED",
                     "eventFilters": [
                         {
                             "eventTypes": ["string"],
@@ -49156,7 +49157,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/healthmonitoring/rules' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"rule":{"alertFrequencySettings":{"countPerResource":true,"enabled":true,"eventThresholdCount":0,"monitoringWindow":{"unit":"string","value":0}},"alertsEnabled":true,"category":"RULE_CATEGORY_UNSPECIFIED","conditions":[{"eventType":"string","filters":{},"objectId":"string"}],"conditionsRelation":"LOGICAL_OPERATOR_UNSPECIFIED","description":"string","detectPreExistingAnamolies":true,"eventFilters":[{"eventTypes":["string"],"filterSource":"FILTER_SOURCE_UNSPECIFIED","referenceFields":["string"],"resolutionCondition":"string","violationCondition":"string"}],"eventType":"string","excludeSuspendedUsers":true,"groupObjectIds":["string"],"labels":"RULE_LABEL_UNSPECIFIED","name":"string","notificationChannelObjectIds":["string"],"notifyOnAcknowledgement":true,"notifyOnResolution":true,"notifyOnViolation":true,"notifyPrimaryUserOfDevice":true,"osFamily":"RULE_OS_FAMILY_UNSPECIFIED","pollConditions":[{"enabled":true,"objectId":"string","thresholdValue":0}],"postExpiryEnabled":true,"ruleSubtype":"string","ruleType":"RULE_TYPE_UNSPECIFIED","scopeType":"string","selectedScopeValues":["string"],"severity":"RULE_SEVERITY_UNSPECIFIED","status":"RULE_STATUS_UNSPECIFIED","templateObjectId":"string"}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/healthmonitoring/rules' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"rule":{"alertFrequencySettings":{"countPerResource":true,"enabled":true,"eventThresholdCount":0,"monitoringWindow":{"unit":"string","value":0}},"alertsEnabled":true,"category":"RULE_CATEGORY_UNSPECIFIED","conditions":[{"eventType":"string","filters":{},"objectId":"string"}],"conditionsRelation":"LOGICAL_OPERATOR_UNSPECIFIED","description":"string","detectPreExistingAnamolies":true,"enterpriseSharingMode":"ENTERPRISE_SHARING_MODE_UNSPECIFIED","eventFilters":[{"eventTypes":["string"],"filterSource":"FILTER_SOURCE_UNSPECIFIED","referenceFields":["string"],"resolutionCondition":"string","violationCondition":"string"}],"eventType":"string","excludeSuspendedUsers":true,"groupObjectIds":["string"],"labels":"RULE_LABEL_UNSPECIFIED","name":"string","notificationChannelObjectIds":["string"],"notifyOnAcknowledgement":true,"notifyOnResolution":true,"notifyOnViolation":true,"notifyPrimaryUserOfDevice":true,"osFamily":"RULE_OS_FAMILY_UNSPECIFIED","pollConditions":[{"enabled":true,"objectId":"string","thresholdValue":0}],"postExpiryEnabled":true,"ruleSubtype":"string","ruleType":"RULE_TYPE_UNSPECIFIED","scopeType":"string","selectedScopeValues":["string"],"severity":"RULE_SEVERITY_UNSPECIFIED","status":"RULE_STATUS_UNSPECIFIED","templateObjectId":"string"}}'
   /healthmonitoring/rules/{id}:
     get:
       summary: This endpoint is used for getting a health monitoring rule.
@@ -49298,7 +49299,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id} \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"rule":{"alertFrequencySettings":{"countPerResource":true,"enabled":true,"eventThresholdCount":0,"monitoringWindow":{"unit":"string","value":0}},"alertsEnabled":true,"category":"RULE_CATEGORY_UNSPECIFIED","conditions":[{"eventType":"string","filters":{},"objectId":"string"}],"conditionsRelation":"LOGICAL_OPERATOR_UNSPECIFIED","description":"string","detectPreExistingAnamolies":true,"eventFilters":[{"eventTypes":["string"],"filterSource":"FILTER_SOURCE_UNSPECIFIED","referenceFields":["string"],"resolutionCondition":"string","violationCondition":"string"}],"eventType":"string","excludeSuspendedUsers":true,"groupObjectIds":["string"],"labels":"RULE_LABEL_UNSPECIFIED","name":"string","notificationChannelObjectIds":["string"],"notifyOnAcknowledgement":true,"notifyOnResolution":true,"notifyOnViolation":true,"notifyPrimaryUserOfDevice":true,"osFamily":"RULE_OS_FAMILY_UNSPECIFIED","pollConditions":[{"enabled":true,"objectId":"string","thresholdValue":0}],"postExpiryEnabled":true,"ruleSubtype":"string","ruleType":"RULE_TYPE_UNSPECIFIED","scopeType":"string","selectedScopeValues":["string"],"severity":"RULE_SEVERITY_UNSPECIFIED","status":"RULE_STATUS_UNSPECIFIED","templateObjectId":"string"}}'
+              --data '{"rule":{"alertFrequencySettings":{"countPerResource":true,"enabled":true,"eventThresholdCount":0,"monitoringWindow":{"unit":"string","value":0}},"alertsEnabled":true,"category":"RULE_CATEGORY_UNSPECIFIED","conditions":[{"eventType":"string","filters":{},"objectId":"string"}],"conditionsRelation":"LOGICAL_OPERATOR_UNSPECIFIED","description":"string","detectPreExistingAnamolies":true,"enterpriseSharingMode":"ENTERPRISE_SHARING_MODE_UNSPECIFIED","eventFilters":[{"eventTypes":["string"],"filterSource":"FILTER_SOURCE_UNSPECIFIED","referenceFields":["string"],"resolutionCondition":"string","violationCondition":"string"}],"eventType":"string","excludeSuspendedUsers":true,"groupObjectIds":["string"],"labels":"RULE_LABEL_UNSPECIFIED","name":"string","notificationChannelObjectIds":["string"],"notifyOnAcknowledgement":true,"notifyOnResolution":true,"notifyOnViolation":true,"notifyPrimaryUserOfDevice":true,"osFamily":"RULE_OS_FAMILY_UNSPECIFIED","pollConditions":[{"enabled":true,"objectId":"string","thresholdValue":0}],"postExpiryEnabled":true,"ruleSubtype":"string","ruleType":"RULE_TYPE_UNSPECIFIED","scopeType":"string","selectedScopeValues":["string"],"severity":"RULE_SEVERITY_UNSPECIFIED","status":"RULE_STATUS_UNSPECIFIED","templateObjectId":"string"}}'
         - lang: Python
           source: |-
             import requests
@@ -49327,6 +49328,7 @@ paths:
                     "conditionsRelation": "LOGICAL_OPERATOR_UNSPECIFIED",
                     "description": "string",
                     "detectPreExistingAnamolies": True,
+                    "enterpriseSharingMode": "ENTERPRISE_SHARING_MODE_UNSPECIFIED",
                     "eventFilters": [
                         {
                             "eventTypes": ["string"],
@@ -49376,7 +49378,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}' -Method PATCH -Headers $headers -ContentType 'application/json' -Body '{"rule":{"alertFrequencySettings":{"countPerResource":true,"enabled":true,"eventThresholdCount":0,"monitoringWindow":{"unit":"string","value":0}},"alertsEnabled":true,"category":"RULE_CATEGORY_UNSPECIFIED","conditions":[{"eventType":"string","filters":{},"objectId":"string"}],"conditionsRelation":"LOGICAL_OPERATOR_UNSPECIFIED","description":"string","detectPreExistingAnamolies":true,"eventFilters":[{"eventTypes":["string"],"filterSource":"FILTER_SOURCE_UNSPECIFIED","referenceFields":["string"],"resolutionCondition":"string","violationCondition":"string"}],"eventType":"string","excludeSuspendedUsers":true,"groupObjectIds":["string"],"labels":"RULE_LABEL_UNSPECIFIED","name":"string","notificationChannelObjectIds":["string"],"notifyOnAcknowledgement":true,"notifyOnResolution":true,"notifyOnViolation":true,"notifyPrimaryUserOfDevice":true,"osFamily":"RULE_OS_FAMILY_UNSPECIFIED","pollConditions":[{"enabled":true,"objectId":"string","thresholdValue":0}],"postExpiryEnabled":true,"ruleSubtype":"string","ruleType":"RULE_TYPE_UNSPECIFIED","scopeType":"string","selectedScopeValues":["string"],"severity":"RULE_SEVERITY_UNSPECIFIED","status":"RULE_STATUS_UNSPECIFIED","templateObjectId":"string"}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}' -Method PATCH -Headers $headers -ContentType 'application/json' -Body '{"rule":{"alertFrequencySettings":{"countPerResource":true,"enabled":true,"eventThresholdCount":0,"monitoringWindow":{"unit":"string","value":0}},"alertsEnabled":true,"category":"RULE_CATEGORY_UNSPECIFIED","conditions":[{"eventType":"string","filters":{},"objectId":"string"}],"conditionsRelation":"LOGICAL_OPERATOR_UNSPECIFIED","description":"string","detectPreExistingAnamolies":true,"enterpriseSharingMode":"ENTERPRISE_SHARING_MODE_UNSPECIFIED","eventFilters":[{"eventTypes":["string"],"filterSource":"FILTER_SOURCE_UNSPECIFIED","referenceFields":["string"],"resolutionCondition":"string","violationCondition":"string"}],"eventType":"string","excludeSuspendedUsers":true,"groupObjectIds":["string"],"labels":"RULE_LABEL_UNSPECIFIED","name":"string","notificationChannelObjectIds":["string"],"notifyOnAcknowledgement":true,"notifyOnResolution":true,"notifyOnViolation":true,"notifyPrimaryUserOfDevice":true,"osFamily":"RULE_OS_FAMILY_UNSPECIFIED","pollConditions":[{"enabled":true,"objectId":"string","thresholdValue":0}],"postExpiryEnabled":true,"ruleSubtype":"string","ruleType":"RULE_TYPE_UNSPECIFIED","scopeType":"string","selectedScopeValues":["string"],"severity":"RULE_SEVERITY_UNSPECIFIED","status":"RULE_STATUS_UNSPECIFIED","templateObjectId":"string"}}'
   /healthmonitoring/ruletemplates:
     get:
       summary: This endpoint is used for listing the rules of health monitoring.
@@ -74172,6 +74174,155 @@ paths:
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/credentials/{id}/linked-resources/unlink' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"linkIds":["string"]}'
+  /healthmonitoring/rules/{id}/organizations:
+    get:
+      summary: List rule organization associations.
+      description: |-
+        List child organizations associated with a health monitoring rule.
+
+        Returns organization object IDs that currently have visibility (owner organization excluded).
+
+        #### Sample Request
+        ```
+        curl -X GET https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{object_id}/organizations \
+          -H 'Accept: application/json' \
+          -H 'x-api-key:{API_KEY}'
+        ```
+      operationId: RulesService_GetAssociations
+      responses:
+        '200':
+          description: A successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jumpcloud.healthmonitoring.GetAssociationsResponse'
+      parameters:
+        - name: id
+          description: Rule object_id whose associations are requested.
+          in: path
+          required: true
+          schema:
+            type: string
+            format: byte
+      tags:
+        - Monitoring and Alerting
+      security:
+        - x-api-key: []
+      x-dynamic-gateway: true
+      x-scopes:
+        - healthmonitoring.rules
+        - healthmonitoring.rules.readonly
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request GET \
+              --url https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}/organizations \
+              --header 'x-api-key: REPLACE_KEY_VALUE'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}/organizations"
+
+            headers = {"x-api-key": "REPLACE_KEY_VALUE"}
+
+            response = requests.request("GET", url, headers=headers)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}/organizations' -Method GET -Headers $headers
+    post:
+      summary: Manage rule organization associations (share / unshare).
+      description: |-
+        Manage organization associations for a health monitoring rule.
+
+        Supports batched ASSOCIATION_OPERATION_ADD / ASSOCIATION_OPERATION_REMOVE actions with type ASSOCIATION_TYPE_ORGANIZATION to share or unshare the rule with a child organization.
+
+        Applies to template-based, event-filter, and poll rule types. Owner organization visibility cannot be removed.
+
+        #### Sample Request
+        ```
+        curl -X POST https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{object_id}/organizations \
+          -H 'Accept: application/json' \
+          -H 'Content-Type: application/json' \
+          -H 'x-api-key:{API_KEY}' \
+          -d '{"actions":[{"op":"ASSOCIATION_OPERATION_ADD","type":"ASSOCIATION_TYPE_ORGANIZATION","organizationObjectId":"..."}]}'
+        ```
+      operationId: RulesService_ManageAssociation
+      responses:
+        '200':
+          description: A successful response.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {}
+      parameters:
+        - name: id
+          description: Rule object_id being associated.
+          in: path
+          required: true
+          schema:
+            type: string
+            format: byte
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                actions:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/jumpcloud.healthmonitoring.AssociationAction'
+                  description: Explicit ADD/REMOVE org targets. Idempotent; owner-org REMOVE is rejected.
+              description: ManageAssociationRequest is the request for sharing or unsharing a rule with child organizations.
+        required: true
+      tags:
+        - Monitoring and Alerting
+      security:
+        - x-api-key: []
+      x-dynamic-gateway: true
+      x-scopes:
+        - healthmonitoring.rules
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request POST \
+              --url https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}/organizations \
+              --header 'content-type: application/json' \
+              --header 'x-api-key: REPLACE_KEY_VALUE' \
+              --data '{"actions":[{"op":"ASSOCIATION_OPERATION_UNSPECIFIED","organizationObjectId":"string","type":"ASSOCIATION_TYPE_UNSPECIFIED"}]}'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}/organizations"
+
+            payload = {"actions": [
+                    {
+                        "op": "ASSOCIATION_OPERATION_UNSPECIFIED",
+                        "organizationObjectId": "string",
+                        "type": "ASSOCIATION_TYPE_UNSPECIFIED"
+                    }
+                ]}
+            headers = {
+                "x-api-key": "REPLACE_KEY_VALUE",
+                "content-type": "application/json"
+            }
+
+            response = requests.request("POST", url, json=payload, headers=headers)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $headers.Add("content-type", "application/json")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}/organizations' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"actions":[{"op":"ASSOCIATION_OPERATION_UNSPECIFIED","organizationObjectId":"string","type":"ASSOCIATION_TYPE_UNSPECIFIED"}]}'
 components:
   schemas:
     jumpcloud.http.accesscertification.SignOffAuditReportRequest:
@@ -88840,6 +88991,8 @@ components:
               already existing anomalies when the rule is created
               or
               the rule applies to future violations.
+        enterpriseSharingMode:
+          $ref: '#/components/schemas/jumpcloud.healthmonitoring.EnterpriseSharingMode'
         eventFilters:
           type: array
           items:
@@ -97915,6 +98068,69 @@ components:
         SoftwareAppAppleVppOrigin records how a VPP app configuration came to exist in JumpCloud.
         IMPORT: created by importing the app from the Apple (ABM) VPP token location.
         CREATED: created by an admin as an additional JumpCloud configuration (CreateVPPConfiguration).
+    jumpcloud.healthmonitoring.AssociationAction:
+      type: object
+      properties:
+        op:
+          $ref: '#/components/schemas/jumpcloud.healthmonitoring.AssociationOperation'
+        organizationObjectId:
+          type: string
+          format: byte
+          description: Target organization object id.
+        type:
+          $ref: '#/components/schemas/jumpcloud.healthmonitoring.AssociationType'
+      description: AssociationAction is a single ADD/REMOVE against a target organization.
+    jumpcloud.healthmonitoring.AssociationOperation:
+      type: string
+      enum:
+        - ASSOCIATION_OPERATION_UNSPECIFIED
+        - ASSOCIATION_OPERATION_ADD
+        - ASSOCIATION_OPERATION_REMOVE
+      default: ASSOCIATION_OPERATION_UNSPECIFIED
+      description: |-
+        AssociationOperation specifies ADD or REMOVE for ManageAssociation actions.
+
+         - ASSOCIATION_OPERATION_UNSPECIFIED: No operation specified.
+         - ASSOCIATION_OPERATION_ADD: Add an association.
+         - ASSOCIATION_OPERATION_REMOVE: Remove an association.
+    jumpcloud.healthmonitoring.AssociationType:
+      type: string
+      enum:
+        - ASSOCIATION_TYPE_UNSPECIFIED
+        - ASSOCIATION_TYPE_ORGANIZATION
+      default: ASSOCIATION_TYPE_UNSPECIFIED
+      description: |-
+        AssociationType specifies the entity being associated with a rule.
+
+         - ASSOCIATION_TYPE_UNSPECIFIED: Unspecified association type.
+         - ASSOCIATION_TYPE_ORGANIZATION: Associate (share) the rule with a child organization.
+    jumpcloud.healthmonitoring.EnterpriseSharingMode:
+      type: string
+      enum:
+        - ENTERPRISE_SHARING_MODE_UNSPECIFIED
+        - ENTERPRISE_SHARING_MODE_NONE
+        - ENTERPRISE_SHARING_MODE_ORGANIZATION
+        - ENTERPRISE_SHARING_MODE_ALL
+      default: ENTERPRISE_SHARING_MODE_UNSPECIFIED
+      description: |-
+        EnterpriseSharingMode describes how an enterprise rule is shared to child organizations.
+        Maps to rule.enterprise_sharing_mode in PostgreSQL (none | organization | all).
+
+         - ENTERPRISE_SHARING_MODE_UNSPECIFIED: No sharing mode specified.
+         - ENTERPRISE_SHARING_MODE_NONE: Rule is not shared beyond the owning organization.
+         - ENTERPRISE_SHARING_MODE_ORGANIZATION: Rule is shared only to selected child organizations (rules_to_organizations rows).
+         - ENTERPRISE_SHARING_MODE_ALL: Rule is shared to all current child organizations under the enterprise provider.
+    jumpcloud.healthmonitoring.GetAssociationsResponse:
+      type: object
+      properties:
+        organizationObjectIds:
+          type: array
+          items:
+            type: string
+            format: byte
+      description: |-
+        GetAssociationsResponse lists child organizations currently associated with the rule.
+        Owner organization is excluded. Sharing intent stays on the rule (UpdateRule), not this response.
   parameters:
     jumpcloud.http.accesscertification.limit:
       name: limit
