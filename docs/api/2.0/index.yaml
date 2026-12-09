@@ -6664,11 +6664,12 @@ paths:
           description: |
             Comma-separated filters using the format: field:operator:value.
 
-            Supported fields: name, status, description, created_by, created_at, updated_at, trigger_type.
+            Supported fields: name, status, description, created_by, created_at, updated_at, trigger_type, organization_id.
 
             Operators:
             - Strings (name, status, description, created_by): eq, ne, in, nin, search
             - Strings (trigger_type): eq, ne, in, nin
+            - Organization IDs (organization_id / Managed By): eq, ne, in, nin (hex-encoded organization ObjectIDs; in/nin use pipe (|) separators)
             - Dates (created_at, updated_at): gt, ge, lt, le
 
             Multiple filters can be combined with commas and are ANDed together.
@@ -6677,7 +6678,9 @@ paths:
             - name:eq:Workflow1, status:in:inactive|active, 
               name:search:workflow, description:search:import,
               created_at:gt:2025-01-01, updated_at:le:2025-12-31,
-              trigger_type:eq:jc_events
+              trigger_type:eq:jc_events,
+              organization_id:eq:507f1f77bcf86cd799439011,
+              organization_id:in:507f1f77bcf86cd799439011|507f1f77bcf86cd799439012
           schema:
             type: string
         - name: sort
@@ -6829,7 +6832,7 @@ paths:
       tags:
         - Workflows
       summary: Get workflow
-      description: Get a single workflow by ID
+      description: Get a single workflow by ID. Supports Enterprise Portal aggregate org scope when authorized.
       operationId: getWorkflow
       x-scopes:
         - workflows.readonly
@@ -76953,6 +76956,10 @@ components:
         status:
           type: string
           description: Status of the workflow
+        organization_id:
+          type: string
+          readOnly: true
+          description: Organization that owns the workflow (Managed By). Hex-encoded organization ObjectID.
         trigger_type:
           type: string
           readOnly: true
