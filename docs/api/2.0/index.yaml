@@ -62875,7 +62875,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/password-vault/websites \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"website":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"connector":"string","credentialIds":["string"],"folderId":"string","id":"string","jcGoSessionRecordingEnabled":true,"jcGoSessionSettings":{"excludedUrls":["string"],"recordingDomains":["string"]},"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","parametersExtension":{"enablePasswordCapture":true,"fillMoreOne":true,"makeAutoSubmit":true,"selectorNextButton":"string","selectorPassword":"string","selectorSubmitButton":"string","selectorUsername":"string","selectorsToHide":"string","timeWaitAfterNextClick":0,"waitBeforeFill":0},"rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"reverseProxy":true,"tags":"string","uri":"string","useRemoteBrowserIsolation":true}}'
+              --data '{"website":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"clusterId":"string","connector":"string","credentialIds":["string"],"folderId":"string","id":"string","jcGoSessionRecordingEnabled":true,"jcGoSessionSettings":{"excludedUrls":["string"],"recordingDomains":["string"]},"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","parametersExtension":{"enablePasswordCapture":true,"fillMoreOne":true,"makeAutoSubmit":true,"selectorNextButton":"string","selectorPassword":"string","selectorSubmitButton":"string","selectorUsername":"string","selectorsToHide":"string","timeWaitAfterNextClick":0,"waitBeforeFill":0},"rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"reverseProxy":true,"tags":"string","uri":"string","useRemoteBrowserIsolation":true}}'
         - lang: Python
           source: |-
             import requests
@@ -62904,6 +62904,7 @@ paths:
                             }
                         ]
                     },
+                    "clusterId": "string",
                     "connector": "string",
                     "credentialIds": ["string"],
                     "folderId": "string",
@@ -62993,7 +62994,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/password-vault/websites' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"website":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"connector":"string","credentialIds":["string"],"folderId":"string","id":"string","jcGoSessionRecordingEnabled":true,"jcGoSessionSettings":{"excludedUrls":["string"],"recordingDomains":["string"]},"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","parametersExtension":{"enablePasswordCapture":true,"fillMoreOne":true,"makeAutoSubmit":true,"selectorNextButton":"string","selectorPassword":"string","selectorSubmitButton":"string","selectorUsername":"string","selectorsToHide":"string","timeWaitAfterNextClick":0,"waitBeforeFill":0},"rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"reverseProxy":true,"tags":"string","uri":"string","useRemoteBrowserIsolation":true}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/password-vault/websites' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"website":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"clusterId":"string","connector":"string","credentialIds":["string"],"folderId":"string","id":"string","jcGoSessionRecordingEnabled":true,"jcGoSessionSettings":{"excludedUrls":["string"],"recordingDomains":["string"]},"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","parametersExtension":{"enablePasswordCapture":true,"fillMoreOne":true,"makeAutoSubmit":true,"selectorNextButton":"string","selectorPassword":"string","selectorSubmitButton":"string","selectorUsername":"string","selectorsToHide":"string","timeWaitAfterNextClick":0,"waitBeforeFill":0},"rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"reverseProxy":true,"tags":"string","uri":"string","useRemoteBrowserIsolation":true}}'
   /password-vault/websites/{id}:
     get:
       summary: Get Website
@@ -65715,7 +65716,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/privileged-access/connectors/resource-migrations \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"connectorTargetId":"string","resourceIds":["string"]}'
+              --data '{"clusterTargetId":"string","connectorTargetId":"string","resourceIds":["string"]}'
         - lang: Python
           source: |-
             import requests
@@ -65723,6 +65724,7 @@ paths:
             url = "https://console.jumpcloud.com/api/v2/privileged-access/connectors/resource-migrations"
 
             payload = {
+                "clusterTargetId": "string",
                 "connectorTargetId": "string",
                 "resourceIds": ["string"]
             }
@@ -65739,7 +65741,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/connectors/resource-migrations' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"connectorTargetId":"string","resourceIds":["string"]}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/connectors/resource-migrations' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"clusterTargetId":"string","connectorTargetId":"string","resourceIds":["string"]}'
   /privileged-access/connectors/versions:
     get:
       summary: List Jump Server Versions
@@ -65968,7 +65970,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/privileged-access/databases \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"database":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"connectionString":"string","connector":"string","credentialIds":["string"],"databaseName":"string","dbShield":true,"folderId":"string","id":"string","isDefaultConnectionString":true,"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","port":0,"provider":"string","rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"rules":[{"exceptions":{"groups":[0],"users":[0]},"id":"string","rule":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"criteria":{"commands":["string"],"replaceQuery":"string","sqlPattern":"string","tableName":"string","timeFrame":{"daysOfWeek":"string","from":"string","to":"string"},"type":0},"criteriaType":0,"exceptions":{"groups":[0],"users":[0]},"exclusiveToResource":true,"id":"string","name":"string","notes":"string","priority":0,"resourceIds":["string"],"severity":0,"tags":"string"}}],"tags":"string","uri":"string"}}'
+              --data '{"database":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"clusterId":"string","connectionString":"string","connector":"string","credentialIds":["string"],"databaseName":"string","dbShield":true,"folderId":"string","id":"string","isDefaultConnectionString":true,"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","port":0,"provider":"string","rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"rules":[{"exceptions":{"groups":[0],"users":[0]},"id":"string","rule":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"criteria":{"commands":["string"],"replaceQuery":"string","sqlPattern":"string","tableName":"string","timeFrame":{"daysOfWeek":"string","from":"string","to":"string"},"type":0},"criteriaType":0,"exceptions":{"groups":[0],"users":[0]},"exclusiveToResource":true,"id":"string","name":"string","notes":"string","priority":0,"resourceIds":["string"],"severity":0,"tags":"string"}}],"tags":"string","uri":"string"}}'
         - lang: Python
           source: |-
             import requests
@@ -65997,6 +65999,7 @@ paths:
                             }
                         ]
                     },
+                    "clusterId": "string",
                     "connectionString": "string",
                     "connector": "string",
                     "credentialIds": ["string"],
@@ -66130,7 +66133,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/databases' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"database":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"connectionString":"string","connector":"string","credentialIds":["string"],"databaseName":"string","dbShield":true,"folderId":"string","id":"string","isDefaultConnectionString":true,"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","port":0,"provider":"string","rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"rules":[{"exceptions":{"groups":[0],"users":[0]},"id":"string","rule":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"criteria":{"commands":["string"],"replaceQuery":"string","sqlPattern":"string","tableName":"string","timeFrame":{"daysOfWeek":"string","from":"string","to":"string"},"type":0},"criteriaType":0,"exceptions":{"groups":[0],"users":[0]},"exclusiveToResource":true,"id":"string","name":"string","notes":"string","priority":0,"resourceIds":["string"],"severity":0,"tags":"string"}}],"tags":"string","uri":"string"}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/databases' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"database":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"clusterId":"string","connectionString":"string","connector":"string","credentialIds":["string"],"databaseName":"string","dbShield":true,"folderId":"string","id":"string","isDefaultConnectionString":true,"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","port":0,"provider":"string","rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"rules":[{"exceptions":{"groups":[0],"users":[0]},"id":"string","rule":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"criteria":{"commands":["string"],"replaceQuery":"string","sqlPattern":"string","tableName":"string","timeFrame":{"daysOfWeek":"string","from":"string","to":"string"},"type":0},"criteriaType":0,"exceptions":{"groups":[0],"users":[0]},"exclusiveToResource":true,"id":"string","name":"string","notes":"string","priority":0,"resourceIds":["string"],"severity":0,"tags":"string"}}],"tags":"string","uri":"string"}}'
   /privileged-access/databases/{id}:
     get:
       summary: Get Privileged Database
@@ -66873,7 +66876,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/privileged-access/servers \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"server":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"connector":"string","credentialIds":["string"],"disableClipboard":true,"disableFileTransfer":true,"folderId":"string","id":"string","linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","os":"string","protocol":{"category":"string","communicationHttps":true,"container":"string","namespace":"string","nla":true,"pod":"string","port":0,"rdpSecurity":"string","remoteApp":"string","remoteAppArgs":"string","remoteAppDir":"string","standard":true},"recordVideo":true,"tags":"string","uri":"string","useRemoteApp":true,"useSslTls":true}}'
+              --data '{"server":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"clusterId":"string","connector":"string","credentialIds":["string"],"disableClipboard":true,"disableFileTransfer":true,"folderId":"string","id":"string","linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","os":"string","protocol":{"category":"string","communicationHttps":true,"container":"string","namespace":"string","nla":true,"pod":"string","port":0,"rdpSecurity":"string","remoteApp":"string","remoteAppArgs":"string","remoteAppDir":"string","standard":true},"recordVideo":true,"tags":"string","uri":"string","useRemoteApp":true,"useSslTls":true}}'
         - lang: Python
           source: |-
             import requests
@@ -66902,6 +66905,7 @@ paths:
                             }
                         ]
                     },
+                    "clusterId": "string",
                     "connector": "string",
                     "credentialIds": ["string"],
                     "disableClipboard": True,
@@ -66970,7 +66974,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/servers' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"server":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"connector":"string","credentialIds":["string"],"disableClipboard":true,"disableFileTransfer":true,"folderId":"string","id":"string","linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","os":"string","protocol":{"category":"string","communicationHttps":true,"container":"string","namespace":"string","nla":true,"pod":"string","port":0,"rdpSecurity":"string","remoteApp":"string","remoteAppArgs":"string","remoteAppDir":"string","standard":true},"recordVideo":true,"tags":"string","uri":"string","useRemoteApp":true,"useSslTls":true}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/servers' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"server":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"clusterId":"string","connector":"string","credentialIds":["string"],"disableClipboard":true,"disableFileTransfer":true,"folderId":"string","id":"string","linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","os":"string","protocol":{"category":"string","communicationHttps":true,"container":"string","namespace":"string","nla":true,"pod":"string","port":0,"rdpSecurity":"string","remoteApp":"string","remoteAppArgs":"string","remoteAppDir":"string","standard":true},"recordVideo":true,"tags":"string","uri":"string","useRemoteApp":true,"useSslTls":true}}'
   /privileged-access/servers/{id}:
     get:
       summary: Get Privileged Server
@@ -69738,7 +69742,7 @@ paths:
               --url https://console.jumpcloud.com/api/v2/privileged-access/websites \
               --header 'content-type: application/json' \
               --header 'x-api-key: REPLACE_KEY_VALUE' \
-              --data '{"website":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"connector":"string","credentialIds":["string"],"folderId":"string","id":"string","jcGoSessionRecordingEnabled":true,"jcGoSessionSettings":{"excludedUrls":["string"],"recordingDomains":["string"]},"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","parametersExtension":{"enablePasswordCapture":true,"fillMoreOne":true,"makeAutoSubmit":true,"selectorNextButton":"string","selectorPassword":"string","selectorSubmitButton":"string","selectorUsername":"string","selectorsToHide":"string","timeWaitAfterNextClick":0,"waitBeforeFill":0},"rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"reverseProxy":true,"tags":"string","uri":"string","useRemoteBrowserIsolation":true}}'
+              --data '{"website":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"clusterId":"string","connector":"string","credentialIds":["string"],"folderId":"string","id":"string","jcGoSessionRecordingEnabled":true,"jcGoSessionSettings":{"excludedUrls":["string"],"recordingDomains":["string"]},"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","parametersExtension":{"enablePasswordCapture":true,"fillMoreOne":true,"makeAutoSubmit":true,"selectorNextButton":"string","selectorPassword":"string","selectorSubmitButton":"string","selectorUsername":"string","selectorsToHide":"string","timeWaitAfterNextClick":0,"waitBeforeFill":0},"rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"reverseProxy":true,"tags":"string","uri":"string","useRemoteBrowserIsolation":true}}'
         - lang: Python
           source: |-
             import requests
@@ -69767,6 +69771,7 @@ paths:
                             }
                         ]
                     },
+                    "clusterId": "string",
                     "connector": "string",
                     "credentialIds": ["string"],
                     "folderId": "string",
@@ -69856,7 +69861,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/websites' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"website":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"connector":"string","credentialIds":["string"],"folderId":"string","id":"string","jcGoSessionRecordingEnabled":true,"jcGoSessionSettings":{"excludedUrls":["string"],"recordingDomains":["string"]},"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","parametersExtension":{"enablePasswordCapture":true,"fillMoreOne":true,"makeAutoSubmit":true,"selectorNextButton":"string","selectorPassword":"string","selectorSubmitButton":"string","selectorUsername":"string","selectorsToHide":"string","timeWaitAfterNextClick":0,"waitBeforeFill":0},"rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"reverseProxy":true,"tags":"string","uri":"string","useRemoteBrowserIsolation":true}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/websites' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"website":{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"clusterId":"string","connector":"string","credentialIds":["string"],"folderId":"string","id":"string","jcGoSessionRecordingEnabled":true,"jcGoSessionSettings":{"excludedUrls":["string"],"recordingDomains":["string"]},"linkedCredentialsAccessPolicies":[{"accessPolicies":{"groups":[{"id":0,"isResourceManager":true,"name":"string","permissions":["string"]}],"isPrivate":true,"users":[{"email":"string","id":0,"isAdmin":true,"isUser":true,"name":"string","permissions":["string"]}]},"credentialId":"string"}],"name":"string","notes":"string","parametersExtension":{"enablePasswordCapture":true,"fillMoreOne":true,"makeAutoSubmit":true,"selectorNextButton":"string","selectorPassword":"string","selectorSubmitButton":"string","selectorUsername":"string","selectorsToHide":"string","timeWaitAfterNextClick":0,"waitBeforeFill":0},"rbiSettings":{"allowInsecureWebsites":true,"blacklistUri":["string"],"blockAllUri":true,"chromiumPolicy":"string","disableBrowserHeader":true,"disableClipboard":true,"disableFileTransfer":true,"enableDevTools":true,"recordVideo":true,"vncSettings":{"colorDepth":0,"compressionLevel":0,"disableScreenResize":true,"disableServerInput":true,"forceLossless":true,"qualityLevel":0,"swapRedBlue":true,"viewOnly":true},"whitelistUri":["string"]},"reverseProxy":true,"tags":"string","uri":"string","useRemoteBrowserIsolation":true}}'
   /privileged-access/websites/{id}:
     get:
       summary: Get Privileged Website
@@ -74323,6 +74328,74 @@ paths:
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/healthmonitoring/rules/{id}/organizations' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"actions":[{"op":"ASSOCIATION_OPERATION_UNSPECIFIED","organizationObjectId":"string","type":"ASSOCIATION_TYPE_UNSPECIFIED"}]}'
+  /privileged-access/clusters:
+    get:
+      summary: List Clusters
+      description: List Jump Server clusters.
+      operationId: ClustersService_List
+      responses:
+        '200':
+          description: A successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jumpcloud.privileged_access.ListClustersReply'
+      parameters:
+        - name: filter
+          in: query
+          required: false
+          schema:
+            type: string
+          allowReserved: true
+        - name: sorting
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: maxResultCount
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+        - name: skipCount
+          in: query
+          required: false
+          schema:
+            type: integer
+            format: int32
+      tags:
+        - Privileged Access
+      security:
+        - x-api-key: []
+      x-dynamic-gateway: true
+      x-scopes:
+        - pam
+        - pam.jump-servers.readonly
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request GET \
+              --url 'https://console.jumpcloud.com/api/v2/privileged-access/clusters?filter=SOME_STRING_VALUE&sorting=SOME_STRING_VALUE&maxResultCount=SOME_INTEGER_VALUE&skipCount=SOME_INTEGER_VALUE' \
+              --header 'x-api-key: REPLACE_KEY_VALUE'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/privileged-access/clusters"
+
+            querystring = {"filter":"SOME_STRING_VALUE","sorting":"SOME_STRING_VALUE","maxResultCount":"SOME_INTEGER_VALUE","skipCount":"SOME_INTEGER_VALUE"}
+
+            headers = {"x-api-key": "REPLACE_KEY_VALUE"}
+
+            response = requests.request("GET", url, headers=headers, params=querystring)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/clusters?filter=SOME_STRING_VALUE&sorting=SOME_STRING_VALUE&maxResultCount=SOME_INTEGER_VALUE&skipCount=SOME_INTEGER_VALUE' -Method GET -Headers $headers
 components:
   schemas:
     jumpcloud.http.accesscertification.SignOffAuditReportRequest:
@@ -94200,6 +94273,8 @@ components:
     jumpcloud.privileged_access.GetWebsiteForEditReply:
       type: object
       properties:
+        clusterName:
+          type: string
         connectorDescription:
           type: string
         credentials:
@@ -94211,6 +94286,8 @@ components:
     jumpcloud.privileged_access.GetWebsiteForViewReply:
       type: object
       properties:
+        clusterName:
+          type: string
         connectorDescription:
           type: string
         website:
@@ -94872,6 +94949,9 @@ components:
       properties:
         accessPolicies:
           $ref: '#/components/schemas/jumpcloud.privileged_access.AccessPolicies'
+        clusterId:
+          type: string
+          format: byte
         connector:
           type: string
         credentialIds:
@@ -95024,6 +95104,9 @@ components:
           $ref: '#/components/schemas/jumpcloud.privileged_access.AccessPolicies'
         archived:
           type: boolean
+        clusterId:
+          type: string
+          format: byte
         connector:
           type: string
         creationDate:
@@ -95061,6 +95144,11 @@ components:
       properties:
         archived:
           type: boolean
+        clusterId:
+          type: string
+          format: byte
+        clusterName:
+          type: string
         connector:
           type: string
         connectorId:
@@ -95844,6 +95932,9 @@ components:
           $ref: '#/components/schemas/jumpcloud.privileged_access.AccessPolicies'
         archived:
           type: boolean
+        clusterId:
+          type: string
+          format: byte
         connectionString:
           type: string
         connector:
@@ -95888,6 +95979,11 @@ components:
       properties:
         archived:
           type: boolean
+        clusterId:
+          type: string
+          format: byte
+        clusterName:
+          type: string
         connector:
           type: string
         connectorId:
@@ -96137,6 +96233,8 @@ components:
     jumpcloud.privileged_access.GetDatabaseForEditReply:
       type: object
       properties:
+        clusterName:
+          type: string
         connectorDescription:
           type: string
         credentials:
@@ -96152,6 +96250,8 @@ components:
     jumpcloud.privileged_access.GetDatabaseForViewReply:
       type: object
       properties:
+        clusterName:
+          type: string
         connectorDescription:
           type: string
         database:
@@ -96222,6 +96322,8 @@ components:
     jumpcloud.privileged_access.GetServerForEditReply:
       type: object
       properties:
+        clusterName:
+          type: string
         connectorDescription:
           type: string
         credentials:
@@ -96233,6 +96335,8 @@ components:
     jumpcloud.privileged_access.GetServerForViewReply:
       type: object
       properties:
+        clusterName:
+          type: string
         connectorDescription:
           type: string
         server:
@@ -96396,6 +96500,9 @@ components:
     jumpcloud.privileged_access.MigrateResourcesRequest:
       type: object
       properties:
+        clusterTargetId:
+          type: string
+          format: byte
         connectorTargetId:
           type: string
           format: byte
@@ -96417,6 +96524,9 @@ components:
       properties:
         accessPolicies:
           $ref: '#/components/schemas/jumpcloud.privileged_access.AccessPolicies'
+        clusterId:
+          type: string
+          format: byte
         connector:
           type: string
         creationDate:
@@ -96469,6 +96579,11 @@ components:
       properties:
         archived:
           type: boolean
+        clusterId:
+          type: string
+          format: byte
+        clusterName:
+          type: string
         connector:
           type: string
         id:
@@ -96616,6 +96731,9 @@ components:
       properties:
         accessPolicies:
           $ref: '#/components/schemas/jumpcloud.privileged_access.AccessPolicies'
+        clusterId:
+          type: string
+          format: byte
         connectionString:
           type: string
         connector:
@@ -96686,6 +96804,9 @@ components:
       properties:
         accessPolicies:
           $ref: '#/components/schemas/jumpcloud.privileged_access.AccessPolicies'
+        clusterId:
+          type: string
+          format: byte
         connector:
           type: string
         credentialIds:
@@ -98131,6 +98252,49 @@ components:
       description: |-
         GetAssociationsResponse lists child organizations currently associated with the rule.
         Owner organization is excluded. Sharing intent stays on the rule (UpdateRule), not this response.
+    jumpcloud.privileged_access.ClusterListItem:
+      type: object
+      properties:
+        associatedResourceCount:
+          type: integer
+          format: int32
+        id:
+          type: string
+          format: byte
+        jumpServerCount:
+          type: integer
+          format: int32
+        name:
+          type: string
+        policy:
+          $ref: '#/components/schemas/jumpcloud.privileged_access.ClusterPolicy'
+        tags:
+          type: array
+          items:
+            type: string
+    jumpcloud.privileged_access.ClusterPolicy:
+      type: string
+      enum:
+        - CLUSTER_POLICY_UNSPECIFIED
+        - CLUSTER_POLICY_LEAST_SESSIONS
+        - CLUSTER_POLICY_ROUND_ROBIN
+        - CLUSTER_POLICY_PRIMARY_WITH_FAILOVER
+        - cluster_policy_unspecified
+        - cluster_policy_least_sessions
+        - cluster_policy_round_robin
+        - cluster_policy_primary_with_failover
+      default: CLUSTER_POLICY_UNSPECIFIED
+      description: Mirrors VaultOne ClusterPolicy.
+    jumpcloud.privileged_access.ListClustersReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/jumpcloud.privileged_access.ClusterListItem'
+        totalCount:
+          type: integer
+          format: int32
   parameters:
     jumpcloud.http.accesscertification.limit:
       name: limit

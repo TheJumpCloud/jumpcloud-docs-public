@@ -5101,3 +5101,8 @@ operations:
     base_path: /api/v2
     legacy_operation_id: RulesService_ManageAssociation
     standardized_operation_id: postApiV2HealthmonitoringRulesByIdOrganizations
+  - method: get
+    host_root_path: /api/v2/privileged-access/clusters
+    base_path: /api/v2
+    legacy_operation_id: ClustersService_List
+    standardized_operation_id: getApiV2PrivilegedAccessClusters
