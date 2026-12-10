@@ -59745,6 +59745,14 @@ components:
           type: string
       title: PolicyResult
       type: object
+    PolicyTemplateBadge:
+      description: Badge that should be displayed; none when hidden.
+      type: string
+      enum:
+        - none
+        - new
+        - updated
+      default: none
     PolicyTemplate:
       description: The shallow information about a Policy Template.
       title: PolicyTemplate
@@ -59795,6 +59803,11 @@ components:
           type:
             - string
             - "null"
+        visibilityBadge:
+          description: Badge that should be displayed; none when hidden.
+          allOf:
+            - $ref: "#/components/schemas/PolicyTemplateBadge"
+            - {}
         reference:
           description: URL to visit for further information.
           type:
@@ -59816,6 +59829,8 @@ components:
           osMetaFamily: linux
           state: ""
           alert: string
+          badge: none
+          visibilityBadge: none
           reference: string
           osRestrictions:
             - osName: string
@@ -59919,6 +59934,11 @@ components:
         behavior:
           description: Specifics about the behavior of the policy.
           type: string
+        visibilityBadge:
+          description: Badge that should be displayed; none when hidden.
+          allOf:
+            - $ref: "#/components/schemas/PolicyTemplateBadge"
+            - {}
         configFields:
           description: An unordered list of all the fields that can be configured for this Policy Template.
           items:
@@ -71239,12 +71259,16 @@ components:
             - string
             - "null"
           format: byte
-          description: Report definition ID (report_views.object_id or report_templates.object_id); hex in API. Omitted when not set.
+          description: |-
+            Report definition ID (report_views.object_id, report_templates.object_id or custom_reports.object_id), selected by report_type.
+            Must be a 12-byte object id, sent base64-encoded in JSON (base64 of the raw bytes, not of the hex string).
+            Required on create/update: the report must exist for the organization and not be deleted, otherwise the request is rejected with 400.
+            Omitted when not set.
         reportType:
           type:
             - string
             - "null"
-          description: report_view or report_template
+          description: report_view, report_template or custom_report
         scheduleFrequency:
           type: string
           title: "Stored and returned as lowercase: daily, weekly, monthly, quarterly"
