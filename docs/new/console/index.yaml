@@ -8398,7 +8398,7 @@ paths:
       tags:
         - Workflows
       summary: List Workflow runs
-      description: Get a list of workflow runs
+      description: Get a list of workflow runs. Supports Enterprise Portal aggregate org scope when authorized.
       operationId: getApiV2WorkflowsRuns
       x-scopes:
         - workflows.readonly
@@ -8408,6 +8408,23 @@ paths:
         - name: workflow_id
           in: query
           description: Workflow ID
+          schema:
+            type: string
+        - name: filter
+          in: query
+          description: |
+            Comma-separated filters using the format: field:operator:value.
+
+            Supported fields: organization_id.
+
+            Operators:
+            - Organization IDs (organization_id / Managed By): eq, ne, in, nin (hex-encoded organization ObjectIDs; in/nin use pipe (|) separators)
+
+            Multiple filters can be combined with commas and are ANDed together.
+
+            Example:
+            - organization_id:eq:507f1f77bcf86cd799439011,
+              organization_id:in:507f1f77bcf86cd799439011|507f1f77bcf86cd799439012
           schema:
             type: string
         - name: limit
@@ -8463,7 +8480,7 @@ paths:
       tags:
         - Workflows
       summary: Get workflow run by id
-      description: Get a workflow run by its ID
+      description: Get a workflow run by its ID. Supports Enterprise Portal aggregate org scope when authorized.
       operationId: getApiV2WorkflowsRunsByRunid
       x-scopes:
         - workflows.readonly
@@ -55716,6 +55733,10 @@ components:
         workflowId:
           type: string
           description: Unique identifier of the workflow
+        organization_id:
+          type: string
+          readOnly: true
+          description: Organization that owns the workflow run (Managed By). Hex-encoded organization ObjectID.
         status:
           type: string
           description: Status of the workflow run
