@@ -146,6 +146,7 @@ info:
     + __aigw__: Logs activity related to aigw.
     + __ai_admin__: Logs activity related to ai-admin.
     + __adbridge_user__: Logs activity related to adbridge user link events.
+    + __agent_management__: Logs AI Gateway, AI Admin and agent lifecycle activity.
     + __generic_di__: Logs generic Directory Insights activity, including Access Certification, Access Posture, SIEM, Certificate Authority, and GCEP.
 
     If you specify an invalid or unknown value for "service", the system responds with the list of supported values.
@@ -1240,20 +1241,20 @@ info:
 
      Field         	| Type              | Example                                                                                                                                                                                        | Description                                                                                                                           |
      ----------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-     id            	| uuid              | 5c8fcfe0e7eb500001c71062                                                                                                                                                                       | Unique id for the event.                                                                                                              |
-     event_type    	| string            | aigw_request                                                                                                                                                                                   | Event type.                                                                                                                           |
-     timestamp     	| RFC3339 Timestamp | 2019-03-04T18:08:26Z                                                                                                                                                                           | Timestamp of when the event occurred (UTC).                                                                                           |
+     id            	| uuid              | 019ed488-1757-7166-8bfc-438e52b58313                                                                                                                                                           | Unique id for the event.                                                                                                              |
+     event_type    	| string            | aigw_session_activity                                                                                                                                                                          | Event type. See Aigw Events for the full list.                                                                                        |
+     timestamp     	| RFC3339 Timestamp | 2026-06-17T07:42:29.207Z                                                                                                                                                                       | Timestamp of when the event occurred (UTC).                                                                                           |
      service       	| string            | aigw                                                                                                                                                                                           | Service that the event originated from.                                                                                               |
-     organization		| keyword           | 5a2af2a82cf2b0010053ea41                                                                                                                                                                       | Organization that the user belongs to.                                                                                                |
-     changes       	| Nested objects    | `[{"field": "route", "from": "/v1/chat", "to": "/v1/chat/completions"}]`                                                                                                                       | List of changes made in the request. You cannot search on the contents of this field.                                                 |
-     resource      	| object            | `{"name": "completion", "id": "5c86b7149fdce00001d38014", "type": "inference"}`                                                                                                                 | Resource that the event originated on.                                                                    							 |
-     initiated_by  	| object            | `{"id": "60d4d8f72c6b9226e875781a", "type": "admin", "email": "exampleadmin@example.com"}`                                                                                                     | Object that describes who initiated the request.                                                                                      |
-     auth_method		| string            | session                                                                                                                                                                                        | Session == console and api-key == api-key.                                                                                            |
-     client_ip     	| string            | 10.1.2.3                                                                                                                                                                                       | IP address the request came from.                                                                                                     |
-     user_agent    	| object            | `{"patch": "4638", "os": "Mac OS X", "major": "95", "minor": "0", "build": "", "os_minor": "15", "os_major": "10", "name": "Chrome", "os_name": "Mac OS X", "device": "Other"}`                | User agent information for the browser that submitted the request.                                                                    |
-     geoip         	| object            | `{"country_code": "US", "timezone": "America/New_York", "latitude": 33.6992, "continent_code": "NA", "region_name": "Georgia", "region_code": "GA", "longitude": -84.7478}`                    | Geo IP information for the IP address that made the request.                                                                          |
-     provider      	| uuid              | 5c86b6cf9fdce00001d3800c                                                                                                                                                                       | The org ID of the provider, if the org is a provider org.                                                                             |
-     @version      	| string            | 1                                                                                                                                                                                              | The schema version for the document object.                                                                                           |
+     organization  	| keyword           | 66dfeb1c0dfa787c1d3ab2bd                                                                                                                                                                       | Organization that the user belongs to.                                                                                                |
+     success       	| boolean           | true                                                                                                                                                                                           | Whether the activity succeeded.                                                                                                       |
+     initiated_by  	| object            | `{"id": "6859420c38db3052bb3654a6", "type": "user", "email": "user@example.com"}`                                                                                                              | User or agent that initiated the activity. `type` is `user` or `agent`.                                                               |
+     resource      	| object            | `{"name": "atl"}`                                                                                                                                                                              | Resource the event is about. On MCP tool calls, `name` is the MCP server's short name.                                                |
+     aigw_detail   	| object            | `{"activity_kind": "mcp_tool_call", "mcp_session_id": "69f9cd3d520ebb00018e17b2", "server_object_id": "69f9cd3d520ebb00018e17b2", "server_name": "atl", "server_tool_name": "getJiraIssue", "duration_ms": 2104, "outcome": "success"}` | Event-specific detail. On `aigw_session_activity`, `activity_kind` is `mcp_tool_call` or `mcp_tools_list`, and tool calls name the server and tool. Fields vary by event type. |
+     auth_method   	| string            | oauth2                                                                                                                                                                                         | Authentication method used for the MCP session.                                                                                       |
+     client_ip     	| string            | 3.134.71.189                                                                                                                                                                                   | IP address the request came from.                                                                                                     |
+     useragent     	| object            | `{"raw": "Cursor/3.7.27 (darwin arm64)", "name": "Other", "os": "Other"}`                                                                                                                      | User agent of the MCP client.                                                                                                         |
+     geoip         	| object            | `{"country_code": "US", "timezone": "America/New_York", "latitude": 39.9587, "continent_code": "NA", "region_name": "Ohio", "region_code": "OH", "longitude": -82.9987}`                       | Geo IP information for the IP address that made the request.                                                                          |
+     provider      	| uuid              | 624c75f1f1ec15036f2cb935                                                                                                                                                                       | The org ID of the provider, if the org is a provider org.                                                                             |
 
     ## AI Admin Attributes
 
@@ -1932,8 +1933,11 @@ info:
      Event                                                 | Description                                                              |
      ----------------------------------------------------- | ------------------------------------------------------------------------ |
      aigw_session_opened                                   | An AI Gateway session is established.                                     |
-     aigw_session_activity                                 | Auditable activity occurred during an AI Gateway session.                 |
-     aigw_session_closed                                   | An AI Gateway session ended.                                              |
+     aigw_session_activity                                 | An MCP tool is called, or tools are listed, during an AI Gateway session. |
+     aigw_session_closed                                   | An AI Gateway session ended.                                             |
+     aigw_credential_updated                               | An agent's outbound credentials for MCP servers are stored, replaced or removed. |
+     aigw_credential_stored                                | An outbound credential for an MCP server is stored.                      |
+     aigw_credential_deleted                               | An outbound credential for an MCP server is deleted.                     |
 
     ## AI Admin Events
 
@@ -1945,6 +1949,13 @@ info:
      redirect_uri_create                                   | A redirect URI is created.                                               |
      redirect_uri_update                                   | A redirect URI is updated.                                               |
      redirect_uri_delete                                   | A redirect URI is deleted.                                               |
+
+    ## Agent Management Events
+
+    The `agent_management` service returns events from several streams in one query. Each event keeps the `service` value of the stream it came from, so filter results on `event_type`, not on `service`.
+
+    + AI Gateway events (`service` is `aigw`): see Aigw Events.
+    + AI Admin events (`service` is `ai-admin`): see AI Admin Events.
 
     ## ADBridge Events
 
@@ -2851,6 +2862,7 @@ components:
               - aigw
               - ai_admin
               - adbridge_user
+              - agent_management
               - generic_di
         start_time:
           description: query start time, UTC in RFC3339 format
