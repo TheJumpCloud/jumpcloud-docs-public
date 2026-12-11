@@ -18525,7 +18525,10 @@ paths:
         - associations.readonly
     post:
       description: |-
-        Associates a Provider's SSO Application with an organization.
+        Associates a Provider's SSO Application with an organization that belongs
+        to the same provider. The application must live in the provider's primary
+        organization. Target organizations outside the provider return 404 for
+        both `add` and `remove` (including when no association currently exists).
 
         #### Sample Request
         ```
@@ -56484,8 +56487,9 @@ components:
     ApplicationAssociationRequest:
       properties:
         id:
-          description: The ObjectID of Organization being added or removed as an association.
+          description: ObjectID of the organization to add or remove as an association. Must belong to the provider in the path (`provider_id`). Invalid ObjectIDs return 400; organizations outside the provider return 404 for both `add` and `remove`.
           type: string
+          format: byte
         op:
           description: How to modify the Association.
           enum:
