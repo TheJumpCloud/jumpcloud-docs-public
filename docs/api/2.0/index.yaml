@@ -54240,7 +54240,7 @@ paths:
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/roles/{role_id}' -Method GET -Headers $headers
     put:
       summary: Update a role.
-      description: Updates an existing role with the specified ID.
+      description: Updates an existing role with the specified ID. For organization-owned roles, the server derives the role's provider from the organization and clears the provider association for standalone organizations. The `x-provider-id` header supplies tenant context.
       operationId: roles_update
       parameters:
         - $ref: '#/components/parameters/trait_multiTenantRequestHeaders_x-org-id'
@@ -74416,6 +74416,160 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/clusters?filter=SOME_STRING_VALUE&sorting=SOME_STRING_VALUE&maxResultCount=SOME_INTEGER_VALUE&skipCount=SOME_INTEGER_VALUE' -Method GET -Headers $headers
+  /identityrisk/postauth-profiles/{objectId}:
+    get:
+      summary: Get post-auth NHI profile by credential object_id and actor_class.
+      description: |-
+        This endpoint returns the post-auth risk profile for an NHI credential. Path object_id is the credential ObjectId; query actor_class selects the NHI class (validated by the handler when implemented).
+
+        **Example — service account:**
+        ```
+        GET /api/v2/identityrisk/postauth-profiles/{object_id}?actor_class=service_account
+        ```
+
+        **Example — admin API key:**
+        ```
+        GET /api/v2/identityrisk/postauth-profiles/{object_id}?actor_class=admin_api_key
+        ```
+
+        **Example — MCP agent:**
+        ```
+        GET /api/v2/identityrisk/postauth-profiles/{object_id}?actor_class=mcp_agent
+        ```
+      operationId: RiskProfileService_GetPostAuthProfile
+      responses:
+        '200':
+          description: A successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jumpcloud.identity_risk.PostAuthProfile'
+      parameters:
+        - name: objectId
+          description: object_id is the bson ObjectId of the NHI credential (initiated_by.id / credential_id in profile storage).
+          in: path
+          required: true
+          schema:
+            type: string
+            format: byte
+        - name: actorClass
+          description: 'Actor class for the NHI credential: "admin_api_key", "service_account", or "mcp_agent" (required query param; enforced in the API handler).'
+          in: query
+          required: false
+          schema:
+            type: string
+      tags:
+        - Identity Risk
+      security:
+        - x-api-key: []
+      x-dynamic-gateway: true
+      x-scopes:
+        - identityrisk
+        - identityrisk.readonly
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request GET \
+              --url 'https://console.jumpcloud.com/api/v2/identityrisk/postauth-profiles/{objectId}?actorClass=SOME_STRING_VALUE' \
+              --header 'x-api-key: REPLACE_KEY_VALUE'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/identityrisk/postauth-profiles/{objectId}"
+
+            querystring = {"actorClass":"SOME_STRING_VALUE"}
+
+            headers = {"x-api-key": "REPLACE_KEY_VALUE"}
+
+            response = requests.request("GET", url, headers=headers, params=querystring)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/identityrisk/postauth-profiles/{objectId}?actorClass=SOME_STRING_VALUE' -Method GET -Headers $headers
+  /identityrisk/postauth-profiles/{objectId}/trend:
+    get:
+      summary: Get post-auth NHI risk trend by credential object_id and actor_class.
+      description: |-
+        This endpoint returns the risk trend for an NHI credential over a given period. Path object_id is the credential ObjectId; query actor_class selects the NHI class (validated by the handler when implemented).
+
+        **Example — service account:**
+        ```
+        GET /api/v2/identityrisk/postauth-profiles/{object_id}/trend?actor_class=service_account&period=30d
+        ```
+
+        **Example — admin API key:**
+        ```
+        GET /api/v2/identityrisk/postauth-profiles/{object_id}/trend?actor_class=admin_api_key&period=30d
+        ```
+
+        **Example — MCP agent:**
+        ```
+        GET /api/v2/identityrisk/postauth-profiles/{object_id}/trend?actor_class=mcp_agent&period=30d
+        ```
+      operationId: RiskProfileService_GetPostAuthTrend
+      responses:
+        '200':
+          description: A successful response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/jumpcloud.identity_risk.Trend'
+      parameters:
+        - name: objectId
+          description: object_id is the bson ObjectId of the NHI credential (initiated_by.id / credential_id in profile storage).
+          in: path
+          required: true
+          schema:
+            type: string
+            format: byte
+        - name: period
+          description: The time window for the trend calculation (e.g. "7d", "30d"). Defaults to "7d" when omitted.
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: actorClass
+          description: 'Actor class for the NHI credential: "admin_api_key", "service_account", or "mcp_agent" (required query param; enforced in the API handler).'
+          in: query
+          required: false
+          schema:
+            type: string
+      tags:
+        - Identity Risk
+      security:
+        - x-api-key: []
+      x-dynamic-gateway: true
+      x-scopes:
+        - identityrisk
+        - identityrisk.readonly
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request GET \
+              --url 'https://console.jumpcloud.com/api/v2/identityrisk/postauth-profiles/{objectId}/trend?period=SOME_STRING_VALUE&actorClass=SOME_STRING_VALUE' \
+              --header 'x-api-key: REPLACE_KEY_VALUE'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/identityrisk/postauth-profiles/{objectId}/trend"
+
+            querystring = {"period":"SOME_STRING_VALUE","actorClass":"SOME_STRING_VALUE"}
+
+            headers = {"x-api-key": "REPLACE_KEY_VALUE"}
+
+            response = requests.request("GET", url, headers=headers, params=querystring)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/identityrisk/postauth-profiles/{objectId}/trend?period=SOME_STRING_VALUE&actorClass=SOME_STRING_VALUE' -Method GET -Headers $headers
 components:
   schemas:
     jumpcloud.http.accesscertification.SignOffAuditReportRequest:
@@ -92104,7 +92258,8 @@ components:
             type: string
         providerId:
           type: string
-          description: ID of the provider to associate with this role
+          x-deprecated: true
+          description: Legacy request field. The server ignores this value.
         organizationIds:
           type: array
           description: List of organization IDs to associate with this role
@@ -98344,6 +98499,18 @@ components:
         totalCount:
           type: integer
           format: int32
+    jumpcloud.identity_risk.PostAuthProfile:
+      type: object
+      properties:
+        actorClass:
+          type: string
+        objectId:
+          type: string
+          format: byte
+        profileData:
+          type: object
+          description: profile_data is the full stored NHI credential profile document (JSON-compatible).
+      description: PostAuthProfile is the post-auth NHI credential baseline (profile_data + credential object_id + actor_class echo).
   parameters:
     jumpcloud.http.accesscertification.limit:
       name: limit

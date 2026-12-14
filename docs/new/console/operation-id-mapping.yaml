@@ -5106,3 +5106,13 @@ operations:
     base_path: /api/v2
     legacy_operation_id: ClustersService_List
     standardized_operation_id: getApiV2PrivilegedAccessClusters
+  - method: get
+    host_root_path: /api/v2/identityrisk/postauth-profiles/{objectId}
+    base_path: /api/v2
+    legacy_operation_id: RiskProfileService_GetPostAuthProfile
+    standardized_operation_id: getApiV2IdentityriskPostauthProfilesByObjectid
+  - method: get
+    host_root_path: /api/v2/identityrisk/postauth-profiles/{objectId}/trend
+    base_path: /api/v2
+    legacy_operation_id: RiskProfileService_GetPostAuthTrend
+    standardized_operation_id: getApiV2IdentityriskPostauthProfilesByObjectidTrend
