@@ -78231,6 +78231,8 @@ tags:
   - name: OrganizationFeatureSettingsService
   - name: OrganizationInternalSettingsService
   - name: Organizations
+  - name: PQC Readiness
+    description: Post-quantum cryptography readiness settings, summary, and findings.
   - name: Partners
   - name: Password Manager
   - name: Password Policy
