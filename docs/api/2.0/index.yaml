@@ -7321,7 +7321,7 @@ paths:
       tags:
         - Workflows
       summary: List workflow templates
-      description: Get a list of available workflow templates
+      description: Get a list of available workflow templates. Available for a single organization and for Enterprise Portal aggregate org scope when authorized.
       operationId: listTemplates
       x-scopes:
         - workflows.readonly
@@ -7392,7 +7392,7 @@ paths:
       tags:
         - Workflows
       summary: Get workflow template
-      description: Get a single workflow template by ID
+      description: Get a single workflow template by ID. Available for a single organization and for Enterprise Portal aggregate org scope when authorized.
       operationId: getTemplate
       x-scopes:
         - workflows.readonly
