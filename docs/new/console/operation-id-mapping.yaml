@@ -5116,3 +5116,8 @@ operations:
     base_path: /api/v2
     legacy_operation_id: RiskProfileService_GetPostAuthTrend
     standardized_operation_id: getApiV2IdentityriskPostauthProfilesByObjectidTrend
+  - method: post
+    host_root_path: /api/v2/privileged-access/connectors/{connectorId}/install-tokens
+    base_path: /api/v2
+    legacy_operation_id: ConnectorsService_CreateInstallToken
+    standardized_operation_id: postApiV2PrivilegedAccessConnectorsByConnectoridInstallTokens

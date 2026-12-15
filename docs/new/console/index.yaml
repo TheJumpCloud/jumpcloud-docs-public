@@ -48938,6 +48938,45 @@ paths:
       x-scopes:
         - identityrisk
         - identityrisk.readonly
+  /api/v2/privileged-access/connectors/{connectorId}/install-tokens:
+    post:
+      summary: Create Jump Server Install Token
+      description: Create a single-use, short-lived token that installs a Jump Server through the returned install URL. The reply carries the token, its expiry and the URL.
+      operationId: postApiV2PrivilegedAccessConnectorsByConnectoridInstallTokens
+      responses:
+        "200":
+          description: A successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/jumpcloud.privileged_access.CreateInstallTokenReply"
+      parameters:
+        - name: connectorId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: byte
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                engine:
+                  type: string
+                version:
+                  type: string
+        required: true
+      tags:
+        - Privileged Access
+      security:
+        - x-api-key: []
+      x-dynamic-gateway: true
+      x-scopes:
+        - pam
+        - pam.jump-servers.create
+        - pam.jump-servers.update
 components:
   schemas:
     attribute:
@@ -76822,6 +76861,15 @@ components:
           type: object
           description: profile_data is the full stored NHI credential profile document (JSON-compatible).
       description: PostAuthProfile is the post-auth NHI credential baseline (profile_data + credential object_id + actor_class echo).
+    jumpcloud.privileged_access.CreateInstallTokenReply:
+      type: object
+      properties:
+        expiresAt:
+          type: string
+        installUrl:
+          type: string
+        token:
+          type: string
     api_v2.application:
       properties:
         _id:
