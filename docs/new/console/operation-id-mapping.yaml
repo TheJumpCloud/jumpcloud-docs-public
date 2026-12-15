@@ -1327,6 +1327,11 @@ operations:
     legacy_operation_id: graph_office365TraverseUser
     standardized_operation_id: getApiV2Office365sByOffice365IdUsers
   - method: get
+    host_root_path: /api/v2/organizations/{organization_id}/inheritance/{setting_key}
+    base_path: /api/v2
+    legacy_operation_id: enterpriseSettingsInheritance_getChildStatus
+    standardized_operation_id: getApiV2OrganizationsByOrganizationIdInheritanceBySettingKey
+  - method: get
     host_root_path: /api/v2/organizations/{id}/administratorlinks
     base_path: /api/v2
     legacy_operation_id: administratorOrganizations_listByOrganization
@@ -1956,6 +1961,16 @@ operations:
     base_path: /api/v2
     legacy_operation_id: providers_putProvider
     standardized_operation_id: putApiV2ProvidersByProviderId
+  - method: get
+    host_root_path: /api/v2/providers/{provider_id}/inheritance/{setting_key}
+    base_path: /api/v2
+    legacy_operation_id: enterpriseSettingsInheritance_getEnterpriseOverview
+    standardized_operation_id: getApiV2ProvidersByProviderIdInheritanceBySettingKey
+  - method: put
+    host_root_path: /api/v2/providers/{provider_id}/inheritance/{setting_key}/primaryDefault
+    base_path: /api/v2
+    legacy_operation_id: enterpriseSettingsInheritance_updateSettingsGovernancePrimaryDefault
+    standardized_operation_id: putApiV2ProvidersByProviderIdInheritanceBySettingKeyPrimarydefault
   - method: get
     host_root_path: /api/v2/providers/{provider_id}/organizations
     base_path: /api/v2

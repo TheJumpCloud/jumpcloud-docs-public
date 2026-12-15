@@ -17962,6 +17962,90 @@ paths:
           type: string
     x-functionalities-tags:
       - m365-read
+  /organizations/{organization_id}/inheritance/{setting_key}:
+    parameters:
+      - in: path
+        name: organization_id
+        required: true
+        schema:
+          type: string
+      - description: The logical key of a registered setting.
+        in: path
+        name: setting_key
+        required: true
+        schema:
+          type: string
+    get:
+      description: |-
+        This endpoint returns the inheritance governance of one setting for one Child Organization.
+
+        The caller must be able to access the Organization and must hold a read permission for the setting. An unregistered setting returns 404. When inheritance does not apply to the Organization, or the Primary Organization has not adopted the setting, a 200 response reports it in `status` and `reason`.
+      operationId: enterpriseSettingsInheritance_getChildStatus
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChildInheritanceStatus'
+        '400':
+          description: A malformed setting key returns `errorCode` INVALID_REQUEST. A malformed Organization id, or a session Organization header that differs from the path, is rejected before the request reaches the service, with a 400 that has no `errorCode`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '401':
+          $ref: '#/components/responses/trait_standardErrors_401'
+        '403':
+          description: 'A service account, an Organization header from a caller that is not a session, or a caller without the `organizations` or `organizations.readonly` scope gets 403 with no `errorCode`, before the request reaches the service. `errorCode` SETTING_PERMISSION_REQUIRED: the caller does not hold the read permission of the setting.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '404':
+          description: '`errorCode` ORGANIZATION_NOT_FOUND: the Organization does not exist or the caller is not a member of it. `errorCode` SETTING_NOT_REGISTERED: the setting is not registered.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '500':
+          $ref: '#/components/responses/trait_standardErrors_500'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+        - x-api-key: []
+      summary: Get the inheritance governance of a setting for a Child Organization
+      tags:
+        - Organizations
+      x-scopes:
+        - organizations
+        - organizations.readonly
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request GET \
+              --url https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key} \
+              --header 'x-api-key: REPLACE_KEY_VALUE'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key}"
+
+            headers = {"x-api-key": "REPLACE_KEY_VALUE"}
+
+            response = requests.request("GET", url, headers=headers)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key}' -Method GET -Headers $headers
   /commandTemplates:
     x-functionalities-tags:
       - command-templates
@@ -27359,6 +27443,236 @@ paths:
           type: string
     x-functionalities-tags:
       - command-templates
+  /providers/{provider_id}/inheritance/{setting_key}:
+    parameters:
+      - in: path
+        name: provider_id
+        required: true
+        schema:
+          type: string
+      - description: The logical key of a registered setting.
+        in: path
+        name: setting_key
+        required: true
+        schema:
+          type: string
+    get:
+      description: |-
+        This endpoint returns the inheritance governance of one setting across the Child Organizations of the Provider's Primary Organization.
+
+        The Provider must be the caller's Provider and must have a Primary Organization, and the caller must be a member of that Primary Organization. The caller needs the Enterprise Configuration read permission (the `providers.readonly` or `providers` scope) and the read permission of the setting. The Children are the Provider's Organizations that the caller can access. The selected Organization header does not change the result. The `counts` ignore `filter` and `search`; `totalCount` and `results` apply them. The response is a snapshot of one request.
+      operationId: enterpriseSettingsInheritance_getEnterpriseOverview
+      parameters:
+        - description: The number of Children to return, from 1 to 100. The default is 10.
+          in: query
+          name: limit
+          schema:
+            type: integer
+        - description: The number of Children to skip. The default is 0.
+          in: query
+          name: skip
+          schema:
+            type: integer
+        - description: Text matched, ignoring case, against the Child Organization name. At most 100 characters.
+          in: query
+          name: search
+          schema:
+            type: string
+          allowReserved: true
+        - description: Filters the Children. Each filter is `<field>:eq:<value>`, and a Child must match all of them. The fields are `mode` (`INHERIT`, `INHERIT_OR_OVERRIDE`), `state` (`INHERITED`, `OVERRIDDEN`) and `status` (`CONFIGURED`, `UNCONFIGURED`). Separate several filters with commas.
+          in: query
+          name: filter
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+          allowReserved: true
+        - description: The field to sort by, `name` or `-name` for descending. The default is `name`. Names compare by character code, so upper case sorts before lower case, and the Organization id breaks ties.
+          in: query
+          name: sort
+          schema:
+            type: string
+          allowReserved: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnterpriseInheritanceOverview'
+        '400':
+          description: A malformed setting key, a query parameter outside its documented values, or a query parameter the endpoint does not support returns `errorCode` INVALID_REQUEST. A malformed Provider id, or a `limit` or `skip` that is not a number, is rejected before the request reaches the service, with a 400 that has no `errorCode`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '401':
+          $ref: '#/components/responses/trait_standardErrors_401'
+        '403':
+          description: 'A service account, an Organization header from a caller that is not a session, or a caller without the Enterprise Configuration read permission gets 403 with no `errorCode`, before the request reaches the service. `errorCode` SETTING_PERMISSION_REQUIRED: the caller does not hold the read permission of the setting.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '404':
+          description: '`errorCode` ORGANIZATION_NOT_FOUND: the Provider has no Primary Organization, or the caller is not a member of it. `errorCode` SETTING_NOT_REGISTERED: the setting is not registered. A Provider other than the caller''s returns 404 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '500':
+          $ref: '#/components/responses/trait_standardErrors_500'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+        - x-api-key: []
+      summary: Get the inheritance governance of a setting across the Children of the Provider's Primary Organization
+      tags:
+        - Providers
+      x-scopes:
+        - providers
+        - providers.readonly
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request GET \
+              --url 'https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}?limit=SOME_INTEGER_VALUE&skip=SOME_INTEGER_VALUE&search=SOME_STRING_VALUE&filter=SOME_ARRAY_VALUE&sort=SOME_STRING_VALUE' \
+              --header 'x-api-key: REPLACE_KEY_VALUE'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}"
+
+            querystring = {"limit":"SOME_INTEGER_VALUE","skip":"SOME_INTEGER_VALUE","search":"SOME_STRING_VALUE","filter":"SOME_ARRAY_VALUE","sort":"SOME_STRING_VALUE"}
+
+            headers = {"x-api-key": "REPLACE_KEY_VALUE"}
+
+            response = requests.request("GET", url, headers=headers, params=querystring)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}?limit=SOME_INTEGER_VALUE&skip=SOME_INTEGER_VALUE&search=SOME_STRING_VALUE&filter=SOME_ARRAY_VALUE&sort=SOME_STRING_VALUE' -Method GET -Headers $headers
+  /providers/{provider_id}/inheritance/{setting_key}/primaryDefault:
+    parameters:
+      - in: path
+        name: provider_id
+        required: true
+        schema:
+          type: string
+      - description: The logical key of a registered setting.
+        in: path
+        name: setting_key
+        required: true
+        schema:
+          type: string
+    put:
+      description: |-
+        This endpoint changes the mode of the default that the Provider's Primary Organization adopted for one setting.
+
+        The Provider must be the caller's Provider and must have a Primary Organization, and the caller must be a member of that Primary Organization. The caller needs the Enterprise Configuration permission (the `providers` scope) and the write permission of the setting. The default must already exist; this endpoint never creates one. `expectedVersion` must be the stored version, even when the mode does not change. A request with the stored mode changes nothing and returns the stored default. Child Organizations and setting values are not changed. The selected Organization header does not change the result.
+      operationId: enterpriseSettingsInheritance_updateSettingsGovernancePrimaryDefault
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InheritancePrimaryDefaultUpdateRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InheritancePrimaryDefaultUpdateResponse'
+        '400':
+          description: '`errorCode` INVALID_REQUEST: the setting key or the request is not valid. `errorCode` UNSUPPORTED_MODE: the setting does not support the mode. A body the request validator rejects, or a malformed `provider_id`, returns 400 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '401':
+          $ref: '#/components/responses/trait_standardErrors_401'
+        '403':
+          description: '`errorCode` SETTING_PERMISSION_REQUIRED: the caller does not have the write permission of the setting. A service account, a caller without the `providers` scope, or an API key or OAuth caller that sends the selected Organization header returns 403 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '404':
+          description: '`errorCode` ORGANIZATION_NOT_FOUND: the Provider has no Primary Organization, or the caller is not a member of it. `errorCode` SETTING_NOT_REGISTERED: the setting is not registered. A Provider other than the caller''s returns 404 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '409':
+          description: '`errorCode` VERSION_CONFLICT: `expectedVersion` is not the stored version. Read the default again before retrying.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '412':
+          description: '`errorCode` INHERITANCE_NOT_APPLICABLE: inheritance does not apply to the Provider. `errorCode` SETTING_NOT_ADOPTED: the Primary Organization has not adopted the setting.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '500':
+          $ref: '#/components/responses/trait_standardErrors_500'
+        '503':
+          description: Service Unavailable. The change may have been stored; read the default again before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+        - x-api-key: []
+      summary: Update the Primary default mode of a setting
+      tags:
+        - Providers
+      x-scopes:
+        - providers
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request PUT \
+              --url https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}/primaryDefault \
+              --header 'content-type: application/json' \
+              --header 'x-api-key: REPLACE_KEY_VALUE' \
+              --data '{"mode":"INHERIT","expectedVersion":1}'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}/primaryDefault"
+
+            payload = {
+                "mode": "INHERIT",
+                "expectedVersion": 1
+            }
+            headers = {
+                "x-api-key": "REPLACE_KEY_VALUE",
+                "content-type": "application/json"
+            }
+
+            response = requests.request("PUT", url, json=payload, headers=headers)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $headers.Add("content-type", "application/json")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}/primaryDefault' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"mode":"INHERIT","expectedVersion":1}'
   /providers/{provider_id}/organizations:
     get:
       description: This endpoint returns a list of the Organizations associated with the Provider. You must be associated with the provider to use this route.
@@ -80094,6 +80408,177 @@ components:
             errorCode:
               type: string
               description: Optional stable machine-readable error identifier (for example MSP trial errors).
+    InheritanceConfiguration:
+      description: The stored inheritance configuration of a Child Organization for one setting.
+      properties:
+        mode:
+          type: string
+          enum:
+            - INHERIT
+            - INHERIT_OR_OVERRIDE
+        state:
+          type: string
+          enum:
+            - INHERITED
+            - OVERRIDDEN
+        version:
+          type: integer
+          description: The version of the stored configuration.
+      type:
+        - object
+        - 'null'
+    InheritancePrimaryDefault:
+      description: The default the Primary Organization adopted for one setting.
+      properties:
+        mode:
+          type: string
+          enum:
+            - INHERIT
+            - INHERIT_OR_OVERRIDE
+        version:
+          type: integer
+          description: The version of the stored default.
+      type:
+        - object
+        - 'null'
+    InheritancePrimaryDefaultUpdateRequest:
+      type: object
+      description: The new mode of a Primary default, and the version of the default the caller read.
+      additionalProperties: false
+      required:
+        - mode
+        - expectedVersion
+      properties:
+        mode:
+          type: string
+          enum:
+            - INHERIT
+            - INHERIT_OR_OVERRIDE
+        expectedVersion:
+          type: integer
+          minimum: 1
+          description: The stored version the caller read. Required even when the mode does not change.
+    InheritancePrimaryDefaultUpdateResponse:
+      type: object
+      description: The Primary default as stored after the request.
+      additionalProperties: false
+      required:
+        - mode
+        - version
+      properties:
+        mode:
+          type: string
+          enum:
+            - INHERIT
+            - INHERIT_OR_OVERRIDE
+        version:
+          type: integer
+          description: The version of the stored default.
+    ChildInheritanceStatus:
+      type: object
+      description: The inheritance governance of one setting for one Child Organization. `configuration` is present only when `status` is CONFIGURED, and null otherwise.
+      properties:
+        settingKey:
+          type: string
+        organizationId:
+          type: string
+        supportedModes:
+          type: array
+          items:
+            type: string
+            enum:
+              - INHERIT
+              - INHERIT_OR_OVERRIDE
+        status:
+          type: string
+          enum:
+            - NOT_APPLICABLE
+            - NOT_ADOPTED
+            - UNCONFIGURED
+            - CONFIGURED
+        reason:
+          description: Why the status is NOT_APPLICABLE or UNCONFIGURED. Null otherwise.
+          type:
+            - string
+            - 'null'
+        configuration:
+          $ref: '#/components/schemas/InheritanceConfiguration'
+        canUpdateState:
+          type: boolean
+          description: A hint for the UI. It never grants access, and every update is authorized again.
+    EnterpriseInheritanceCounts:
+      description: Counts over every Child the caller can access, before filter and search.
+      properties:
+        total:
+          type: integer
+        unconfigured:
+          type: integer
+        byMode:
+          type: object
+          additionalProperties:
+            type: integer
+        byState:
+          type: object
+          additionalProperties:
+            type: integer
+      type:
+        - object
+        - 'null'
+    EnterpriseInheritanceChild:
+      type: object
+      description: The inheritance governance of one Child Organization.
+      properties:
+        organizationId:
+          type: string
+        name:
+          type: string
+        status:
+          type: string
+          enum:
+            - CONFIGURED
+            - UNCONFIGURED
+        reason:
+          type:
+            - string
+            - 'null'
+        configuration:
+          $ref: '#/components/schemas/InheritanceConfiguration'
+    EnterpriseInheritanceOverview:
+      type: object
+      description: The inheritance governance of one setting across the Children of a Primary Organization.
+      properties:
+        settingKey:
+          type: string
+        primaryOrganizationId:
+          type: string
+        supportedModes:
+          type: array
+          items:
+            type: string
+            enum:
+              - INHERIT
+              - INHERIT_OR_OVERRIDE
+        status:
+          type: string
+          enum:
+            - NOT_APPLICABLE
+            - NOT_ADOPTED
+            - ADOPTED
+        reason:
+          type:
+            - string
+            - 'null'
+        primaryDefault:
+          $ref: '#/components/schemas/InheritancePrimaryDefault'
+        counts:
+          $ref: '#/components/schemas/EnterpriseInheritanceCounts'
+        totalCount:
+          type: integer
+          description: The number of Children that match filter and search.
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EnterpriseInheritanceChild'
     GSuiteBuiltinTranslation:
       description: |
         Built-in translations for G Suite export:
