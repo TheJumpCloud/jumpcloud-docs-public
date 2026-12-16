@@ -18055,6 +18055,109 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key}' -Method GET -Headers $headers
+    patch:
+      description: |-
+        This endpoint changes the inheritance state of one setting for one Child Organization, from the Child Organization's own context. OVERRIDDEN lets the Child Organization keep its own value; INHERITED returns it to the Primary Organization's value.
+
+        Moving to INHERITED stores the new state first, then applies the Primary Organization's value through the setting's integration. The stored state stands whatever that application's outcome, which is reported separately in `integration`. A request for the state already stored changes nothing and does not apply the value again.
+
+        The caller must be a member of the Organization and must hold the write permission of the setting. A Child Organization can override only while the mode is INHERIT_OR_OVERRIDE. `mode` is never accepted on this endpoint, whatever the caller's authority: a request that includes it is refused with 403. Mode changes belong to the Enterprise governance API (`PATCH /providers/{provider_id}/inheritance/{setting_key}/children`). `expectedVersion` is the stored version, required even when nothing changes.
+
+        The response is the stored configuration, with `integration` only when the Child Organization moved to INHERITED.
+      operationId: enterpriseSettingsInheritance_updateChildState
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InheritanceChildStateUpdateRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InheritanceChildStateUpdateResponse'
+        '400':
+          description: '`errorCode` INVALID_REQUEST: the setting key is malformed, or `expectedVersion` is above the supported limit. A body the request validator rejects, a malformed Organization id, or a session Organization header that differs from the path returns 400 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '401':
+          $ref: '#/components/responses/trait_standardErrors_401'
+        '403':
+          description: '`errorCode` SETTING_PERMISSION_REQUIRED: the caller does not hold the write permission of the setting. `errorCode` ENTERPRISE_AUTHORIZATION_REQUIRED: the request includes `mode`, which this endpoint never accepts; mode changes belong to the Enterprise governance API. `errorCode` OVERRIDE_NOT_PERMITTED: the mode is INHERIT, so the Child Organization cannot override. A service account, an Organization header from a caller that is not a session, or a caller without the `organizations` scope gets 403 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '404':
+          description: '`errorCode` ORGANIZATION_NOT_FOUND: the Organization does not exist or the caller is not a member of it. `errorCode` SETTING_NOT_REGISTERED: the setting is not registered.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '409':
+          description: '`errorCode` VERSION_CONFLICT: `expectedVersion` is not the stored version. Read the Child Organization again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '412':
+          description: '`errorCode` INHERITANCE_NOT_APPLICABLE: inheritance does not apply to the Organization, for example because it is the Primary Organization. `errorCode` SETTING_NOT_ADOPTED: the Primary Organization has not adopted the setting. `errorCode` CHILD_RECORD_MISSING, CHILD_RECORD_STALE or CHILD_RECORD_INCONSISTENT: the Child Organization has no valid configuration for the setting. `errorCode` INTEGRATION_NOT_REGISTERED: the Primary Organization''s value cannot be applied for this setting.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '500':
+          $ref: '#/components/responses/trait_standardErrors_500'
+        '503':
+          description: Service Unavailable. A read failed, or the change could not be confirmed; read the Child Organization again before retrying.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+        - x-api-key: []
+      summary: Update the inheritance state of a setting for a Child Organization
+      tags:
+        - Organizations
+      x-scopes:
+        - organizations
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request PATCH \
+              --url https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key} \
+              --header 'content-type: application/json' \
+              --header 'x-api-key: REPLACE_KEY_VALUE' \
+              --data '{"state":"INHERITED","expectedVersion":1,"mode":null}'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key}"
+
+            payload = {
+                "state": "INHERITED",
+                "expectedVersion": 1,
+                "mode": None
+            }
+            headers = {
+                "x-api-key": "REPLACE_KEY_VALUE",
+                "content-type": "application/json"
+            }
+
+            response = requests.request("PATCH", url, json=payload, headers=headers)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $headers.Add("content-type", "application/json")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key}' -Method PATCH -Headers $headers -ContentType 'application/json' -Body '{"state":"INHERITED","expectedVersion":1,"mode":null}'
   /commandTemplates:
     x-functionalities-tags:
       - command-templates
@@ -27682,6 +27785,117 @@ paths:
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $headers.Add("content-type", "application/json")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}/primaryDefault' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"mode":"INHERIT","expectedVersion":1}'
+  /providers/{provider_id}/inheritance/{setting_key}/children:
+    parameters:
+      - in: path
+        name: provider_id
+        required: true
+        schema:
+          type: string
+      - description: The logical key of a registered setting.
+        in: path
+        name: setting_key
+        required: true
+        schema:
+          type: string
+    patch:
+      description: |-
+        This endpoint changes the mode and state of one setting for Child Organizations of the Provider's Primary Organization. Each listed Child is updated separately and has its own result; a change is not undone when another Child fails.
+
+        The Provider must be the caller's Provider and must have a Primary Organization, and the caller must be a member of that Primary Organization and of every listed Child. The caller needs the Enterprise Configuration permission (the `providers` scope) and the write permission of the setting, and the Primary Organization must have adopted the setting. Each update needs `expectedVersion`, the stored version of that Child, even when nothing changes; without `mode`, the stored mode is kept. A request lists up to 16 Children, each at most once. The selected Organization header does not change the result.
+
+        The response has one result for each update, in the order of the request. `result` is UPDATED (stored), UNCHANGED (nothing to change), REJECTED (nothing stored; `error` says why: 400, 409 or 412 as for a single change, or 503 when the change was not saved and can be sent again) or UNCONFIRMED (the change may or may not be stored; read the Children again before retrying). `integration` is present only when an UPDATED Child moved back to INHERITED, and reports whether the Primary Organization's value was applied.
+      operationId: enterpriseSettingsInheritance_updateSettingsGovernanceChildren
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InheritanceChildrenUpdateRequest'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InheritanceChildrenUpdateResponse'
+        '400':
+          description: '`errorCode` INVALID_REQUEST: the setting key or the request is not valid, or it lists a Child twice. `errorCode` UNSUPPORTED_MODE: the setting does not support a requested mode. `errorCode` INVALID_COMBINATION: an update asks for INHERIT with OVERRIDDEN. A body the request validator rejects, or a malformed `provider_id`, returns 400 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '401':
+          $ref: '#/components/responses/trait_standardErrors_401'
+        '403':
+          description: '`errorCode` SETTING_PERMISSION_REQUIRED: the caller does not have the write permission of the setting. A service account, a caller without the `providers` scope, or an API key or OAuth caller that sends the selected Organization header returns 403 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '404':
+          description: '`errorCode` ORGANIZATION_NOT_FOUND: the Provider has no Primary Organization, the caller is not a member of it, or a listed Organization is not a Child of it that the caller can access. `errorCode` SETTING_NOT_REGISTERED: the setting is not registered. A Provider other than the caller''s returns 404 with no `errorCode`.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '412':
+          description: '`errorCode` INHERITANCE_NOT_APPLICABLE: inheritance does not apply to the Provider. `errorCode` SETTING_NOT_ADOPTED: the Primary Organization has not adopted the setting.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorWithErrorCode'
+        '500':
+          $ref: '#/components/responses/trait_standardErrors_500'
+        '503':
+          description: Service Unavailable. Nothing was changed; the request can be sent again.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+        - x-api-key: []
+      summary: Update the inheritance of a setting for Child Organizations
+      tags:
+        - Providers
+      x-scopes:
+        - providers
+      x-codeSamples:
+        - lang: Shell
+          source: |-
+            curl --request PATCH \
+              --url https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}/children \
+              --header 'content-type: application/json' \
+              --header 'x-api-key: REPLACE_KEY_VALUE' \
+              --data '{"updates":[{"organizationId":"string","mode":"INHERIT","state":"INHERITED","expectedVersion":1}]}'
+        - lang: Python
+          source: |-
+            import requests
+
+            url = "https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}/children"
+
+            payload = {"updates": [
+                    {
+                        "organizationId": "string",
+                        "mode": "INHERIT",
+                        "state": "INHERITED",
+                        "expectedVersion": 1
+                    }
+                ]}
+            headers = {
+                "x-api-key": "REPLACE_KEY_VALUE",
+                "content-type": "application/json"
+            }
+
+            response = requests.request("PATCH", url, json=payload, headers=headers)
+
+            print(response.text)
+        - lang: Powershell
+          source: |-
+            $headers=@{}
+            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $headers.Add("content-type", "application/json")
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/providers/{provider_id}/inheritance/{setting_key}/children' -Method PATCH -Headers $headers -ContentType 'application/json' -Body '{"updates":[{"organizationId":"string","mode":"INHERIT","state":"INHERITED","expectedVersion":1}]}'
   /providers/{provider_id}/organizations:
     get:
       description: This endpoint returns a list of the Organizations associated with the Provider. You must be associated with the provider to use this route.
@@ -80483,6 +80697,164 @@ components:
         version:
           type: integer
           description: The version of the stored default.
+    InheritanceChildrenUpdateRequest:
+      type: object
+      description: The Child Organizations to update, each with the version of its configuration the caller read.
+      additionalProperties: false
+      required:
+        - updates
+      properties:
+        updates:
+          type: array
+          minItems: 1
+          maxItems: 16
+          items:
+            $ref: '#/components/schemas/InheritanceChildUpdate'
+    InheritanceChildUpdate:
+      type: object
+      description: The new mode and state of one Child Organization. Without `mode`, the stored mode is kept.
+      additionalProperties: false
+      required:
+        - organizationId
+        - state
+        - expectedVersion
+      properties:
+        organizationId:
+          type: string
+          pattern: ^[0-9a-fA-F]{24}$
+        mode:
+          type: string
+          enum:
+            - INHERIT
+            - INHERIT_OR_OVERRIDE
+        state:
+          type: string
+          enum:
+            - INHERITED
+            - OVERRIDDEN
+        expectedVersion:
+          type: integer
+          minimum: 1
+          description: The stored version the caller read. Required even when nothing changes.
+    InheritanceChildrenUpdateResponse:
+      type: object
+      description: One result for each update, in the order of the request.
+      additionalProperties: false
+      required:
+        - results
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/InheritanceChildUpdateResult'
+    InheritanceChildUpdateResult:
+      type: object
+      description: 'The result of one update. `result` reports the stored configuration: UPDATED (stored), UNCHANGED (nothing to change), REJECTED (nothing stored; `error` says why) or UNCONFIRMED (the change may or may not be stored; read the Child again before retrying). `configuration` is present for UPDATED and UNCHANGED, `error` for REJECTED, and `integration` only when an UPDATED Child moved back to INHERITED. A field that does not apply is absent.'
+      additionalProperties: false
+      required:
+        - organizationId
+        - result
+      properties:
+        organizationId:
+          type: string
+        result:
+          type: string
+          enum:
+            - UPDATED
+            - UNCHANGED
+            - REJECTED
+            - UNCONFIRMED
+        configuration:
+          $ref: '#/components/schemas/InheritanceChildConfiguration'
+        error:
+          $ref: '#/components/schemas/ErrorWithErrorCode'
+        integration:
+          $ref: '#/components/schemas/InheritanceIntegrationResult'
+    InheritanceChildConfiguration:
+      type: object
+      description: The stored inheritance configuration of a Child Organization for one setting.
+      additionalProperties: false
+      required:
+        - mode
+        - state
+        - version
+      properties:
+        mode:
+          type: string
+          enum:
+            - INHERIT
+            - INHERIT_OR_OVERRIDE
+        state:
+          type: string
+          enum:
+            - INHERITED
+            - OVERRIDDEN
+        version:
+          type: integer
+          description: The version of the stored configuration.
+    InheritanceIntegrationResult:
+      type: object
+      description: Whether the Primary Organization's value was applied to the Child. FAILED with `reason` TIMEOUT means the value may still be applied.
+      additionalProperties: false
+      required:
+        - outcome
+      properties:
+        outcome:
+          type: string
+          enum:
+            - APPLIED
+            - UNCHANGED
+            - SKIPPED
+            - ACCEPTED
+            - FAILED
+        reason:
+          type: string
+          enum:
+            - TIMEOUT
+    InheritanceChildStateUpdateRequest:
+      type: object
+      description: A change of the inheritance state of one setting, from the Child Organization's own context.
+      additionalProperties: false
+      required:
+        - state
+        - expectedVersion
+      properties:
+        state:
+          type: string
+          description: OVERRIDDEN lets the Child Organization keep its own value; INHERITED returns it to the Primary Organization's value, which is then applied through the setting's integration.
+          enum:
+            - INHERITED
+            - OVERRIDDEN
+        expectedVersion:
+          type: integer
+          minimum: 1
+          description: The stored version of the Child Organization's configuration, required even when nothing changes.
+        mode:
+          description: Not accepted. This endpoint never changes the mode, whatever the caller's authority; any value here, null included, is refused with 403 ENTERPRISE_AUTHORIZATION_REQUIRED. Mode changes belong to the Enterprise governance API.
+    InheritanceChildStateUpdateResponse:
+      type: object
+      description: The stored configuration after the request. `integration` is present only when the Child Organization moved to INHERITED, and reports the value application separately from the stored change.
+      additionalProperties: false
+      required:
+        - mode
+        - state
+        - version
+      properties:
+        mode:
+          type: string
+          enum:
+            - INHERIT
+            - INHERIT_OR_OVERRIDE
+        state:
+          type: string
+          enum:
+            - INHERITED
+            - OVERRIDDEN
+        version:
+          type: integer
+          description: The version of the stored configuration.
+        integration:
+          $ref: '#/components/schemas/InheritanceIntegrationResult'
     ChildInheritanceStatus:
       type: object
       description: The inheritance governance of one setting for one Child Organization. `configuration` is present only when `status` is CONFIGURED, and null otherwise.

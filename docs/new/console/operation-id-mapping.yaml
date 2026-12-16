@@ -1331,6 +1331,11 @@ operations:
     base_path: /api/v2
     legacy_operation_id: enterpriseSettingsInheritance_getChildStatus
     standardized_operation_id: getApiV2OrganizationsByOrganizationIdInheritanceBySettingKey
+  - method: patch
+    host_root_path: /api/v2/organizations/{organization_id}/inheritance/{setting_key}
+    base_path: /api/v2
+    legacy_operation_id: enterpriseSettingsInheritance_updateChildState
+    standardized_operation_id: patchApiV2OrganizationsByOrganizationIdInheritanceBySettingKey
   - method: get
     host_root_path: /api/v2/organizations/{id}/administratorlinks
     base_path: /api/v2
@@ -1971,6 +1976,11 @@ operations:
     base_path: /api/v2
     legacy_operation_id: enterpriseSettingsInheritance_updateSettingsGovernancePrimaryDefault
     standardized_operation_id: putApiV2ProvidersByProviderIdInheritanceBySettingKeyPrimarydefault
+  - method: patch
+    host_root_path: /api/v2/providers/{provider_id}/inheritance/{setting_key}/children
+    base_path: /api/v2
+    legacy_operation_id: enterpriseSettingsInheritance_updateSettingsGovernanceChildren
+    standardized_operation_id: patchApiV2ProvidersByProviderIdInheritanceBySettingKeyChildren
   - method: get
     host_root_path: /api/v2/providers/{provider_id}/organizations
     base_path: /api/v2
