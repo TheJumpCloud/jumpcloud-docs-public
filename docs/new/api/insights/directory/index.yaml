@@ -2938,8 +2938,9 @@ components:
             type: object
             additionalProperties: true
         next_cursor:
-          type: string
-          nullable: true
+          type:
+            - string
+            - "null"
           description: Present when more events remain in the requested window
     EventsPullNotAvailableError:
       type: object
