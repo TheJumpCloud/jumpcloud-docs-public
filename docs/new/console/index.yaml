@@ -66637,6 +66637,11 @@ components:
               name:
                 type: string
                 description: The command name.
+              commandType:
+                description: Target OS of the saved command (`linux`, `mac`, or `windows`). Null when the saved command is missing.
+                type:
+                  - string
+                  - "null"
               system:
                 type: string
                 description: The ID of the device the command is bound to.
