@@ -47181,13 +47181,13 @@ paths:
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/providers/{provider_id}/billing/contract' -Method GET -Headers $headers
   /devices/settings/signinwithjumpcloud:
     get:
-      summary: Get the Sign In with JumpCloud Settings
+      summary: Get Sign In with JumpCloud settings by organization
       description: |-
         Gets the Sign In with JumpCloud Settings for an Organization.
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/devices/settings/signinwithjumpcloud \
+        curl -X GET /api/v2/devices/settings/signinwithjumpcloud \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -47270,13 +47270,13 @@ paths:
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/devices/settings/signinwithjumpcloud?organizationObjectId=SOME_STRING_VALUE' -Method GET -Headers $headers
     put:
-      summary: Set the Sign In with JumpCloud Settings
+      summary: Update Sign In with JumpCloud settings
       description: |-
         Sets the Sign In with JumpCloud Settings for an Organization.
 
         #### Sample Request
         ```
-        curl -X PUT https://console.jumpcloud.com/api/v2/devices/settings/signinwithjumpcloud \
+        curl -X PUT /api/v2/devices/settings/signinwithjumpcloud \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}' \
@@ -47887,13 +47887,13 @@ paths:
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/google-emm/enterprises/{enterpriseId}/enrollment-tokens/{tokenId}' -Method GET -Headers $headers
   /systems/{systemObjectId}/aggregated-policy-stats:
     get:
-      summary: Get the Aggregated Policy Stats for a System
+      summary: Get aggregated policy stats by system
       description: |-
         Gets the aggregated policy stats for a system.
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/systems/{system_object_id}/aggregated-policy-stats \
+        curl -X GET /api/v2/systems/{system_object_id}/aggregated-policy-stats \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -48008,7 +48008,7 @@ paths:
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/microsoft-mdm/configuration-files' -Method POST -Headers $headers -ContentType 'application/json' -Body '{}'
   /devices/settings/defaultpasswordsync:
     get:
-      summary: Get the Default Password Sync Setting
+      summary: Get default password sync setting by organization
       description: Gets the Default Password Sync Setting for an Organization.
       operationId: SystemsOrgSettings_GetDefaultPasswordSyncSettings
       responses:
@@ -48088,7 +48088,7 @@ paths:
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/devices/settings/defaultpasswordsync?organizationObjectId=SOME_STRING_VALUE' -Method GET -Headers $headers
     put:
-      summary: Set the Default Password Sync Setting
+      summary: Update default password sync setting
       description: Sets the Default Password Sync Setting for an Organization.
       operationId: SystemsOrgSettings_SetDefaultPasswordSyncSettings
       responses:
@@ -49276,7 +49276,7 @@ paths:
   /object-storage/items:
     get:
       summary: List the Items stored in Object Storage
-      description: "List the current Object Storage Items for an Organization.\n\n#### Sample Request\n```\ncurl -X GET https://console.jumpcloud.com/api/v2/object-storage/items \\\n  -H 'Accept: application/json' \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-api-key:{API_KEY}'\n```\n\n\tNote: The `limit` maximum is 100 ObjectStorageItems in a single response.\n\n\tMSP Note: Currently ObjectStorage can only operate in the context of a single organization."
+      description: "List the current Object Storage Items for an Organization.\n\n#### Sample Request\n```\ncurl -X GET /api/v2/object-storage/items \\\n  -H 'Accept: application/json' \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-api-key:{API_KEY}'\n```\n\n\tNote: The `limit` maximum is 100 ObjectStorageItems in a single response.\n\n\tMSP Note: Currently ObjectStorage can only operate in the context of a single organization."
       operationId: ObjectStorage_ListObjectStorageItemsPublic
       responses:
         '200':
@@ -49400,7 +49400,7 @@ paths:
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/object-storage/items?filter=SOME_ARRAY_VALUE&fields=SOME_ARRAY_VALUE&skip=SOME_STRING_VALUE&sort=SOME_ARRAY_VALUE&limit=SOME_STRING_VALUE' -Method GET -Headers $headers
   /object-storage/status:
     get:
-      summary: Get the current Object Storage status
+      summary: Get object storage status by organization
       description: Get the current status of Object Storage.
       operationId: ObjectStorage_GetStatus
       responses:
@@ -50714,13 +50714,13 @@ paths:
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/applemdms/{deviceManagerObjectId}/devices/{deviceObjectId}/lostmode' -Method POST -Headers $headers -ContentType 'application/json' -Body '{"disableLostMode":{},"enableLostMode":{"footnote":"string","message":"string","phoneNumber":"string"}}'
   /devices/settings/ssao:
     get:
-      summary: Get the SSAO Devices Settings for an Organization
+      summary: Get SSAO device settings by organization
       description: |-
         Gets the SSAO devices Settings for an Organization.
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/devices/settings/ssao \
+        curl -X GET /api/v2/devices/settings/ssao \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -50803,13 +50803,13 @@ paths:
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/devices/settings/ssao?organizationObjectId=SOME_STRING_VALUE' -Method GET -Headers $headers
     put:
-      summary: Set the SSAO Devices Settings for an Organization
+      summary: Update SSAO device settings
       description: |-
         Sets the SSAO devices Settings for an Organization.
 
         #### Sample Request
         ```
-        curl -X PUT https://console.jumpcloud.com/api/v2/devices/settings/ssao \
+        curl -X PUT /api/v2/devices/settings/ssao \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}' \
@@ -50914,7 +50914,7 @@ paths:
   /software/catalog/apps:
     get:
       summary: List the App Catalog
-      description: "List the current App Catalog Items.\n\n#### Sample Request\n```\ncurl -X GET https://console.jumpcloud.com/api/v2/software/catalog/apps \\\n  -H 'Accept: application/json' \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-api-key:{API_KEY}'\n```\n\n\tNote: The list results can be filtered by `name`, `operating_system`, and `installer_type` while sorting is only allowed on `name`.\tNote: The `limit` maximum is 100 App Catalog Items in a single response."
+      description: "List the current App Catalog Items.\n\n#### Sample Request\n```\ncurl -X GET /api/v2/software/catalog/apps \\\n  -H 'Accept: application/json' \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-api-key:{API_KEY}'\n```\n\n\tNote: The list results can be filtered by `name`, `operating_system`, and `installer_type` while sorting is only allowed on `name`.\tNote: The `limit` maximum is 100 App Catalog Items in a single response."
       operationId: AppCatalog_ListAppCatalogItems
       responses:
         '200':
@@ -51044,7 +51044,7 @@ paths:
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/software/catalog/apps/{object_id} \
+        curl -X GET /api/v2/software/catalog/apps/{object_id} \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -51375,7 +51375,7 @@ paths:
   /systems/views:
     get:
       summary: List the Items stored in SavedViews
-      description: "List the saved views for an Organization.\n\n#### Sample Request\n```\ncurl -X GET https://console.jumpcloud.com/api/v2/systems/views \\\n  -H 'Accept: application/json' \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-api-key:{API_KEY}'\n```\n\n\tNote: The `limit` maximum is 1000 Saved Views in a single response."
+      description: "List the saved views for an Organization.\n\n#### Sample Request\n```\ncurl -X GET /api/v2/systems/views \\\n  -H 'Accept: application/json' \\\n  -H 'Content-Type: application/json' \\\n  -H 'x-api-key:{API_KEY}'\n```\n\n\tNote: The `limit` maximum is 1000 Saved Views in a single response."
       operationId: SavedViews_List
       responses:
         '200':
@@ -51468,7 +51468,7 @@ paths:
 
         #### Sample Request
         ```
-        curl -X POST https://console.jumpcloud.com/api/v2/systems/views \
+        curl -X POST /api/v2/systems/views \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key: {API_KEY}' \
@@ -73411,7 +73411,7 @@ paths:
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/privileged-access/files/temp-download?fileToken=SOME_STRING_VALUE' -Method GET -Headers $headers
   /devices/settings/azureadusermanagement:
     get:
-      summary: Get the Azure AD User Management Setting
+      summary: Get Azure AD user management setting by organization
       description: Gets the raw Azure AD user-management setting for an Organization.
       operationId: SystemsOrgSettings_GetAzureAdUserManagementSettings
       responses:
@@ -73491,7 +73491,7 @@ paths:
             $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
             $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/devices/settings/azureadusermanagement?organizationObjectId=SOME_STRING_VALUE' -Method GET -Headers $headers
     put:
-      summary: Enable Azure AD User Management
+      summary: Update Azure AD user management setting
       description: Irreversibly enables Azure AD user management for an Organization.
       operationId: SystemsOrgSettings_SetAzureAdUserManagementSettings
       responses:

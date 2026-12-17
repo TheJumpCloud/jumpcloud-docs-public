@@ -32997,13 +32997,13 @@ paths:
         - administrators
   /api/v2/devices/settings/signinwithjumpcloud:
     get:
-      summary: Get the Sign In with JumpCloud Settings
+      summary: Get Sign In with JumpCloud settings by organization
       description: |-
         Gets the Sign In with JumpCloud Settings for an Organization.
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/devices/settings/signinwithjumpcloud \
+        curl -X GET /api/v2/devices/settings/signinwithjumpcloud \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -33062,13 +33062,13 @@ paths:
         - systems
         - systems.readonly
     put:
-      summary: Set the Sign In with JumpCloud Settings
+      summary: Update Sign In with JumpCloud settings
       description: |-
         Sets the Sign In with JumpCloud Settings for an Organization.
 
         #### Sample Request
         ```
-        curl -X PUT https://console.jumpcloud.com/api/v2/devices/settings/signinwithjumpcloud \
+        curl -X PUT /api/v2/devices/settings/signinwithjumpcloud \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}' \
@@ -33462,13 +33462,13 @@ paths:
         - mdm.readonly
   /api/v2/systems/{systemObjectId}/aggregated-policy-stats:
     get:
-      summary: Get the Aggregated Policy Stats for a System
+      summary: Get aggregated policy stats by system
       description: |-
         Gets the aggregated policy stats for a system.
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/systems/{system_object_id}/aggregated-policy-stats \
+        curl -X GET /api/v2/systems/{system_object_id}/aggregated-policy-stats \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -33530,7 +33530,7 @@ paths:
         - organizations
   /api/v2/devices/settings/defaultpasswordsync:
     get:
-      summary: Get the Default Password Sync Setting
+      summary: Get default password sync setting by organization
       description: Gets the Default Password Sync Setting for an Organization.
       operationId: getApiV2DevicesSettingsDefaultpasswordsync
       responses:
@@ -33586,7 +33586,7 @@ paths:
         - systems
         - systems.readonly
     put:
-      summary: Set the Default Password Sync Setting
+      summary: Update default password sync setting
       description: Sets the Default Password Sync Setting for an Organization.
       operationId: putApiV2DevicesSettingsDefaultpasswordsync
       responses:
@@ -34363,7 +34363,7 @@ paths:
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/object-storage/items \
+        curl -X GET /api/v2/object-storage/items \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -34482,7 +34482,7 @@ paths:
         - systems.readonly
   /api/v2/object-storage/status:
     get:
-      summary: Get the current Object Storage status
+      summary: Get object storage status by organization
       description: Get the current status of Object Storage.
       operationId: getApiV2ObjectStorageStatus
       responses:
@@ -35289,13 +35289,13 @@ paths:
         - mdm
   /api/v2/devices/settings/ssao:
     get:
-      summary: Get the SSAO Devices Settings for an Organization
+      summary: Get SSAO device settings by organization
       description: |-
         Gets the SSAO devices Settings for an Organization.
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/devices/settings/ssao \
+        curl -X GET /api/v2/devices/settings/ssao \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -35354,13 +35354,13 @@ paths:
         - systems
         - systems.readonly
     put:
-      summary: Set the SSAO Devices Settings for an Organization
+      summary: Update SSAO device settings
       description: |-
         Sets the SSAO devices Settings for an Organization.
 
         #### Sample Request
         ```
-        curl -X PUT https://console.jumpcloud.com/api/v2/devices/settings/ssao \
+        curl -X PUT /api/v2/devices/settings/ssao \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}' \
@@ -35431,7 +35431,7 @@ paths:
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/software/catalog/apps \
+        curl -X GET /api/v2/software/catalog/apps \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -35554,7 +35554,7 @@ paths:
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/software/catalog/apps/{object_id} \
+        curl -X GET /api/v2/software/catalog/apps/{object_id} \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -35772,7 +35772,7 @@ paths:
 
         #### Sample Request
         ```
-        curl -X GET https://console.jumpcloud.com/api/v2/systems/views \
+        curl -X GET /api/v2/systems/views \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key:{API_KEY}'
@@ -35847,7 +35847,7 @@ paths:
 
         #### Sample Request
         ```
-        curl -X POST https://console.jumpcloud.com/api/v2/systems/views \
+        curl -X POST /api/v2/systems/views \
           -H 'Accept: application/json' \
           -H 'Content-Type: application/json' \
           -H 'x-api-key: {API_KEY}' \
@@ -48378,7 +48378,7 @@ paths:
         - pam.backup
   /api/v2/devices/settings/azureadusermanagement:
     get:
-      summary: Get the Azure AD User Management Setting
+      summary: Get Azure AD user management setting by organization
       description: Gets the raw Azure AD user-management setting for an Organization.
       operationId: getApiV2DevicesSettingsAzureadusermanagement
       responses:
@@ -48434,7 +48434,7 @@ paths:
         - systems
         - systems.readonly
     put:
-      summary: Enable Azure AD User Management
+      summary: Update Azure AD user management setting
       description: Irreversibly enables Azure AD user management for an Organization.
       operationId: putApiV2DevicesSettingsAzureadusermanagement
       responses:
