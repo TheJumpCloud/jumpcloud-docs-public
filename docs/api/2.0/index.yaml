@@ -86791,6 +86791,10 @@ components:
         - device_trust_readiness_status_not_ready
         - device_trust_readiness_status_not_applicable
       default: device_trust_readiness_status_unspecified
+      description: |-
+        Rollup / per-user readiness status. For BatchGetDeviceUserReadinessItem.worst_status:
+        unevaluated users count as NOT_READY; applicable with users_total == 0 → NOT_READY;
+        non-applicable → NOT_APPLICABLE.
     jumpcloud.durt.QueryDeviceTrustReadinessResponse:
       type: object
       properties:
@@ -86820,8 +86824,8 @@ components:
       description: |-
         Why BatchGetDeviceUserReadinessItem.applicable / QueryUserReadinessResponse.applicable is false.
 
-         - device_trust_not_applicable_reason_os_unsupported: OS family is outside the supported set (not android/ios/darwin/windows/linux).
-         - device_trust_not_applicable_reason_not_enabled: Platform is supported but its readiness feature flag is off (e.g. desktop not enabled).
+         - DEVICE_TRUST_NOT_APPLICABLE_REASON_OS_UNSUPPORTED: OS family is outside the supported set (not android/ios/darwin/windows/linux).
+         - DEVICE_TRUST_NOT_APPLICABLE_REASON_NOT_ENABLED: Platform is supported but its readiness feature flag is off (e.g. desktop not enabled).
     jumpcloud.durt.DeviceTrustUserReadiness:
       type: object
       properties:
