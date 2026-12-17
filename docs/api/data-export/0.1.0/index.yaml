@@ -313,11 +313,13 @@ paths:
           $ref: '#/components/responses/InternalError'
       x-codeSamples:
         - lang: Shell
+          label: Shell
           source: |-
             curl --request GET \
               --url 'https://api.jumpcloud.com/data-export/v2/events?since=2026-09-08T05%3A00%3A00Z&until=2026-09-08T06%3A00%3A00Z&event_types=user_login_attempt%2Cadmin_login_attempt&limit=SOME_INTEGER_VALUE&next_cursor=SOME_STRING_VALUE' \
-              --header 'x-api-key: REPLACE_KEY_VALUE'
+              --header 'x-api-key: {API_KEY}'
         - lang: Python
+          label: Python
           source: |-
             import requests
 
@@ -325,15 +327,16 @@ paths:
 
             querystring = {"since":"2026-09-08T05:00:00Z","until":"2026-09-08T06:00:00Z","event_types":"user_login_attempt,admin_login_attempt","limit":"SOME_INTEGER_VALUE","next_cursor":"SOME_STRING_VALUE"}
 
-            headers = {"x-api-key": "REPLACE_KEY_VALUE"}
+            headers = {"x-api-key": "{API_KEY}"}
 
             response = requests.request("GET", url, headers=headers, params=querystring)
 
             print(response.text)
         - lang: Powershell
+          label: Powershell
           source: |-
             $headers=@{}
-            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $headers.Add("x-api-key", "{API_KEY}")
             $response = Invoke-RestMethod -Uri 'https://api.jumpcloud.com/data-export/v2/events?since=2026-09-08T05%3A00%3A00Z&until=2026-09-08T06%3A00%3A00Z&event_types=user_login_attempt%2Cadmin_login_attempt&limit=SOME_INTEGER_VALUE&next_cursor=SOME_STRING_VALUE' -Method GET -Headers $headers
   /v2/siem/connection-test:
     post:
@@ -365,25 +368,28 @@ paths:
           $ref: '#/components/responses/InternalError'
       x-codeSamples:
         - lang: Shell
+          label: Shell
           source: |-
             curl --request POST \
               --url https://api.jumpcloud.com/data-export/v2/siem/connection-test \
-              --header 'x-api-key: REPLACE_KEY_VALUE'
+              --header 'x-api-key: {API_KEY}'
         - lang: Python
+          label: Python
           source: |-
             import requests
 
             url = "https://api.jumpcloud.com/data-export/v2/siem/connection-test"
 
-            headers = {"x-api-key": "REPLACE_KEY_VALUE"}
+            headers = {"x-api-key": "{API_KEY}"}
 
             response = requests.request("POST", url, headers=headers)
 
             print(response.text)
         - lang: Powershell
+          label: Powershell
           source: |-
             $headers=@{}
-            $headers.Add("x-api-key", "REPLACE_KEY_VALUE")
+            $headers.Add("x-api-key", "{API_KEY}")
             $response = Invoke-RestMethod -Uri 'https://api.jumpcloud.com/data-export/v2/siem/connection-test' -Method POST -Headers $headers
 x-tagGroups:
   - name: API Reference
