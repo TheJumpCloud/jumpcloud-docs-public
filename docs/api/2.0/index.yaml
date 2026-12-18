@@ -97173,6 +97173,10 @@ components:
         mfaFailed:
           type: integer
           format: int32
+        nhiIdentities:
+          type: integer
+          format: int32
+          description: Distinct non-human credentials with at least one detection in the current stats window.
         normalIdentities:
           type: integer
           format: int32
@@ -102313,6 +102317,8 @@ components:
         associatedResourceCount:
           type: integer
           format: int32
+        health:
+          $ref: '#/components/schemas/jumpcloud.privileged_access.ClusterHealthStatus'
         id:
           type: string
           format: byte
@@ -102371,6 +102377,19 @@ components:
           type: string
         token:
           type: string
+    jumpcloud.privileged_access.ClusterHealthStatus:
+      type: string
+      enum:
+        - CLUSTER_HEALTH_STATUS_UNSPECIFIED
+        - CLUSTER_HEALTH_STATUS_ONLINE
+        - CLUSTER_HEALTH_STATUS_WARNING
+        - CLUSTER_HEALTH_STATUS_OFFLINE
+        - cluster_health_status_unspecified
+        - cluster_health_status_online
+        - cluster_health_status_warning
+        - cluster_health_status_offline
+      default: CLUSTER_HEALTH_STATUS_UNSPECIFIED
+      description: Mirrors VaultOne ClusterHealthStatus (aggregate member Jump Server health).
   parameters:
     jumpcloud.http.accesscertification.limit:
       name: limit
