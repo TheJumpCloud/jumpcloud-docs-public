@@ -93602,6 +93602,7 @@ components:
         - ALERT_SOURCE_TYPE_SOFTWARE
         - ALERT_SOURCE_TYPE_ACCESSORY
         - ALERT_SOURCE_TYPE_LOCATION
+        - ALERT_SOURCE_TYPE_AI_GATEWAY
       default: ALERT_SOURCE_TYPE_UNSPECIFIED
       description: AlertSourceType specifies the type of the source that generated the alert.
     jumpcloud.alerts.AlertStatus:
