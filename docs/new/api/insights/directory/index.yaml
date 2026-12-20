@@ -2972,7 +2972,7 @@ components:
           type: string
           description: Authenticated org ObjectID (hex)
           example: 507f1f77bcf86cd799439012
-    Error:
+    DataExportError:
       type: object
       required:
         - message
@@ -3008,25 +3008,25 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/Error'
+            $ref: '#/components/schemas/DataExportError'
     Unauthorized:
       description: Missing or invalid API key
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/Error'
+            $ref: '#/components/schemas/DataExportError'
     Forbidden:
       description: API key lacks required scope
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/Error'
+            $ref: '#/components/schemas/DataExportError'
     PaymentRequired:
       description: Organization lacks Directory Insights Premium entitlement
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/Error'
+            $ref: '#/components/schemas/DataExportError'
     NotAcceptable:
       description: Unsupported Accept header for GET /v2/events
       content:
@@ -3043,13 +3043,13 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/Error'
+            $ref: '#/components/schemas/DataExportError'
     InternalError:
       description: Internal server error
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/Error'
+            $ref: '#/components/schemas/DataExportError'
   requestBodies:
     EventQuery:
       content:
