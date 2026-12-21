@@ -2702,32 +2702,9 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EventsPullResponse'
-              example:
-                events:
-                  - _id: 674a1b2c3d4e5f6789012345
-                    event_type: user_login_attempt
-                    timestamp: '2026-09-08T05:15:30.123456Z'
-                    success: false
-                    initiated_by:
-                      type: user
-                next_cursor: eyJ2IjoyLCJrIjoib3JnL3Jhdy91c2VyX2xvZ2luL3guanNvbiIsImwiOjF9
             application/ocsf+json:
               schema:
                 $ref: '#/components/schemas/EventsPullResponse'
-              example:
-                events:
-                  - activity_id: 1
-                    category_uid: 3
-                    class_uid: 3002
-                    type_uid: 300201
-                    time: 1788844530000
-                    severity_id: 1
-                    metadata:
-                      product:
-                        name: JumpCloud Directory Insights
-                    user:
-                      name: jane.doe@example.com
-                next_cursor: eyJ2IjoyLCJrIjoib3JnL3Jhdy91c2VyX2xvZ2luL3guanNvbiIsImwiOjF9
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
