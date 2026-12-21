@@ -102895,6 +102895,7 @@ components:
             - adminportal
             - application
             - ldap
+            - passwordoperations
     trait_graphTargetsActiveDirectory_targets:
       name: targets
       description: Targets which a "active_directory" can be associated to.
