@@ -5501,6 +5501,36 @@ paths:
                 $ref: "#/components/schemas/Error"
         default:
           $ref: "#/components/responses/Error"
+  /api/v2/agents/{agent_id}/outbound-credentials/{application_id}:
+    delete:
+      tags:
+        - Agents
+      summary: Delete an agent's outbound credential for one application
+      description: |
+        Revokes the agent's stored credentials for one application and
+        removes its connection status records. Other applications are
+        unaffected. Repeating the request succeeds even if no records remain.
+      operationId: deleteApiV2AgentsByAgentIdOutboundCredentialsByApplicationId
+      x-scopes:
+        - agents.outboundcredentials
+        - agents.outboundcredentials.delete
+      security:
+        - x-api-key: []
+      parameters:
+        - $ref: "#/components/parameters/organizationId"
+        - $ref: "#/components/parameters/agentId"
+        - $ref: "#/components/parameters/applicationId"
+      responses:
+        "204":
+          description: Records deleted, or no matching records
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/Error"
   /api/v2/agents/{agent_id}/inbound-credentials/{client_id}:
     patch:
       tags:
@@ -78023,6 +78053,16 @@ components:
         minLength: 24
         maxLength: 24
         pattern: '^[0-9a-fA-F]{24}$'
+    applicationId:
+      name: application_id
+      in: path
+      required: true
+      description: Application ID (24-character hexadecimal string).
+      schema:
+        type: string
+        minLength: 24
+        maxLength: 24
+        pattern: '^[0-9a-fA-F]{24}$'
     credentialClientId:
       name: client_id
       in: path
@@ -79400,6 +79440,8 @@ x-scopes:
   - agents.credentials.readonly
   - agents.credentials.update
   - agents.delete
+  - agents.outboundcredentials
+  - agents.outboundcredentials.delete
   - agents.readonly
   - agents.state
   - agents.state.activate

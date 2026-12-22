@@ -456,6 +456,11 @@ operations:
     base_path: /api/v2
     legacy_operation_id: postApiV2AgentsByIdCredentials
     standardized_operation_id: postApiV2AgentsByAgentIdInboundCredentials
+  - method: delete
+    host_root_path: /api/v2/agents/{agent_id}/outbound-credentials/{application_id}
+    base_path: /api/v2
+    legacy_operation_id: deleteApiV2AgentsByIdOutboundCredentialsByApplicationId
+    standardized_operation_id: deleteApiV2AgentsByAgentIdOutboundCredentialsByApplicationId
   - method: patch
     host_root_path: /api/v2/agents/{agent_id}/inbound-credentials/{client_id}
     base_path: /api/v2
