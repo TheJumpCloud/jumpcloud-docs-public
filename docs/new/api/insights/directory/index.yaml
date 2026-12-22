@@ -77,7 +77,7 @@ info:
 
     ```bash
     curl -X POST \
-      -H 'x-api-key: REPLACE_KEY_VALUE' \
+      -H 'x-api-key: {API_KEY}' \
       -H 'Content-Type: application/json' \
       --data '{"service": ["all"], "start_time": "2020-03-03T14:00:00Z"}' \
       --url https://api.jumpcloud.com/insights/directory/v1/events
@@ -90,7 +90,7 @@ info:
     ### Example Request with One Organization
 
     ```bash
-    curl -X POST -H 'x-api-key: REPLACE_KEY_VALUE' -H 'x-org-id: ADMINISTERED_ORG_ID' -H 'Content-Type: application/json' --data '{"service": ["all"], "start_time": "2020-03-03T14:00:00Z"}' https://api.jumpcloud.com/insights/directory/v1/events
+    curl -X POST -H 'x-api-key: {API_KEY}' -H 'x-org-id: ADMINISTERED_ORG_ID' -H 'Content-Type: application/json' --data '{"service": ["all"], "start_time": "2020-03-03T14:00:00Z"}' https://api.jumpcloud.com/insights/directory/v1/events
     ```
 
     ### Example Request with Multiple Organizations
@@ -98,13 +98,13 @@ info:
     __Note__: There is no limit to the number of org ID's that can be passed in the request.
 
     ```bash
-    curl -X POST -H 'x-api-key: REPLACE_KEY_VALUE' -H 'x-org-id: ADMINISTERED_ORG_ID_A,ADMINISTERED_ORG_ID_B,ADMINISTERED_ORG_ID_C' -H 'Content-Type: application/json' --data '{"service": ["all"], "start_time": "2020-03-03T14:00:00Z"}' https://api.jumpcloud.com/insights/directory/v1/events
+    curl -X POST -H 'x-api-key: {API_KEY}' -H 'x-org-id: ADMINISTERED_ORG_ID_A,ADMINISTERED_ORG_ID_B,ADMINISTERED_ORG_ID_C' -H 'Content-Type: application/json' --data '{"service": ["all"], "start_time": "2020-03-03T14:00:00Z"}' https://api.jumpcloud.com/insights/directory/v1/events
     ```
 
     ### Example to Request Multi-Tenant Portal Events Only
 
     ```bash
-    curl -X POST -H 'x-api-key: REPLACE_KEY_VALUE' -H 'x-provider-id: YOUR_PROVIDER_KEY_HERE' -H 'Content-Type: application/json' --data '{"service": ["all"], "start_time": "2020-03-03T14:00:00Z"}' https://api.jumpcloud.com/insights/directory/v1/events
+    curl -X POST -H 'x-api-key: {API_KEY}' -H 'x-provider-id: YOUR_PROVIDER_KEY_HERE' -H 'Content-Type: application/json' --data '{"service": ["all"], "start_time": "2020-03-03T14:00:00Z"}' https://api.jumpcloud.com/insights/directory/v1/events
     ```
 
     # Using the Directory Insights API
@@ -173,7 +173,7 @@ info:
     To put the POST body into a local file for editing, save the JSON structure into a file called __simple-query.txt__, and execute the following query:
 
     ```bash
-    curl -X POST -H 'x-api-key: REPLACE_KEY_VALUE' -d @./simple-query.txt https://api.jumpcloud.com/insights/directory/v1/events
+    curl -X POST -H 'x-api-key: {API_KEY}' -d @./simple-query.txt https://api.jumpcloud.com/insights/directory/v1/events
     ```
 
     The Directory Insights API returns a JSON array, such as the following:
@@ -1281,6 +1281,20 @@ info:
      provider      	| uuid              | 6720996c545f86b40964d6d1                                                                                                                                                                       | The org ID of the provider, if the org is a provider org.                                                                             |
      @version      	| string            | 1                                                                                                                                                                                              | The schema version for the document object.                                                                                           |
 
+    For tool governance events, `service` is `ai-admin` and `resource.id` and `resource.name` identify the MCP server. Settings updates record each changed setting in `changes` (for example, `[{"field": "enforcement_enabled", "from": false, "to": true}]`). When a tool update or source sync spans multiple events, all parts share a UUID in `correlation.id`. `correlation.part` counts from 1 to `correlation.total_parts`. The `detail` summary stays the same across parts. Single-part events omit `correlation`. The following fields vary by operation and outcome.
+
+     Field           | Type           | Example | Description |
+     --------------- | -------------- | ------- | ----------- |
+     success         | boolean        | true | Whether the operation succeeded. |
+     connection_type | string         | oauth_auth_code | Authentication method for live connection creation or deletion: `oauth_auth_code`, `api_key`, `oauth_client_credentials`, or `noauth`. |
+     file_name       | string         | tools.json | Name of the file imported into the tool inventory or deleted from the server. |
+     tools           | Nested objects | `[{"id": "tool-1", "upstream_name": "list_projects", "change_type": "updated", "changes": [{"field": "enabled", "from": false, "to": true}]}]` | Tool changes during an update or source sync. Each `change_type` is `added`, `updated`, or `deleted`. Optional `changes` list the previous and new values for each changed field. |
+     update_source   | string         | manual | Origin of a tool update: `manual` or `auto_enable_policy`. |
+     correlation     | object         | `{"id": "019ed488-1757-7166-8bfc-438e52b58313", "part": 1, "total_parts": 2}` | Links parts of a split tool update or source sync. All parts share `id`; `part` counts from 1 to `total_parts`. Omitted on single-part events. |
+     detail          | string         | Updated tool governance settings | Summary of the operation. |
+     error_code      | string         | import_failed | Machine-readable error code when `success` is false. |
+     error_message   | string         | Inventory import failed | Human-readable error message when `success` is false. |
+
     ## ADBridge Attributes
 
      Field         	| Type              | Example                                                                                                                                                                                        | Description                                                                                                                           |
@@ -1976,6 +1990,14 @@ info:
      redirect_uri_create                                   | A redirect URI is created.                                               |
      redirect_uri_update                                   | A redirect URI is updated.                                               |
      redirect_uri_delete                                   | A redirect URI is deleted.                                               |
+     aigw_tool_governance_settings_update                  | Tool governance settings are updated for an MCP server.                  |
+     aigw_tool_governance_live_connection_create           | A live connection to an MCP server is created.                            |
+     aigw_tool_governance_live_connection_delete           | A live connection to an MCP server is deleted.                            |
+     aigw_tool_governance_inventory_import                 | A tool inventory is imported from a file.                                |
+     aigw_tool_governance_tools_file_delete                | A tool inventory file is deleted.                                        |
+     aigw_tool_governance_tools_update                     | Tools are updated manually or by an auto-enable policy.                   |
+     aigw_tool_governance_source_sync                      | The tool inventory is synchronized with its source.                       |
+     aigw_tool_governance_notification_send                | A tool governance notification is sent.                                  |
 
     ## Agent Management Events
 
@@ -2076,12 +2098,7 @@ paths:
     post:
       security:
         - x-api-key: []
-      description: |-
-        Query the API for Directory Insights events
-        #### Sample Request
-        ```
-        curl -X POST 'https://api.jumpcloud.com/insights/directory/v1/events' -H 'Content-Type: application/json' -H 'x-api-key: REPLACE_KEY_VALUE' --data '{"service": ["all"], "start_time": "2021-07-14T23:00:00Z", "end_time": "2021-07-28T14:00:00Z", "sort": "DESC", "fields": ["timestamp", "event_type", "initiated_by", "success", "client_ip", "provider", "organization"]}'
-        ```
+      description: Query the API for Directory Insights events
       tags:
         - EventQuery
       summary: Query Events
@@ -2100,6 +2117,13 @@ paths:
                 items:
                   type: object
                   additionalProperties: true
+              examples:
+                response:
+                  value:
+                    - client_ip: 203.0.113.10
+                      event_type: user_login_attempt
+                      success: true
+                      timestamp: 2021-07-15T12:00:00
         "400":
           description: Invalid/unknown query JSON body
           content:
@@ -2118,24 +2142,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorMessage"
         "500":
           description: Technical difficulties processing your request
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
+      x-codeSamples:
+        - label: Sample Request
+          lang: curl
+          source: "curl -X POST 'https://api.jumpcloud.com/insights/directory/v1/events' -H 'Content-Type: application/json' -H 'x-api-key: {API_KEY}' --data '{\"service\": [\"all\"], \"start_time\": \"2021-07-14T23:00:00Z\", \"end_time\": \"2021-07-28T14:00:00Z\", \"sort\": \"DESC\", \"fields\": [\"timestamp\", \"event_type\", \"initiated_by\", \"success\", \"client_ip\", \"provider\", \"organization\"]}'"
       x-scopes:
         - directoryinsights.readonly
   /insights/directory/v1/events/count:
     post:
       security:
         - x-api-key: []
-      description: |-
-        Query the API for a count of matching events
-        #### Sample Request
-        ```
-        curl -X POST 'https://api.jumpcloud.com/insights/directory/v1/events/count' -H 'Content-Type: application/json' -H 'x-api-key: REPLACE_KEY_VALUE' --data '{"service": ["all"], "start_time": "2021-07-14T23:00:00Z", "end_time": "2021-07-28T14:00:00Z", "sort": "DESC", "fields": ["timestamp", "event_type", "initiated_by", "success", "client_ip", "provider", "organization"]}'
-        ```
+      description: Query the API for a count of matching events
       tags:
         - EventQuery
       summary: Count Events
@@ -2151,6 +2180,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/EventCount"
+              examples:
+                response:
+                  value:
+                    count: 42
         "400":
           description: Invalid/unknown query JSON body
           content:
@@ -2169,24 +2202,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorMessage"
         "500":
           description: Technical difficulties processing your request
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
+      x-codeSamples:
+        - label: Sample Request
+          lang: curl
+          source: "curl -X POST 'https://api.jumpcloud.com/insights/directory/v1/events/count' -H 'Content-Type: application/json' -H 'x-api-key: {API_KEY}' --data '{\"service\": [\"all\"], \"start_time\": \"2021-07-14T23:00:00Z\", \"end_time\": \"2021-07-28T14:00:00Z\", \"sort\": \"DESC\", \"fields\": [\"timestamp\", \"event_type\", \"initiated_by\", \"success\", \"client_ip\", \"provider\", \"organization\"]}'"
       x-scopes:
         - directoryinsights.readonly
   /insights/directory/v1/events/distinct:
     post:
       security:
         - x-api-key: []
-      description: |-
-        Query the API for a list of distinct values for a field
-        #### Sample Request
-        ```
-        curl -X POST 'https://api.jumpcloud.com/insights/directory/v1/events/distinct' -H 'Content-Type: application/json' -H 'x-api-key: REPLACE_KEY_VALUE' --data '{"service": ["all"], "start_time": "2021-07-14T23:00:00Z", "end_time": "2021-07-28T14:00:00Z", "sort": "DESC", "field": "event_type"}'
-        ```
+      description: Query the API for a list of distinct values for a field
       tags:
         - EventDistinctQuery
       summary: Query event distinct field values
@@ -2221,6 +2259,14 @@ paths:
                     type: integer
                   sum_other_doc_count:
                     type: integer
+              examples:
+                response:
+                  value:
+                    buckets:
+                      - doc_count: 12
+                        key: user_login_attempt
+                    doc_count_error_upper_bound: 0
+                    sum_other_doc_count: 0
         "400":
           description: Invalid/unknown query JSON body
           content:
@@ -2239,24 +2285,29 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorMessage"
         "500":
           description: Technical difficulties processing your request
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
+      x-codeSamples:
+        - label: Sample Request
+          lang: curl
+          source: "curl -X POST 'https://api.jumpcloud.com/insights/directory/v1/events/distinct' -H 'Content-Type: application/json' -H 'x-api-key: {API_KEY}' --data '{\"service\": [\"all\"], \"start_time\": \"2021-07-14T23:00:00Z\", \"end_time\": \"2021-07-28T14:00:00Z\", \"sort\": \"DESC\", \"field\": \"event_type\"}'"
       x-scopes:
         - directoryinsights.readonly
   /insights/directory/v1/events/interval:
     post:
       security:
         - x-api-key: []
-      description: |-
-        Query the API for a list of counts by time interval
-        #### Sample Request
-        ```
-        curl -X POST 'https://api.jumpcloud.com/insights/directory/v1/events/interval' -H 'Content-Type: application/json' -H 'x-api-key: REPLACE_KEY_VALUE' --data '{"service": ["all"], "start_time": "2021-07-14T23:00:00Z", "end_time": "2021-07-28T14:00:00Z", "timezone": "-0500", "interval_unit": "h", "interval_value": "2"}'
-        ```
+      description: Query the API for a list of counts by time interval
       tags:
         - EventIntervalQuery
       summary: Query event counts by bucketed by a time interval
@@ -2289,6 +2340,13 @@ paths:
                           type: integer
                         key_as_string:
                           type: string
+              examples:
+                response:
+                  value:
+                    buckets:
+                      - doc_count: 7
+                        key: 1626393600000
+                        key_as_string: 2021-07-16T00:00:00
         "400":
           description: Invalid/unknown query JSON body
           content:
@@ -2307,12 +2365,22 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorMessage"
         "500":
           description: Technical difficulties processing your request
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorMessage"
+      x-codeSamples:
+        - label: Sample Request
+          lang: curl
+          source: "curl -X POST 'https://api.jumpcloud.com/insights/directory/v1/events/interval' -H 'Content-Type: application/json' -H 'x-api-key: {API_KEY}' --data '{\"service\": [\"all\"], \"start_time\": \"2021-07-14T23:00:00Z\", \"end_time\": \"2021-07-28T14:00:00Z\", \"timezone\": \"-0500\", \"interval_unit\": \"h\", \"interval_value\": \"2\"}'"
       x-scopes:
         - directoryinsights.readonly
   /insights/directory/v1/reports:
@@ -2322,7 +2390,7 @@ paths:
       description: Ordered list of report metadata
       tags:
         - Reports
-      summary: Get a list of report metadata
+      summary: List report metadata
       operationId: getInsightsDirectoryV1Reports
       parameters:
         - $ref: "#/components/parameters/OrgIdHeader"
@@ -2369,8 +2437,10 @@ paths:
                         additionalProperties: false
                     created_at:
                       type: string
+                      format: date-time
                     expiration:
                       type: string
+                      format: date-time
                     id:
                       type: string
                     parameters:
@@ -2380,6 +2450,7 @@ paths:
                         additionalProperties: true
                     requester_email:
                       type: string
+                      format: email
                     requester_id:
                       type: string
                     status:
@@ -2406,7 +2477,23 @@ paths:
                         - users-to-user-groups
                     updated_at:
                       type: string
+                      format: date-time
                   additionalProperties: false
+              examples:
+                response:
+                  value:
+                    - artifacts:
+                        - format: CSV
+                          id: 507f1f77bcf86cd799439013
+                      created_at: 2021-07-15T12:00:00
+                      expiration: 2021-07-22T12:00:00
+                      id: 507f1f77bcf86cd799439011
+                      parameters: []
+                      requester_email: admin@example.com
+                      requester_id: 507f1f77bcf86cd799439012
+                      status: COMPLETED
+                      type: users-to-devices
+                      updated_at: 2021-07-15T12:05:00
         "400":
           description: Invalid parameter
           content:
@@ -2440,7 +2527,7 @@ paths:
       description: Download a report by report ID and artifact ID
       tags:
         - Reports
-      summary: Download a report
+      summary: List report artifact content
       operationId: getInsightsDirectoryV1ReportsByReportIdArtifactsByArtifactIdContent
       parameters:
         - $ref: "#/components/parameters/OrgIdHeader"
@@ -2556,8 +2643,10 @@ paths:
                       additionalProperties: false
                   created_at:
                     type: string
+                    format: date-time
                   expiration:
                     type: string
+                    format: date-time
                   id:
                     type: string
                   parameters:
@@ -2567,6 +2656,7 @@ paths:
                       additionalProperties: true
                   requester_email:
                     type: string
+                    format: email
                   requester_id:
                     type: string
                   status:
@@ -2593,7 +2683,21 @@ paths:
                       - users-to-user-groups
                   updated_at:
                     type: string
+                    format: date-time
                 additionalProperties: false
+              examples:
+                response:
+                  value:
+                    artifacts: []
+                    created_at: 2021-07-15T12:00:00
+                    expiration: 2021-07-22T12:00:00
+                    id: 507f1f77bcf86cd799439021
+                    parameters: []
+                    requester_email: admin@example.com
+                    requester_id: 507f1f77bcf86cd799439022
+                    status: PENDING
+                    type: users-to-devices
+                    updated_at: 2021-07-15T12:00:00
         "400":
           description: Invalid parameter
           content:
