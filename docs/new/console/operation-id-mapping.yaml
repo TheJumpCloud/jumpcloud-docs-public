@@ -5146,3 +5146,8 @@ operations:
     base_path: /api/v2
     legacy_operation_id: ConnectorsService_CreateInstallToken
     standardized_operation_id: postApiV2PrivilegedAccessConnectorsByConnectoridInstallTokens
+  - method: get
+    host_root_path: /api/v2/privileged-access/clusters/options
+    base_path: /api/v2
+    legacy_operation_id: ClustersService_ListOptions
+    standardized_operation_id: getApiV2PrivilegedAccessClustersOptions

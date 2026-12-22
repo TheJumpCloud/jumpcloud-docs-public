@@ -44520,6 +44520,11 @@ paths:
           required: false
           schema:
             type: boolean
+        - name: clusterFilter
+          in: query
+          required: false
+          schema:
+            type: string
       tags:
         - Privileged Access
       security:
@@ -44946,6 +44951,11 @@ paths:
             items:
               type: string
         - name: operatingSystem
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: clusterFilter
           in: query
           required: false
           schema:
@@ -49367,6 +49377,32 @@ paths:
         - pam
         - pam.jump-servers.create
         - pam.jump-servers.update
+  /api/v2/privileged-access/clusters/options:
+    get:
+      summary: List Cluster Options
+      description: List Jump Server clusters as ID and name, for choosing the cluster of a privileged resource. Requires access to Jump Servers, or create/update access to Privileged Servers, Databases or Websites.
+      operationId: getApiV2PrivilegedAccessClustersOptions
+      responses:
+        "200":
+          description: A successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/jumpcloud.privileged_access.ListClusterOptionsReply"
+      tags:
+        - Privileged Access
+      security:
+        - x-api-key: []
+      x-dynamic-gateway: true
+      x-scopes:
+        - pam
+        - pam.jump-servers.readonly
+        - pam.privileged-servers.create
+        - pam.privileged-servers.update
+        - pam.privileged-databases.create
+        - pam.privileged-databases.update
+        - pam.privileged-websites.create
+        - pam.privileged-websites.update
 components:
   schemas:
     attribute:
@@ -77620,6 +77656,21 @@ components:
         - cluster_health_status_offline
       default: CLUSTER_HEALTH_STATUS_UNSPECIFIED
       description: Mirrors VaultOne ClusterHealthStatus (aggregate member Jump Server health).
+    jumpcloud.privileged_access.ClusterOptionItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: byte
+        name:
+          type: string
+    jumpcloud.privileged_access.ListClusterOptionsReply:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/jumpcloud.privileged_access.ClusterOptionItem"
     api_v2.application:
       properties:
         _id:
