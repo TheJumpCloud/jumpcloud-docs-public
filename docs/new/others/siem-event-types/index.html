@@ -92,11 +92,11 @@
           </header>
 
           <article class="jc-guide-prose">
-            <p>All <strong>768</strong> events with OCSF mappings, grouped by Directory Insights service — same layout as the <a href="https://jumpcloud.com/support/directory-insights-api">Directory Insights API</a> event-type lists.</p>
+            <p>All <strong>776</strong> events with OCSF mappings, grouped by Directory Insights service — same layout as the <a href="https://jumpcloud.com/support/directory-insights-api">Directory Insights API</a> event-type lists.</p>
 <h2 id="services">Services<a class="jc-guide-heading-anchor" href="#services" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><a href="#access_management">Access Management</a> — 7 events</li>
-<li><a href="#ai_admin">AI Admin</a> — 6 events</li>
+<li><a href="#ai_admin">AI Admin</a> — 14 events</li>
 <li><a href="#aigw">AI Gateway</a> — 6 events</li>
 <li><a href="#alert">Alerts</a> — 8 events</li>
 <li><a href="#asset_management">Asset Management</a> — 13 events</li>
@@ -846,7 +846,7 @@
 </ul>
 <p><a id="ai_admin"></a></p>
 <h2 id="ai-admin">AI Admin<a class="jc-guide-heading-anchor" href="#ai-admin" aria-label="Link to this section">#</a></h2>
-<p><code>ai_admin</code> · <strong>6</strong> events</p>
+<p><code>ai_admin</code> · <strong>14</strong> events</p>
 <table>
 <thead>
 <tr>
@@ -859,6 +859,70 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>aigw_tool_governance_inventory_import</code></td>
+<td>Identity &amp; Access Management (3)</td>
+<td>Entity Management (3004)</td>
+<td>Update (3)</td>
+<td>300403</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>aigw_tool_governance_live_connection_create</code></td>
+<td>Identity &amp; Access Management (3)</td>
+<td>Entity Management (3004)</td>
+<td>Create (1)</td>
+<td>300401</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>aigw_tool_governance_live_connection_delete</code></td>
+<td>Identity &amp; Access Management (3)</td>
+<td>Entity Management (3004)</td>
+<td>Delete (4)</td>
+<td>300404</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>aigw_tool_governance_notification_send</code></td>
+<td>Network Activity (4)</td>
+<td>Email Activity (4009)</td>
+<td>Send (1)</td>
+<td>400901</td>
+<td>27</td>
+</tr>
+<tr>
+<td><code>aigw_tool_governance_settings_update</code></td>
+<td>Identity &amp; Access Management (3)</td>
+<td>Entity Management (3004)</td>
+<td>Update (3)</td>
+<td>300403</td>
+<td>64</td>
+</tr>
+<tr>
+<td><code>aigw_tool_governance_source_sync</code></td>
+<td>Identity &amp; Access Management (3)</td>
+<td>Entity Management (3004)</td>
+<td>Update (3)</td>
+<td>300403</td>
+<td>55</td>
+</tr>
+<tr>
+<td><code>aigw_tool_governance_tools_file_delete</code></td>
+<td>Identity &amp; Access Management (3)</td>
+<td>Entity Management (3004)</td>
+<td>Delete (4)</td>
+<td>300404</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>aigw_tool_governance_tools_update</code></td>
+<td>Identity &amp; Access Management (3)</td>
+<td>Entity Management (3004)</td>
+<td>Update (3)</td>
+<td>300403</td>
+<td>64</td>
+</tr>
 <tr>
 <td><code>redirect_uri_create</code></td>
 <td>Identity &amp; Access Management (3)</td>
@@ -928,38 +992,50 @@
 <h5 id="activity_name_1"><code>activity_name</code></h5>
 <ul>
 <li><strong>Description</strong>: The event activity name, as defined by the activity_id.</li>
-<li><strong>Literal</strong>: <code>Create</code>, <code>Delete</code>, <code>Update</code></li>
+<li><strong>Literal</strong>: <code>Create</code>, <code>Delete</code>, <code>Send</code>, <code>Update</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
 <h5 id="category_name_1"><code>category_name</code></h5>
 <ul>
 <li><strong>Description</strong>: The event category name, as defined by category_uid value: <code>Discovery</code>.</li>
-<li><strong>Literal</strong>: <code>Identity &amp; Access Management</code></li>
+<li><strong>Literal</strong>: <code>Identity &amp; Access Management</code>, <code>Network Activity</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
 <h5 id="category_uid_1"><code>category_uid</code></h5>
 <ul>
 <li><strong>Description</strong>: The category unique identifier of the event.</li>
-<li><strong>Literal</strong>: <code>3</code></li>
+<li><strong>Literal</strong>: <code>3</code>, <code>4</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
 <h5 id="class_name_1"><code>class_name</code></h5>
 <ul>
 <li><strong>Description</strong>: The event class name, as defined by class_uid value: <code>User Inventory Info</code>.</li>
-<li><strong>Literal</strong>: <code>Entity Management</code></li>
+<li><strong>Literal</strong>: <code>Email Activity</code>, <code>Entity Management</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
 <h5 id="class_uid_1"><code>class_uid</code></h5>
 <ul>
 <li><strong>Description</strong>: The unique identifier of a class. A class describes the attributes available in an event.</li>
-<li><strong>Literal</strong>: <code>3004</code></li>
+<li><strong>Literal</strong>: <code>3004</code>, <code>4009</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
+</ul>
+<h5 id="message"><code>message</code></h5>
+<ul>
+<li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
+<li><strong>Source</strong>: <code>detail</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_notification_send, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update</li>
 </ul>
 <h5 id="severity_id_1"><code>severity_id</code></h5>
 <ul>
 <li><strong>Description</strong>: OCSF severity identifier for the event.</li>
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
+</ul>
+<h5 id="status_detail_1"><code>status_detail</code></h5>
+<ul>
+<li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
+<li><strong>Source</strong>: <code>error_message</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_notification_send, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update</li>
 </ul>
 <h5 id="status_id_1"><code>status_id</code></h5>
 <ul>
@@ -980,7 +1056,7 @@
 <h5 id="type_uid_1"><code>type_uid</code></h5>
 <ul>
 <li><strong>Description</strong>: The event/finding type ID. It identifies the event's semantics and structure. The value is calculated by the logging system as: <code>class_uid * 100 + activity_id</code>.</li>
-<li><strong>Literal</strong>: <code>300401</code>, <code>300403</code>, <code>300404</code></li>
+<li><strong>Literal</strong>: <code>300401</code>, <code>300403</code>, <code>300404</code>, <code>400901</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
 <h4 id="metadata_1">Metadata</h4>
@@ -1019,21 +1095,22 @@
 <ul>
 <li><strong>Description</strong>: Email address of the actor who initiated the event.</li>
 <li><strong>Source</strong>: <code>initiated_by.email</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="actorusertype_id_1"><code>actor.user.type_id</code></h5>
 <ul>
 <li><strong>Description</strong>: OCSF user type of the actor (1=User, 2=Admin, 3=System, 4=Service).</li>
 <li><strong>Source</strong>: <code>initiated_by.type</code></li>
 <li><strong>Transform</strong>:</li>
-<li><code>initiated_by.type</code> → <code>enum</code>; enumValues: {'user': 1, 'admin': 2, 'system': 3, 'service': 4, 'device': 99}; default: 99 (all events in this service)</li>
+<li><code>initiated_by.type</code> → <code>enum</code>; enumValues: {'user': 1, 'admin': 2, 'administrator': 2, 'system': 3, 'jumpcloud': 3, 'agent': 3, 'service': 4, 'service_account': 4, 'device': 99}; default: 99 (aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_notification_send, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update)</li>
+<li><code>initiated_by.type</code> → <code>enum</code>; enumValues: {'user': 1, 'admin': 2, 'system': 3, 'service': 4, 'device': 99}; default: 99 (redirect_uri_create, redirect_uri_delete, redirect_uri_update, server_create, server_delete, server_update)</li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
 <h5 id="actoruseruid_1"><code>actor.user.uid</code></h5>
 <ul>
 <li><strong>Description</strong>: Unique identifier of the actor who initiated the event.</li>
 <li><strong>Source</strong>: <code>initiated_by.id</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h4 id="entity_1">Entity</h4>
 <h5 id="entitydataapplication_id"><code>entity.data.application_id</code></h5>
@@ -1076,13 +1153,19 @@
 <ul>
 <li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>auth_method</code>.</li>
 <li><strong>Source</strong>: <code>auth_method</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="entitydatachanged_field_1"><code>entity.data.changed_field</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>changed_field</code>.</li>
 <li><strong>Source</strong>: <code>changes.field</code></li>
 <li><strong>Usage</strong>: redirect_uri_delete, redirect_uri_update, server_delete, server_update</li>
+</ul>
+<h5 id="entitydatachanges"><code>entity.data.changes</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>changes</code>.</li>
+<li><strong>Source</strong>: <code>changes</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_settings_update</li>
 </ul>
 <h5 id="entitydatachanges_from_1"><code>entity.data.changes_from</code></h5>
 <ul>
@@ -1102,11 +1185,23 @@
 <li><strong>Source</strong>: <code>changes.from.oauth</code></li>
 <li><strong>Usage</strong>: server_delete</li>
 </ul>
+<h5 id="entitydataconnection_type"><code>entity.data.connection_type</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>connection_type</code>.</li>
+<li><strong>Source</strong>: <code>connection_type</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update</li>
+</ul>
 <h5 id="entitydatadescription"><code>entity.data.description</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>description</code>.</li>
 <li><strong>Source</strong>: <code>resource.description</code></li>
 <li><strong>Usage</strong>: redirect_uri_update</li>
+</ul>
+<h5 id="entitydatafile_name"><code>entity.data.file_name</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>file_name</code>.</li>
+<li><strong>Source</strong>: <code>file_name</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_inventory_import, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete</li>
 </ul>
 <h5 id="entitydataprefix"><code>entity.data.prefix</code></h5>
 <ul>
@@ -1120,6 +1215,18 @@
 <li><strong>Source</strong>: <code>resource.target_url</code></li>
 <li><strong>Usage</strong>: server_create, server_update</li>
 </ul>
+<h5 id="entitydatatools"><code>entity.data.tools</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>tools</code>.</li>
+<li><strong>Source</strong>: <code>tools</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_update</li>
+</ul>
+<h5 id="entitydataupdate_source"><code>entity.data.update_source</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>update_source</code>.</li>
+<li><strong>Source</strong>: <code>update_source</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_settings_update, aigw_tool_governance_tools_update</li>
+</ul>
 <h5 id="entitydatauri"><code>entity.data.uri</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>uri</code>.</li>
@@ -1130,19 +1237,19 @@
 <ul>
 <li><strong>Description</strong>: The name of the managed entity. It should match the name of the specific entity object's name if populated, or the name of the managed entity if the <code>type_id</code> is 'Other'.</li>
 <li><strong>Source</strong>: <code>resource.name</code></li>
-<li><strong>Usage</strong>: redirect_uri_update, server_create, server_update</li>
+<li><strong>Usage</strong>: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_update, server_create, server_update</li>
 </ul>
 <h5 id="entityorguid"><code>entity.org.uid</code></h5>
 <ul>
 <li><strong>Description</strong>: The unique identifier of the organization, Oracle Cloud Tenancy, Google Cloud Organization, or AWS Organization. For example, an <code> AWS Org ID </code> or <code> Oracle Cloud Domain ID </code>.</li>
 <li><strong>Source</strong>: <code>resource.organization_id</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: redirect_uri_create, redirect_uri_delete, redirect_uri_update, server_create, server_delete, server_update</li>
 </ul>
 <h5 id="entityuid_1"><code>entity.uid</code></h5>
 <ul>
 <li><strong>Description</strong>: The identifier of the managed entity. It should match the <code>uid</code> of the specific entity's object UID if populated, or the source specific ID if the <code>type_id</code> is 'Other'.</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="entity_resultdatachanges_to_1"><code>entity_result.data.changes_to</code></h5>
 <ul>
@@ -1173,73 +1280,85 @@
 <ul>
 <li><strong>Description</strong>: Source IP address the request originated from.</li>
 <li><strong>Source</strong>: <code>client_ip</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="src_endpointlocationcity_1"><code>src_endpoint.location.city</code></h5>
 <ul>
 <li><strong>Description</strong>: The name of the city.</li>
 <li><strong>Source</strong>: <code>geoip.city</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more)</li>
 </ul>
 <h5 id="src_endpointlocationcontinent_1"><code>src_endpoint.location.continent</code></h5>
 <ul>
 <li><strong>Description</strong>: The name of the continent.</li>
 <li><strong>Source</strong>: <code>geoip.continent_code</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more)</li>
 </ul>
 <h5 id="src_endpointlocationcountry_1"><code>src_endpoint.location.country</code></h5>
 <ul>
 <li><strong>Description</strong>: The ISO 3166-1 Alpha-2 country code.<p><b>Note:</b> The two letter country code should be capitalized. For example: <code>US</code> or <code>CA</code>.</p></li>
 <li><strong>Source</strong>: <code>geoip.country_code</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more)</li>
 </ul>
 <h5 id="src_endpointlocationlat_1"><code>src_endpoint.location.lat</code></h5>
 <ul>
 <li><strong>Description</strong>: The geographical Latitude coordinate represented in Decimal Degrees (DD). For example: <code>42.361145</code>.</li>
 <li><strong>Source</strong>: <code>geoip.latitude</code></li>
 <li><strong>Transform</strong>:</li>
-<li><code>geoip.latitude</code> → <code>double</code> (all events in this service)</li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><code>geoip.latitude</code> → <code>double</code> (12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more))</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more)</li>
 </ul>
 <h5 id="src_endpointlocationlong_1"><code>src_endpoint.location.long</code></h5>
 <ul>
 <li><strong>Description</strong>: The geographical Longitude coordinate represented in Decimal Degrees (DD). For example: <code>-71.057083</code>.</li>
 <li><strong>Source</strong>: <code>geoip.longitude</code></li>
 <li><strong>Transform</strong>:</li>
-<li><code>geoip.longitude</code> → <code>double</code> (all events in this service)</li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><code>geoip.longitude</code> → <code>double</code> (12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more))</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more)</li>
 </ul>
 <h5 id="src_endpointlocationregion_1"><code>src_endpoint.location.region</code></h5>
 <ul>
 <li><strong>Description</strong>: The alphanumeric code that identifies the principal subdivision (e.g. province or state) of the country. For example, 'CH-VD' for the Canton of Vaud, Switzerland</li>
 <li><strong>Source</strong>: <code>geoip.region_code</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more)</li>
 </ul>
 <h4 id="http-request_1">Http Request</h4>
 <h5 id="http_requestuser_agent_1"><code>http_request.user_agent</code></h5>
 <ul>
 <li><strong>Description</strong>: The request header that identifies the operating system and web browser.</li>
 <li><strong>Source</strong>: <code>useragent.raw</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h4 id="observables_1">Observables</h4>
 <h5 id="observablesname_1"><code>observables[].name</code></h5>
 <ul>
 <li><strong>Description</strong>: The full name of the observable attribute. The <code>name</code> is a pointer/reference to an attribute within the OCSF event data. For example: <code>file.name</code>. Array attributes may be represented in one of three ways. For example: <code>resources.uid</code>, <code>resources[].uid</code>, <code>resources[0].uid</code>.</li>
 <li><strong>Literal</strong>: <code>actor.user.email_addr</code>, <code>actor.user.uid</code>, <code>http_request.user_agent</code>, <code>src_endpoint.ip</code>, <code>src_endpoint.location.country</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="observablestype_id_1"><code>observables[].type_id</code></h5>
 <ul>
 <li><strong>Description</strong>: The observable value type identifier.</li>
 <li><strong>Literal</strong>: <code>14</code>, <code>16</code>, <code>2</code>, <code>31</code>, <code>5</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="observablesvalue_1"><code>observables[].value</code></h5>
 <ul>
 <li><strong>Description</strong>: The value associated with the observable attribute. The meaning of the value depends on the observable type.<br/>If the <code>name</code> refers to a scalar attribute, then the <code>value</code> is the value of the attribute.<br/>If the <code>name</code> refers to an object attribute, then the <code>value</code> is not populated.</li>
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>useragent.raw</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
+</ul>
+<h4 id="other">Other</h4>
+<h5 id="direction_id"><code>direction_id</code></h5>
+<ul>
+<li><strong>Description</strong>: <p>The direction of the email relative to the scanning host or organization.</p>Email scanned at an internet gateway might be characterized as inbound to the organization from the Internet, outbound from the organization to the Internet, or internal within the organization. Email scanned at a workstation might be characterized as inbound to, or outbound from the workstation.</li>
+<li><strong>Usage</strong>: aigw_tool_governance_notification_send</li>
+</ul>
+<h5 id="status_code"><code>status_code</code></h5>
+<ul>
+<li><strong>Description</strong>: The event status code, as reported by the event source.<br /><br />For example, in a Windows Failed Authentication event, this would be the value of 'Failure Code', e.g. 0x18.</li>
+<li><strong>Source</strong>: <code>error_code</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_notification_send, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update</li>
 </ul>
 <h4 id="unmapped_1">Unmapped</h4>
 <h5 id="unmappedchanges"><code>unmapped.changes</code></h5>
@@ -1248,29 +1367,59 @@
 <li><strong>Source</strong>: <code>changes</code></li>
 <li><strong>Usage</strong>: redirect_uri_create, server_create</li>
 </ul>
+<h5 id="unmappedcorrelationid"><code>unmapped.correlation.id</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud Directory Insights field <code>correlation.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
+<li><strong>Source</strong>: <code>correlation.id</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_source_sync, aigw_tool_governance_tools_update</li>
+</ul>
+<h5 id="unmappedcorrelationpart"><code>unmapped.correlation.part</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud Directory Insights field <code>correlation.part</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
+<li><strong>Source</strong>: <code>correlation.part</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_source_sync, aigw_tool_governance_tools_update</li>
+</ul>
+<h5 id="unmappedcorrelationtotal_parts"><code>unmapped.correlation.total_parts</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud Directory Insights field <code>correlation.total_parts</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
+<li><strong>Source</strong>: <code>correlation.total_parts</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_source_sync, aigw_tool_governance_tools_update</li>
+</ul>
+<h5 id="unmappedgeoiperror"><code>unmapped.geoip.error</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.error</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
+<li><strong>Source</strong>: <code>geoip.error</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update</li>
+</ul>
+<h5 id="unmappedgeoipip_address"><code>unmapped.geoip.ip_address</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.ip_address</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
+<li><strong>Source</strong>: <code>geoip.ip_address</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update</li>
+</ul>
 <h5 id="unmappedgeoipregion_name_1"><code>unmapped.geoip.region_name</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.region_name</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.region_name</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more)</li>
 </ul>
 <h5 id="unmappedgeoiptimezone_1"><code>unmapped.geoip.timezone</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.timezone</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.timezone</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_settings_update, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, redirect_uri_create, redirect_uri_delete, ... (+4 more)</li>
 </ul>
 <h5 id="unmappedinitiated_bysource"><code>unmapped.initiated_by.source</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>initiated_by.source</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>initiated_by.source</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappedinitiated_bysource_metadata"><code>unmapped.initiated_by.source_metadata</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>initiated_by.source_metadata</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>initiated_by.source_metadata</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappedis_out_of_bound_1"><code>unmapped.is_out_of_bound</code></h5>
 <ul>
@@ -1282,13 +1431,13 @@
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>jc_organization_name</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>jc_organization_name</code></li>
-<li><strong>Usage</strong>: redirect_uri_update, server_create, server_delete, server_update</li>
+<li><strong>Usage</strong>: 12 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_notification_send, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, ... (+4 more)</li>
 </ul>
 <h5 id="unmappedjc_provider_id_1"><code>unmapped.jc_provider_id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>jc_provider_id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>jc_provider_id</code></li>
-<li><strong>Usage</strong>: server_create, server_delete, server_update</li>
+<li><strong>Usage</strong>: 11 events: aigw_tool_governance_inventory_import, aigw_tool_governance_live_connection_create, aigw_tool_governance_live_connection_delete, aigw_tool_governance_notification_send, aigw_tool_governance_settings_update, aigw_tool_governance_source_sync, aigw_tool_governance_tools_file_delete, aigw_tool_governance_tools_update, ... (+3 more)</li>
 </ul>
 <h5 id="unmappedjc_transformation_ts_1"><code>unmapped.jc_transformation_ts</code></h5>
 <ul>
@@ -1308,83 +1457,95 @@
 <li><strong>Source</strong>: <code>provider</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
+<h5 id="unmappedresourceid"><code>unmapped.resource.id</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
+<li><strong>Source</strong>: <code>resource.id</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_notification_send</li>
+</ul>
+<h5 id="unmappedresourcename"><code>unmapped.resource.name</code></h5>
+<ul>
+<li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.name</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
+<li><strong>Source</strong>: <code>resource.name</code></li>
+<li><strong>Usage</strong>: aigw_tool_governance_notification_send</li>
+</ul>
 <h5 id="unmappeduseragentdevice_1"><code>unmapped.useragent.device</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.device</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.device</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentmajor_1"><code>unmapped.useragent.major</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.major</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.major</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentminor_1"><code>unmapped.useragent.minor</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.minor</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.minor</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentname_1"><code>unmapped.useragent.name</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.name</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.name</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentos_1"><code>unmapped.useragent.os</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.os</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.os</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentos_full_1"><code>unmapped.useragent.os_full</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.os_full</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.os_full</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentos_major_1"><code>unmapped.useragent.os_major</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.os_major</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.os_major</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentos_minor_1"><code>unmapped.useragent.os_minor</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.os_minor</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.os_minor</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentos_name_1"><code>unmapped.useragent.os_name</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.os_name</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.os_name</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentos_patch_1"><code>unmapped.useragent.os_patch</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.os_patch</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.os_patch</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentos_version_1"><code>unmapped.useragent.os_version</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.os_version</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.os_version</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentpatch_1"><code>unmapped.useragent.patch</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.patch</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.patch</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <h5 id="unmappeduseragentversion_1"><code>unmapped.useragent.version</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>useragent.version</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>useragent.version</code></li>
-<li><strong>Usage</strong>: all events in this service</li>
+<li><strong>Usage</strong>: 13 events (missing: aigw_tool_governance_notification_send)</li>
 </ul>
 <p><a id="aigw"></a></p>
 <h2 id="ai-gateway">AI Gateway<a class="jc-guide-heading-anchor" href="#ai-gateway" aria-label="Link to this section">#</a></h2>
@@ -1503,7 +1664,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_1"><code>status_detail</code></h5>
+<h5 id="status_detail_2"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>aigw_detail.outcome</code></li>
@@ -1798,7 +1959,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>useragent.raw</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other">Other</h4>
+<h4 id="other_1">Other</h4>
 <h5 id="apioperation"><code>api.operation</code></h5>
 <ul>
 <li><strong>Description</strong>: Verb/Operation associated with the request</li>
@@ -1968,13 +2129,13 @@
 <li><strong>Source</strong>: <code>provider</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="unmappedresourceid"><code>unmapped.resource.id</code></h5>
+<h5 id="unmappedresourceid_1"><code>unmapped.resource.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
 <li><strong>Usage</strong>: aigw_credential_updated, aigw_session_activity, aigw_session_closed, aigw_session_opened</li>
 </ul>
-<h5 id="unmappedresourcename"><code>unmapped.resource.name</code></h5>
+<h5 id="unmappedresourcename_1"><code>unmapped.resource.name</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.name</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.name</code></li>
@@ -2203,7 +2364,7 @@
 <li><strong>Literal</strong>: <code>2004</code>, <code>3004</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="message"><code>message</code></h5>
+<h5 id="message_1"><code>message</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
 <li><strong>Source</strong>: <code>bulk_ops_remark</code></li>
@@ -2215,7 +2376,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_2"><code>status_detail</code></h5>
+<h5 id="status_detail_3"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -3001,7 +3162,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>resource.context.source_url</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other_1">Other</h4>
+<h4 id="other_2">Other</h4>
 <h5 id="finding_infoanalyticname"><code>finding_info.analytic.name</code></h5>
 <ul>
 <li><strong>Description</strong>: The name of the analytic that generated the finding.</li>
@@ -3530,7 +3691,7 @@
 <li><strong>Literal</strong>: <code>3004</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="message_1"><code>message</code></h5>
+<h5 id="message_2"><code>message</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
 <li><strong>Source</strong>: <code>detail</code></li>
@@ -3542,7 +3703,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_3"><code>status_detail</code></h5>
+<h5 id="status_detail_4"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -4515,7 +4676,7 @@
 <li><strong>Literal</strong>: <code>1006</code>, <code>1007</code>, <code>3004</code>, <code>5019</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="message_2"><code>message</code></h5>
+<h5 id="message_3"><code>message</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
 <li><strong>Source</strong>: <code>message</code></li>
@@ -4527,7 +4688,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_4"><code>status_detail</code></h5>
+<h5 id="status_detail_5"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -5159,7 +5320,7 @@
 <li><strong>Source</strong>: <code>admin_info.email</code>, <code>admin_info.id</code>, <code>admin_info.name</code>, <code>client_ip</code>, <code>commands.command</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>initiated_by.name</code>, <code>ip</code>, <code>resource.id</code>, <code>system.hostname</code>, <code>system.id</code>, <code>system.serialno</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other_2">Other</h4>
+<h4 id="other_3">Other</h4>
 <h5 id="jobdesc"><code>job.desc</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the job.</li>
@@ -5263,7 +5424,7 @@
 <li><strong>Source</strong>: <code>correlation</code></li>
 <li><strong>Usage</strong>: command_delete, command_update</li>
 </ul>
-<h5 id="unmappedcorrelationid"><code>unmapped.correlation.id</code></h5>
+<h5 id="unmappedcorrelationid_1"><code>unmapped.correlation.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>correlation.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>correlation.id</code></li>
@@ -5311,13 +5472,13 @@
 <li><strong>Source</strong>: <code>geoip.country_code</code></li>
 <li><strong>Usage</strong>: background_access_file</li>
 </ul>
-<h5 id="unmappedgeoiperror"><code>unmapped.geoip.error</code></h5>
+<h5 id="unmappedgeoiperror_1"><code>unmapped.geoip.error</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.error</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.error</code></li>
 <li><strong>Usage</strong>: background_access_file, background_access_shell</li>
 </ul>
-<h5 id="unmappedgeoipip_address"><code>unmapped.geoip.ip_address</code></h5>
+<h5 id="unmappedgeoipip_address_1"><code>unmapped.geoip.ip_address</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.ip_address</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.ip_address</code></li>
@@ -6260,7 +6421,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_5"><code>status_detail</code></h5>
+<h5 id="status_detail_6"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error</code>, <code>error_message</code>, <code>message_chain.response_message</code></li>
@@ -7342,7 +7503,7 @@
 <li><strong>Source</strong>: <code>resource.type</code></li>
 <li><strong>Usage</strong>: account_resync_failure, account_resync_initiated</li>
 </ul>
-<h4 id="other_3">Other</h4>
+<h4 id="other_4">Other</h4>
 <h5 id="apirequestuid_1"><code>api.request.uid</code></h5>
 <ul>
 <li><strong>Description</strong>: The unique request identifier.</li>
@@ -7397,7 +7558,7 @@
 <li><strong>Source</strong>: <code>application.id</code></li>
 <li><strong>Usage</strong>: idm_integration_auth</li>
 </ul>
-<h5 id="status_code"><code>status_code</code></h5>
+<h5 id="status_code_1"><code>status_code</code></h5>
 <ul>
 <li><strong>Description</strong>: The event status code, as reported by the event source.<br /><br />For example, in a Windows Failed Authentication event, this would be the value of 'Failure Code', e.g. 0x18.</li>
 <li><strong>Source</strong>: <code>error_class</code>, <code>message_chain.response_code</code></li>
@@ -7542,7 +7703,7 @@
 <li><strong>Source</strong>: <code>correlation</code></li>
 <li><strong>Usage</strong>: 11 events: activedirectory_agent_activate, activedirectory_agent_active, activedirectory_agent_deleted, activedirectory_agent_inactive, activedirectory_config_selection_updated, activedirectory_domain_delegated_password_change, activedirectory_primary_agent_switch, attributemappings_add, ... (+3 more)</li>
 </ul>
-<h5 id="unmappedcorrelationid_1"><code>unmapped.correlation.id</code></h5>
+<h5 id="unmappedcorrelationid_2"><code>unmapped.correlation.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>correlation.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>correlation.id</code></li>
@@ -7848,7 +8009,7 @@
 <li><strong>Source</strong>: <code>resource.custom_headers.new</code></li>
 <li><strong>Usage</strong>: connector_execute</li>
 </ul>
-<h5 id="unmappedresourceid_1"><code>unmapped.resource.id</code></h5>
+<h5 id="unmappedresourceid_2"><code>unmapped.resource.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
@@ -7860,7 +8021,7 @@
 <li><strong>Source</strong>: <code>resource.idm_client_id</code></li>
 <li><strong>Usage</strong>: idm_integration_auth</li>
 </ul>
-<h5 id="unmappedresourcename_1"><code>unmapped.resource.name</code></h5>
+<h5 id="unmappedresourcename_2"><code>unmapped.resource.name</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.name</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.name</code></li>
@@ -8347,7 +8508,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_6"><code>status_detail</code></h5>
+<h5 id="status_detail_7"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -8801,7 +8962,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>resource.email</code>, <code>resource.id</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: 34 events (missing: syncro_billing_sync)</li>
 </ul>
-<h4 id="other_4">Other</h4>
+<h4 id="other_5">Other</h4>
 <h5 id="apirequestuid_2"><code>api.request.uid</code></h5>
 <ul>
 <li><strong>Description</strong>: The unique request identifier.</li>
@@ -9566,7 +9727,7 @@
 <li><strong>Literal</strong>: <code>3004</code>, <code>3005</code>, <code>3006</code>, <code>6003</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="message_3"><code>message</code></h5>
+<h5 id="message_4"><code>message</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
 <li><strong>Source</strong>: <code>error_message</code>, <code>message_chain.response_message</code></li>
@@ -9578,7 +9739,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_7"><code>status_detail</code></h5>
+<h5 id="status_detail_8"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code>, <code>message_chain.response_message</code></li>
@@ -10773,7 +10934,7 @@
 <li><strong>Source</strong>: <code>resource.type</code></li>
 <li><strong>Usage</strong>: group_create_provision, group_delete_provision, group_update_provision, membership_create_provision, membership_delete_provision</li>
 </ul>
-<h4 id="other_5">Other</h4>
+<h4 id="other_6">Other</h4>
 <h5 id="action"><code>action</code></h5>
 <ul>
 <li><strong>Description</strong>: The normalized caption of <code>action_id</code>.</li>
@@ -10804,7 +10965,7 @@
 <li><strong>Source</strong>: <code>changes.organizationId</code></li>
 <li><strong>Usage</strong>: service_account_access_granted, service_account_access_revoked</li>
 </ul>
-<h5 id="status_code_1"><code>status_code</code></h5>
+<h5 id="status_code_2"><code>status_code</code></h5>
 <ul>
 <li><strong>Description</strong>: The event status code, as reported by the event source.<br /><br />For example, in a Windows Failed Authentication event, this would be the value of 'Failure Code', e.g. 0x18.</li>
 <li><strong>Source</strong>: <code>message_chain.response_code</code></li>
@@ -12288,7 +12449,7 @@
 <li><strong>Literal</strong>: <code>1006</code>, <code>3001</code>, <code>3002</code>, <code>3004</code>, <code>3005</code>, <code>4009</code>, <code>6002</code>, <code>6003</code>, <code>6008</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="message_4"><code>message</code></h5>
+<h5 id="message_5"><code>message</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
 <li><strong>Source</strong>: <code>message_chain.message_details</code>, <code>message_chain.response_message</code></li>
@@ -12300,7 +12461,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_8"><code>status_detail</code></h5>
+<h5 id="status_detail_9"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code>, <code>message_chain.response_message</code></li>
@@ -12794,7 +12955,7 @@
 <li><strong>Source</strong>: <code>resource.id</code></li>
 <li><strong>Usage</strong>: user_update_provision_manager</li>
 </ul>
-<h4 id="other_6">Other</h4>
+<h4 id="other_7">Other</h4>
 <h5 id="apirequestuid_3"><code>api.request.uid</code></h5>
 <ul>
 <li><strong>Description</strong>: The unique request identifier.</li>
@@ -12833,7 +12994,7 @@
 <li><strong>Source</strong>: <code>resource.metadata.credentialType</code></li>
 <li><strong>Usage</strong>: webauthncredential_delete, webauthncredential_finishregistration, webauthncredential_update</li>
 </ul>
-<h5 id="direction_id"><code>direction_id</code></h5>
+<h5 id="direction_id_1"><code>direction_id</code></h5>
 <ul>
 <li><strong>Description</strong>: <p>The direction of the email relative to the scanning host or organization.</p>Email scanned at an internet gateway might be characterized as inbound to the organization from the Internet, outbound from the organization to the Internet, or internal within the organization. Email scanned at a workstation might be characterized as inbound to, or outbound from the workstation.</li>
 <li><strong>Usage</strong>: user_activation_email, user_password_reset_email, user_password_warning_email</li>
@@ -12868,7 +13029,7 @@
 <li><strong>Source</strong>: <code>application.name</code></li>
 <li><strong>Usage</strong>: user_import_completed, user_import_exclude, user_import_filter_eval, user_import_org_routing_conflict, user_import_org_routing_skipped, user_import_skipped, user_import_started</li>
 </ul>
-<h5 id="status_code_2"><code>status_code</code></h5>
+<h5 id="status_code_3"><code>status_code</code></h5>
 <ul>
 <li><strong>Description</strong>: The event status code, as reported by the event source.<br /><br />For example, in a Windows Failed Authentication event, this would be the value of 'Failure Code', e.g. 0x18.</li>
 <li><strong>Source</strong>: <code>message_chain.response_code</code></li>
@@ -14015,7 +14176,7 @@
 <li><strong>Source</strong>: <code>resource.external_id</code></li>
 <li><strong>Usage</strong>: user_import_filter_eval, user_import_org_routing_conflict, user_import_org_routing_skipped</li>
 </ul>
-<h5 id="unmappedresourceid_2"><code>unmapped.resource.id</code></h5>
+<h5 id="unmappedresourceid_3"><code>unmapped.resource.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
@@ -14498,7 +14659,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_9"><code>status_detail</code></h5>
+<h5 id="status_detail_10"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -15612,7 +15773,7 @@
 <li><code>resource.severity</code> → <code>enum</code>; enumValues: {'informational': 1, 'info': 1, 'low': 2, 'medium': 3, 'high': 4, 'critical': 5, 'fatal': 6}; default: 99 (access_posture_finding_created, access_posture_finding_dismissed, access_posture_finding_reopened, access_posture_finding_resolved, access_posture_finding_updated)</li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_10"><code>status_detail</code></h5>
+<h5 id="status_detail_11"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code>, <code>push_outcome</code></li>
@@ -16419,7 +16580,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>device_id</code>, <code>geoip.country_code</code>, <code>google_email</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>initiated_by.username</code>, <code>system_object_id</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: 48 events (missing: risk_event_created)</li>
 </ul>
-<h4 id="other_7">Other</h4>
+<h4 id="other_8">Other</h4>
 <h5 id="comment"><code>comment</code></h5>
 <ul>
 <li><strong>Description</strong>: A user provided comment about the finding.</li>
@@ -16955,7 +17116,7 @@
 <li><strong>Source</strong>: <code>resource.entity_type</code></li>
 <li><strong>Usage</strong>: access_posture_finding_created, access_posture_finding_dismissed, access_posture_finding_reopened, access_posture_finding_resolved, access_posture_finding_updated</li>
 </ul>
-<h5 id="unmappedresourceid_3"><code>unmapped.resource.id</code></h5>
+<h5 id="unmappedresourceid_4"><code>unmapped.resource.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
@@ -17142,7 +17303,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_11"><code>status_detail</code></h5>
+<h5 id="status_detail_12"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -17308,7 +17469,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>dn</code>, <code>geoip.country_code</code>, <code>initiated_by.username</code>, <code>user_agent</code>, <code>username</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other_8">Other</h4>
+<h4 id="other_9">Other</h4>
 <h5 id="apioperation_1"><code>api.operation</code></h5>
 <ul>
 <li><strong>Description</strong>: Verb/Operation associated with the request</li>
@@ -17351,7 +17512,7 @@
 <li><strong>Source</strong>: <code>connection_id</code></li>
 <li><strong>Usage</strong>: ldap_bind</li>
 </ul>
-<h5 id="status_code_3"><code>status_code</code></h5>
+<h5 id="status_code_4"><code>status_code</code></h5>
 <ul>
 <li><strong>Description</strong>: The event status code, as reported by the event source.<br /><br />For example, in a Windows Failed Authentication event, this would be the value of 'Failure Code', e.g. 0x18.</li>
 <li><strong>Source</strong>: <code>error_code</code></li>
@@ -17653,7 +17814,7 @@
 <li><strong>Literal</strong>: <code>1006</code>, <code>3004</code>, <code>5019</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="message_5"><code>message</code></h5>
+<h5 id="message_6"><code>message</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
 <li><strong>Source</strong>: <code>result</code></li>
@@ -17665,7 +17826,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_12"><code>status_detail</code></h5>
+<h5 id="status_detail_13"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -17939,7 +18100,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>command.payload</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>initiated_by.name</code>, <code>mdm_device_id</code>, <code>resource.device_object_id</code>, <code>system_object_id</code>, <code>user_agent</code>, <code>windows_device_uuid</code></li>
 <li><strong>Usage</strong>: 13 events (missing: apple_patch_export)</li>
 </ul>
-<h4 id="other_9">Other</h4>
+<h4 id="other_10">Other</h4>
 <h5 id="action_1"><code>action</code></h5>
 <ul>
 <li><strong>Description</strong>: The normalized caption of <code>action_id</code>.</li>
@@ -19094,7 +19255,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_13"><code>status_detail</code></h5>
+<h5 id="status_detail_14"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error</code>, <code>error_message</code></li>
@@ -19419,8 +19580,8 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: email_subscription_opt_in, email_subscription_opt_out, notification_channel_created, notification_channel_deleted, notification_channel_updated, notification_triggered_by_webhook, notifications_channel_created, slack_notification_sent</li>
 </ul>
-<h4 id="other_10">Other</h4>
-<h5 id="direction_id_1"><code>direction_id</code></h5>
+<h4 id="other_11">Other</h4>
+<h5 id="direction_id_2"><code>direction_id</code></h5>
 <ul>
 <li><strong>Description</strong>: <p>The direction of the email relative to the scanning host or organization.</p>Email scanned at an internet gateway might be characterized as inbound to the organization from the Internet, outbound from the organization to the Internet, or internal within the organization. Email scanned at a workstation might be characterized as inbound to, or outbound from the workstation.</li>
 <li><strong>Usage</strong>: notification_triggered_by_webhook, slack_notification_sent</li>
@@ -19468,13 +19629,13 @@
 <li><strong>Source</strong>: <code>file_input_timestamp</code></li>
 <li><strong>Usage</strong>: notification_channel_created</li>
 </ul>
-<h5 id="unmappedgeoiperror_1"><code>unmapped.geoip.error</code></h5>
+<h5 id="unmappedgeoiperror_2"><code>unmapped.geoip.error</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.error</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.error</code></li>
 <li><strong>Usage</strong>: notifications_channel_created</li>
 </ul>
-<h5 id="unmappedgeoipip_address_1"><code>unmapped.geoip.ip_address</code></h5>
+<h5 id="unmappedgeoipip_address_2"><code>unmapped.geoip.ip_address</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.ip_address</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.ip_address</code></li>
@@ -19582,13 +19743,13 @@
 <li><strong>Source</strong>: <code>provider</code></li>
 <li><strong>Usage</strong>: email_subscription_opt_in, email_subscription_opt_out</li>
 </ul>
-<h5 id="unmappedresourceid_4"><code>unmapped.resource.id</code></h5>
+<h5 id="unmappedresourceid_5"><code>unmapped.resource.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
 <li><strong>Usage</strong>: notification_send_emails_from_role_failure, notification_send_failure, notification_send_org_rate_limit_reached, notification_triggered_by_webhook, slack_notification_sent</li>
 </ul>
-<h5 id="unmappedresourcename_2"><code>unmapped.resource.name</code></h5>
+<h5 id="unmappedresourcename_3"><code>unmapped.resource.name</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.name</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.name</code></li>
@@ -20801,7 +20962,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_14"><code>status_detail</code></h5>
+<h5 id="status_detail_15"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -21937,7 +22098,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_15"><code>status_detail</code></h5>
+<h5 id="status_detail_16"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -22446,7 +22607,7 @@
 <li><strong>Source</strong>: <code>association.connection.from.name</code>, <code>association.connection.from.object_id</code>, <code>association.connection.to.email</code>, <code>association.connection.to.id</code>, <code>association.connection.to.name</code>, <code>association.connection.to.object_id</code>, <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>initiated_by.username</code>, <code>resource.id</code>, <code>resource.name</code>, <code>resource.username</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other_11">Other</h4>
+<h4 id="other_12">Other</h4>
 <h5 id="action_2"><code>action</code></h5>
 <ul>
 <li><strong>Description</strong>: The normalized caption of <code>action_id</code>.</li>
@@ -22646,13 +22807,13 @@
 <li><strong>Source</strong>: <code>file_input_timestamp</code></li>
 <li><strong>Usage</strong>: 35 events: passwordmanager_app_unlock, passwordmanager_backup_create, passwordmanager_backup_enable, passwordmanager_backup_key_create, passwordmanager_backup_request_reject, passwordmanager_disable, passwordmanager_extension_pair, passwordmanager_extension_settings_update, ... (+27 more)</li>
 </ul>
-<h5 id="unmappedgeoiperror_2"><code>unmapped.geoip.error</code></h5>
+<h5 id="unmappedgeoiperror_3"><code>unmapped.geoip.error</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.error</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.error</code></li>
 <li><strong>Usage</strong>: 25 events: passwordmanager_app_unlock, passwordmanager_app_update, passwordmanager_backup_create, passwordmanager_backup_request, passwordmanager_backup_request_cancel, passwordmanager_backup_request_restore, passwordmanager_extension_pair, passwordmanager_extension_settings_update, ... (+17 more)</li>
 </ul>
-<h5 id="unmappedgeoipip_address_2"><code>unmapped.geoip.ip_address</code></h5>
+<h5 id="unmappedgeoipip_address_3"><code>unmapped.geoip.ip_address</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.ip_address</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.ip_address</code></li>
@@ -23417,7 +23578,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_16"><code>status_detail</code></h5>
+<h5 id="status_detail_17"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -24193,7 +24354,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.username</code>, <code>user_agent</code>, <code>username</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other_12">Other</h4>
+<h4 id="other_13">Other</h4>
 <h5 id="auth_protocol_2"><code>auth_protocol</code></h5>
 <ul>
 <li><strong>Description</strong>: The authentication protocol as defined by the caption of <code>auth_protocol_id</code>. In the case of <code>Other</code>, it is defined by the event source.</li>
@@ -24488,7 +24649,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_17"><code>status_detail</code></h5>
+<h5 id="status_detail_18"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -25124,7 +25285,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>initiated_by.name</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: 11 events: custom_report_create, custom_report_delete, custom_report_update, report_create, report_delete, report_export, report_run, report_update, ... (+3 more)</li>
 </ul>
-<h4 id="other_13">Other</h4>
+<h4 id="other_14">Other</h4>
 <h5 id="end_time"><code>end_time</code></h5>
 <ul>
 <li><strong>Description</strong>: The end time of a time period, or the time of the most recent event included in the aggregate event.</li>
@@ -25174,13 +25335,13 @@
 <li><strong>Source</strong>: <code>file_size</code></li>
 <li><strong>Usage</strong>: scheduled_report_run_success</li>
 </ul>
-<h5 id="unmappedgeoiperror_3"><code>unmapped.geoip.error</code></h5>
+<h5 id="unmappedgeoiperror_4"><code>unmapped.geoip.error</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.error</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.error</code></li>
 <li><strong>Usage</strong>: report_export, report_run</li>
 </ul>
-<h5 id="unmappedgeoipip_address_3"><code>unmapped.geoip.ip_address</code></h5>
+<h5 id="unmappedgeoipip_address_4"><code>unmapped.geoip.ip_address</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.ip_address</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.ip_address</code></li>
@@ -25659,7 +25820,7 @@
 <li><strong>Literal</strong>: <code>3002</code>, <code>3004</code>, <code>5003</code>, <code>5020</code>, <code>5023</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="message_6"><code>message</code></h5>
+<h5 id="message_7"><code>message</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
 <li><strong>Source</strong>: <code>detail</code></li>
@@ -25671,7 +25832,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_18"><code>status_detail</code></h5>
+<h5 id="status_detail_19"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -26141,7 +26302,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>initiated_by.name</code>, <code>initiated_by.username</code>, <code>resource.account_email</code>, <code>resource.account_id</code>, <code>resource.account_identifier</code>, <code>resource.account_username</code>, <code>resource.tenant_display_name</code>, <code>resource.tenant_id</code>, <code>resource.user_display_name</code>, <code>resource.user_email</code>, <code>resource.user_id</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: 20 events (missing: saas_app_management_application_discover, saas_management_application_discover)</li>
 </ul>
-<h4 id="other_14">Other</h4>
+<h4 id="other_15">Other</h4>
 <h5 id="cloudaccountname"><code>cloud.account.name</code></h5>
 <ul>
 <li><strong>Description</strong>: The name of the account (e.g. <code> GCP Project name </code>, <code> Linux Account name </code> or <code> AWS Account name</code>).</li>
@@ -26604,7 +26765,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_19"><code>status_detail</code></h5>
+<h5 id="status_detail_20"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -26857,7 +27018,7 @@
 <li><strong>Source</strong>: <code>resource</code></li>
 <li><strong>Usage</strong>: siem_pull_rate_limited</li>
 </ul>
-<h5 id="unmappedresourceid_5"><code>unmapped.resource.id</code></h5>
+<h5 id="unmappedresourceid_6"><code>unmapped.resource.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
@@ -26972,7 +27133,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_20"><code>status_detail</code></h5>
+<h5 id="status_detail_21"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -27083,7 +27244,7 @@
 <li><strong>Source</strong>: <code>initiated_by.email</code>, <code>initiated_by.id</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other_15">Other</h4>
+<h4 id="other_16">Other</h4>
 <h5 id="appname_1"><code>app.name</code></h5>
 <ul>
 <li><strong>Description</strong>: The name of the product.</li>
@@ -27414,7 +27575,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_21"><code>status_detail</code></h5>
+<h5 id="status_detail_22"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -27519,7 +27680,7 @@
 <li><strong>Source</strong>: <code>application.id</code></li>
 <li><strong>Usage</strong>: software_add_request, software_change_request, software_remove_request</li>
 </ul>
-<h5 id="entitydatachanges"><code>entity.data.changes</code></h5>
+<h5 id="entitydatachanges_1"><code>entity.data.changes</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud extension data on the managed entity: <code>changes</code>.</li>
 <li><strong>Source</strong>: <code>changes</code></li>
@@ -27609,7 +27770,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code></li>
 <li><strong>Usage</strong>: software_add, software_add_request, software_change, software_change_request, software_remove, software_remove_request</li>
 </ul>
-<h4 id="other_16">Other</h4>
+<h4 id="other_17">Other</h4>
 <h5 id="appname_2"><code>app.name</code></h5>
 <ul>
 <li><strong>Description</strong>: The name of the product.</li>
@@ -27869,7 +28030,7 @@
 <li><strong>Source</strong>: <code>resource.enterprise_id</code></li>
 <li><strong>Usage</strong>: software_add, software_change, software_remove</li>
 </ul>
-<h5 id="unmappedresourceid_6"><code>unmapped.resource.id</code></h5>
+<h5 id="unmappedresourceid_7"><code>unmapped.resource.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
@@ -28042,7 +28203,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_22"><code>status_detail</code></h5>
+<h5 id="status_detail_23"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -28189,7 +28350,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.id</code>, <code>initiated_by.username</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other_17">Other</h4>
+<h4 id="other_18">Other</h4>
 <h5 id="auth_protocol_3"><code>auth_protocol</code></h5>
 <ul>
 <li><strong>Description</strong>: The authentication protocol as defined by the caption of <code>auth_protocol_id</code>. In the case of <code>Other</code>, it is defined by the event source.</li>
@@ -28954,7 +29115,7 @@
 <li><strong>Literal</strong>: <code>1006</code>, <code>3001</code>, <code>3002</code>, <code>3004</code>, <code>3005</code>, <code>3006</code>, <code>6002</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="message_7"><code>message</code></h5>
+<h5 id="message_8"><code>message</code></h5>
 <ul>
 <li><strong>Description</strong>: The description of the event/finding, as defined by the source.</li>
 <li><strong>Source</strong>: <code>message</code>, <code>result</code></li>
@@ -28966,7 +29127,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_23"><code>status_detail</code></h5>
+<h5 id="status_detail_24"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code>, <code>reason</code></li>
@@ -29581,7 +29742,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.email</code>, <code>initiated_by.id</code>, <code>initiated_by.name</code>, <code>initiated_by.uid</code>, <code>initiated_by.username</code>, <code>mdm_device_id</code>, <code>resource.displayName</code>, <code>resource.hostname</code>, <code>resource.id</code>, <code>resource.name</code>, <code>resource.username</code>, <code>system.hostname</code>, <code>system.id</code>, <code>system.serialno</code>, <code>system_id</code>, <code>user.id</code>, <code>user.username</code>, <code>user_agent</code>, <code>useragent.device</code>, <code>username</code>, <code>windows_device_uuid</code></li>
 <li><strong>Usage</strong>: 55 events (missing: google_emm_policy_bind, google_emm_policy_unbind, google_emm_sw_app_bind, google_emm_sw_app_unbind)</li>
 </ul>
-<h4 id="other_18">Other</h4>
+<h4 id="other_19">Other</h4>
 <h5 id="appname_3"><code>app.name</code></h5>
 <ul>
 <li><strong>Description</strong>: The name of the product.</li>
@@ -29781,13 +29942,13 @@
 <li><strong>Source</strong>: <code>geoip</code></li>
 <li><strong>Usage</strong>: linux_commands_devicelock, linux_commands_restartdevice, linux_commands_shutdowndevice, login_attempt, os_major_rollback, os_major_upgrade, os_minor_rollback, os_minor_upgrade</li>
 </ul>
-<h5 id="unmappedgeoiperror_4"><code>unmapped.geoip.error</code></h5>
+<h5 id="unmappedgeoiperror_5"><code>unmapped.geoip.error</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.error</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.error</code></li>
 <li><strong>Usage</strong>: os_major_upgrade, os_minor_rollback, os_minor_upgrade, remote_session_end, remote_session_join, remote_session_launch_token, remote_session_rejoin, remote_session_start</li>
 </ul>
-<h5 id="unmappedgeoipip_address_4"><code>unmapped.geoip.ip_address</code></h5>
+<h5 id="unmappedgeoipip_address_5"><code>unmapped.geoip.ip_address</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>geoip.ip_address</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>geoip.ip_address</code></li>
@@ -30346,7 +30507,7 @@
 <li><strong>Literal</strong>: <code>1</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="status_detail_24"><code>status_detail</code></h5>
+<h5 id="status_detail_25"><code>status_detail</code></h5>
 <ul>
 <li><strong>Description</strong>: The status detail contains additional information about the event/finding outcome.</li>
 <li><strong>Source</strong>: <code>error_message</code></li>
@@ -39778,7 +39939,7 @@
 <li><strong>Source</strong>: <code>client_ip</code>, <code>geoip.country_code</code>, <code>initiated_by.id</code>, <code>user_agent</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h4 id="other_19">Other</h4>
+<h4 id="other_20">Other</h4>
 <h5 id="jobrun_state_2"><code>job.run_state</code></h5>
 <ul>
 <li><strong>Description</strong>: The run state of the job.</li>
@@ -39840,7 +40001,7 @@
 <li><strong>Source</strong>: <code>jc_transformation_ts</code></li>
 <li><strong>Usage</strong>: all events in this service</li>
 </ul>
-<h5 id="unmappedresourceid_7"><code>unmapped.resource.id</code></h5>
+<h5 id="unmappedresourceid_8"><code>unmapped.resource.id</code></h5>
 <ul>
 <li><strong>Description</strong>: JumpCloud Directory Insights field <code>resource.id</code> preserved in the OCSF <code>unmapped</code> object (no dedicated OCSF mapping).</li>
 <li><strong>Source</strong>: <code>resource.id</code></li>
