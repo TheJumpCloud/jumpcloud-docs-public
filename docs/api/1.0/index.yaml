@@ -2022,7 +2022,7 @@ paths:
       description: |-
         This endpoint returns Organization Details.
 
-        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `ep_default_organization`. For other callers the field is omitted, even if explicitly requested.
+        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `epDefaultOrganization`. For other callers the field is omitted, even if explicitly requested.
 
         #### Sample Request
 
@@ -2093,7 +2093,7 @@ paths:
       description: |-
         This endpoint returns a particular Organization.
 
-        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `ep_default_organization`. For other callers the field is omitted, even if explicitly requested.
+        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `epDefaultOrganization`. For other callers the field is omitted, even if explicitly requested.
 
         #### Sample Request
 
@@ -2223,7 +2223,7 @@ paths:
               --url https://console.jumpcloud.com/api/organizations/{id} \
               --header 'content-type: application/json' \
               --header 'x-api-key: {API_KEY}' \
-              --data '{"settings":{"contactEmail":"user@example.com","contactName":"string","disableLdap":true,"disableUM":true,"duplicateLDAPGroups":true,"emailDisclaimer":"string","enableManagedUID":true,"features":{"directoryInsightsPremium":{"enabled":true,"createdAt":"string","updatedAt":"string"},"systemInsights":{"enableNewDarwin":true,"enableNewLinux":true,"enableNewWindows":true,"enabled":true,"createdAt":"string","updatedAt":"string"},"directoryInsights":{"enabled":true}},"growthData":{},"logo":"string","name":"string","newSystemUserStateDefaults":{"applicationImport":"ACTIVATED","csvImport":"ACTIVATED","manualEntry":"ACTIVATED"},"passwordCompliance":"custom","passwordPolicy":{"allowUnenrolledMFAPasswordReset":true,"allowUsernameSubstring":true,"daysAfterExpirationToSelfRecover":0,"daysBeforeExpirationToForceReset":1,"disallowCommonlyUsedPasswords":true,"disallowCustomBannedPasswords":true,"disallowNameSubstring":true,"disallowBreachedPasswords":true,"breachedPasswordMinCount":1,"disallowSequentialOrRepetitiveChars":true,"displayComplexityOnResetScreen":true,"effectiveDate":"string","enableDaysAfterExpirationToSelfRecover":true,"enableDaysBeforeExpirationToForceReset":true,"enableLockoutTimeInSeconds":true,"enableMaxHistory":true,"enableMaxLoginAttempts":true,"enableMinChangePeriodInDays":true,"enableMinLength":true,"enableNameConsecutiveChars":true,"enablePasswordExpirationInDays":true,"gracePeriodDate":"string","lockoutTimeInSeconds":0,"maxHistory":1,"maxLoginAttempts":1,"minChangePeriodInDays":0,"minLength":0,"nameConsecutiveChars":2,"needsLowercase":true,"needsNumeric":true,"needsSymbolic":true,"needsUppercase":true,"passwordExpirationInDays":1},"showIntro":true,"systemUserDefaults":{"restrictedFields":[{"field":"addresses","type":"active_directory","id":"string"}]},"systemUserPasswordExpirationInDays":0,"systemUsersCanEdit":true,"disableGoogleLogin":true,"userPortal":{"idleSessionDurationMinutes":1,"cookieExpirationType":"session"},"deviceIdentificationEnabled":true,"trustedAppConfig":{"trustedApps":[{"name":"Application 1","path":"/someuser/Applications/application1.app","teamid":"FakeTeamID"}]},"maxSystemUsers":0}}'
+              --data '{"settings":{"contactEmail":"user@example.com","contactName":"string","disableLdap":true,"disableUM":true,"duplicateLDAPGroups":true,"emailDisclaimer":"string","enableManagedUID":true,"features":{"directoryInsightsPremium":{"enabled":true,"createdAt":"string","updatedAt":"string"},"systemInsights":{"enableNewDarwin":true,"enableNewLinux":true,"enableNewWindows":true,"enabled":true,"createdAt":"string","updatedAt":"string"},"directoryInsights":{"enabled":true}},"growthData":{},"logo":"string","name":"string","newSystemUserStateDefaults":{"applicationImport":"ACTIVATED","csvImport":"ACTIVATED","manualEntry":"ACTIVATED"},"passwordCompliance":"custom","passwordPolicy":{"allowUnenrolledMFAPasswordReset":true,"allowUsernameSubstring":true,"daysAfterExpirationToSelfRecover":0,"daysBeforeExpirationToForceReset":1,"disallowCommonlyUsedPasswords":true,"disallowCustomBannedPasswords":true,"disallowNameSubstring":true,"disallowBreachedPasswords":true,"breachedPasswordMinCount":1,"disallowSequentialOrRepetitiveChars":true,"displayComplexityOnResetScreen":true,"effectiveDate":"string","enableDaysAfterExpirationToSelfRecover":true,"enableDaysBeforeExpirationToForceReset":true,"enableLockoutTimeInSeconds":true,"enableMaxHistory":true,"enableMaxLoginAttempts":true,"enableMinChangePeriodInDays":true,"enableMinLength":true,"enableNameConsecutiveChars":true,"enablePasswordExpirationInDays":true,"gracePeriodDate":"string","lockoutTimeInSeconds":0,"maxHistory":1,"maxLoginAttempts":1,"minChangePeriodInDays":0,"minLength":0,"nameConsecutiveChars":2,"needsLowercase":true,"needsNumeric":true,"needsSymbolic":true,"needsUppercase":true,"passwordExpirationInDays":1},"showIntro":true,"systemUserDefaults":{"restrictedFields":[{"field":"addresses","type":"active_directory","id":"string"}]},"systemUserPasswordExpirationInDays":0,"systemUsersCanEdit":true,"disableGoogleLogin":true,"userPortal":{"idleSessionDurationMinutes":1,"cookieExpirationType":"session"},"deviceIdentificationEnabled":true,"disableSshdManagement":true,"trustedAppConfig":{"trustedApps":[{"name":"Application 1","path":"/someuser/Applications/application1.app","teamid":"FakeTeamID"}]},"maxSystemUsers":0}}'
         - lang: Python
           label: Python
           source: |-
@@ -2315,6 +2315,7 @@ paths:
                         "cookieExpirationType": "session"
                     },
                     "deviceIdentificationEnabled": True,
+                    "disableSshdManagement": True,
                     "trustedAppConfig": {"trustedApps": [
                             {
                                 "name": "Application 1",
@@ -2338,7 +2339,7 @@ paths:
             $headers=@{}
             $headers.Add("x-api-key", "{API_KEY}")
             $headers.Add("content-type", "application/json")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/organizations/{id}' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"settings":{"contactEmail":"user@example.com","contactName":"string","disableLdap":true,"disableUM":true,"duplicateLDAPGroups":true,"emailDisclaimer":"string","enableManagedUID":true,"features":{"directoryInsightsPremium":{"enabled":true,"createdAt":"string","updatedAt":"string"},"systemInsights":{"enableNewDarwin":true,"enableNewLinux":true,"enableNewWindows":true,"enabled":true,"createdAt":"string","updatedAt":"string"},"directoryInsights":{"enabled":true}},"growthData":{},"logo":"string","name":"string","newSystemUserStateDefaults":{"applicationImport":"ACTIVATED","csvImport":"ACTIVATED","manualEntry":"ACTIVATED"},"passwordCompliance":"custom","passwordPolicy":{"allowUnenrolledMFAPasswordReset":true,"allowUsernameSubstring":true,"daysAfterExpirationToSelfRecover":0,"daysBeforeExpirationToForceReset":1,"disallowCommonlyUsedPasswords":true,"disallowCustomBannedPasswords":true,"disallowNameSubstring":true,"disallowBreachedPasswords":true,"breachedPasswordMinCount":1,"disallowSequentialOrRepetitiveChars":true,"displayComplexityOnResetScreen":true,"effectiveDate":"string","enableDaysAfterExpirationToSelfRecover":true,"enableDaysBeforeExpirationToForceReset":true,"enableLockoutTimeInSeconds":true,"enableMaxHistory":true,"enableMaxLoginAttempts":true,"enableMinChangePeriodInDays":true,"enableMinLength":true,"enableNameConsecutiveChars":true,"enablePasswordExpirationInDays":true,"gracePeriodDate":"string","lockoutTimeInSeconds":0,"maxHistory":1,"maxLoginAttempts":1,"minChangePeriodInDays":0,"minLength":0,"nameConsecutiveChars":2,"needsLowercase":true,"needsNumeric":true,"needsSymbolic":true,"needsUppercase":true,"passwordExpirationInDays":1},"showIntro":true,"systemUserDefaults":{"restrictedFields":[{"field":"addresses","type":"active_directory","id":"string"}]},"systemUserPasswordExpirationInDays":0,"systemUsersCanEdit":true,"disableGoogleLogin":true,"userPortal":{"idleSessionDurationMinutes":1,"cookieExpirationType":"session"},"deviceIdentificationEnabled":true,"trustedAppConfig":{"trustedApps":[{"name":"Application 1","path":"/someuser/Applications/application1.app","teamid":"FakeTeamID"}]},"maxSystemUsers":0}}'
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/organizations/{id}' -Method PUT -Headers $headers -ContentType 'application/json' -Body '{"settings":{"contactEmail":"user@example.com","contactName":"string","disableLdap":true,"disableUM":true,"duplicateLDAPGroups":true,"emailDisclaimer":"string","enableManagedUID":true,"features":{"directoryInsightsPremium":{"enabled":true,"createdAt":"string","updatedAt":"string"},"systemInsights":{"enableNewDarwin":true,"enableNewLinux":true,"enableNewWindows":true,"enabled":true,"createdAt":"string","updatedAt":"string"},"directoryInsights":{"enabled":true}},"growthData":{},"logo":"string","name":"string","newSystemUserStateDefaults":{"applicationImport":"ACTIVATED","csvImport":"ACTIVATED","manualEntry":"ACTIVATED"},"passwordCompliance":"custom","passwordPolicy":{"allowUnenrolledMFAPasswordReset":true,"allowUsernameSubstring":true,"daysAfterExpirationToSelfRecover":0,"daysBeforeExpirationToForceReset":1,"disallowCommonlyUsedPasswords":true,"disallowCustomBannedPasswords":true,"disallowNameSubstring":true,"disallowBreachedPasswords":true,"breachedPasswordMinCount":1,"disallowSequentialOrRepetitiveChars":true,"displayComplexityOnResetScreen":true,"effectiveDate":"string","enableDaysAfterExpirationToSelfRecover":true,"enableDaysBeforeExpirationToForceReset":true,"enableLockoutTimeInSeconds":true,"enableMaxHistory":true,"enableMaxLoginAttempts":true,"enableMinChangePeriodInDays":true,"enableMinLength":true,"enableNameConsecutiveChars":true,"enablePasswordExpirationInDays":true,"gracePeriodDate":"string","lockoutTimeInSeconds":0,"maxHistory":1,"maxLoginAttempts":1,"minChangePeriodInDays":0,"minLength":0,"nameConsecutiveChars":2,"needsLowercase":true,"needsNumeric":true,"needsSymbolic":true,"needsUppercase":true,"passwordExpirationInDays":1},"showIntro":true,"systemUserDefaults":{"restrictedFields":[{"field":"addresses","type":"active_directory","id":"string"}]},"systemUserPasswordExpirationInDays":0,"systemUsersCanEdit":true,"disableGoogleLogin":true,"userPortal":{"idleSessionDurationMinutes":1,"cookieExpirationType":"session"},"deviceIdentificationEnabled":true,"disableSshdManagement":true,"trustedAppConfig":{"trustedApps":[{"name":"Application 1","path":"/someuser/Applications/application1.app","teamid":"FakeTeamID"}]},"maxSystemUsers":0}}'
     x-functionalities-tags:
       - organizations
   /radiusservers:
@@ -7767,7 +7768,7 @@ components:
           type:
             - string
             - 'null'
-        ep_default_organization:
+        epDefaultOrganization:
           type: boolean
           description: Whether this organization is the enterprise default, derived from the provider's defaultOrganization. When the feature is enabled, returned only to admins with access to the provider's Enterprise Configuration (primary) organization.
         provider:
@@ -8052,6 +8053,9 @@ components:
                 - date
         deviceIdentificationEnabled:
           type: boolean
+        disableSshdManagement:
+          type: boolean
+          description: When true, agents do not modify sshd_config on the organization's devices.
         trustedAppConfig:
           $ref: '#/components/schemas/trustedappConfigGet'
         maxSystemUsers:
@@ -8257,6 +8261,9 @@ components:
                 - date
         deviceIdentificationEnabled:
           type: boolean
+        disableSshdManagement:
+          type: boolean
+          description: When true, agents do not modify sshd_config on the organization's devices.
         trustedAppConfig:
           $ref: '#/components/schemas/trustedappConfigPut'
         maxSystemUsers:
@@ -8279,7 +8286,7 @@ components:
                 type:
                   - string
                   - 'null'
-              ep_default_organization:
+              epDefaultOrganization:
                 description: Whether this organization is the enterprise default. When the feature is enabled, returned only to admins with access to the provider's Enterprise Configuration (primary) organization.
                 type: boolean
             type: object

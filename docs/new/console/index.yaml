@@ -1162,7 +1162,7 @@ paths:
       description: |-
         This endpoint returns Organization Details.
 
-        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `ep_default_organization`. For other callers the field is omitted, even if explicitly requested.
+        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `epDefaultOrganization`. For other callers the field is omitted, even if explicitly requested.
 
         #### Sample Request
 
@@ -1206,7 +1206,7 @@ paths:
       description: |-
         This endpoint returns a particular Organization.
 
-        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `ep_default_organization`. For other callers the field is omitted, even if explicitly requested.
+        When the feature is enabled, admins with access to the provider's Enterprise Configuration (primary) organization can read `epDefaultOrganization`. For other callers the field is omitted, even if explicitly requested.
 
         #### Sample Request
 
@@ -21788,7 +21788,10 @@ paths:
         When enabled, valid filters are resolved by SI and forwarded as ``x-validated-org-id``. Unauthorized
         or wrong-provider IDs are pruned; if none remain, SI returns an empty organization-scoped result
         without calling insights-internal. When enabled, ``organization_ids: []`` is the provider-pillar
-        sentinel when ``exclude_provider_activity`` is false or omitted.
+        sentinel when ``exclude_provider_activity`` is false or omitted for admins with
+        Enterprise Configuration access. Admins without that access have the flag forced
+        to true even when they send false or omit it, and ``organization_ids: []`` is
+        rejected with 403.
 
         #### Sample Request
         ```
@@ -21889,7 +21892,10 @@ paths:
         When enabled, valid filters are resolved by SI and forwarded as ``x-validated-org-id``. Unauthorized
         or wrong-provider IDs are pruned; if none remain, SI returns an empty organization-scoped result
         without calling insights-internal. When enabled, ``organization_ids: []`` is the provider-pillar
-        sentinel when ``exclude_provider_activity`` is false or omitted.
+        sentinel when ``exclude_provider_activity`` is false or omitted for admins with
+        Enterprise Configuration access. Admins without that access have the flag forced
+        to true even when they send false or omit it, and ``organization_ids: []`` is
+        rejected with 403.
 
         #### Sample Request
         ```
@@ -21988,7 +21994,10 @@ paths:
         When enabled, valid filters are resolved by SI and forwarded as ``x-validated-org-id``. Unauthorized
         or wrong-provider IDs are pruned; if none remain, SI returns an empty organization-scoped result
         without calling insights-internal. When enabled, ``organization_ids: []`` is the provider-pillar
-        sentinel when ``exclude_provider_activity`` is false or omitted.
+        sentinel when ``exclude_provider_activity`` is false or omitted for admins with
+        Enterprise Configuration access. Admins without that access have the flag forced
+        to true even when they send false or omit it, and ``organization_ids: []`` is
+        rejected with 403.
 
         #### Sample Request
         ```
@@ -22087,7 +22096,10 @@ paths:
         When enabled, valid filters are resolved by SI and forwarded as ``x-validated-org-id``. Unauthorized
         or wrong-provider IDs are pruned; if none remain, SI returns an empty organization-scoped result
         without calling insights-internal. When enabled, ``organization_ids: []`` is the provider-pillar
-        sentinel when ``exclude_provider_activity`` is false or omitted.
+        sentinel when ``exclude_provider_activity`` is false or omitted for admins with
+        Enterprise Configuration access. Admins without that access have the flag forced
+        to true even when they send false or omit it, and ``organization_ids: []`` is
+        rejected with 403.
 
         #### Sample Request
         ```
@@ -50899,7 +50911,7 @@ components:
           type:
             - string
             - "null"
-        ep_default_organization:
+        epDefaultOrganization:
           type: boolean
           description: Whether this organization is the enterprise default, derived from the provider's defaultOrganization. When the feature is enabled, returned only to admins with access to the provider's Enterprise Configuration (primary) organization.
         provider:
@@ -51184,6 +51196,9 @@ components:
                 - date
         deviceIdentificationEnabled:
           type: boolean
+        disableSshdManagement:
+          type: boolean
+          description: When true, agents do not modify sshd_config on the organization's devices.
         trustedAppConfig:
           $ref: "#/components/schemas/trustedappConfigGet"
         maxSystemUsers:
@@ -51389,6 +51404,9 @@ components:
                 - date
         deviceIdentificationEnabled:
           type: boolean
+        disableSshdManagement:
+          type: boolean
+          description: When true, agents do not modify sshd_config on the organization's devices.
         trustedAppConfig:
           $ref: "#/components/schemas/trustedappConfigPut"
         maxSystemUsers:
@@ -51411,7 +51429,7 @@ components:
                 type:
                   - string
                   - "null"
-              ep_default_organization:
+              epDefaultOrganization:
                 description: Whether this organization is the enterprise default. When the feature is enabled, returned only to admins with access to the provider's Enterprise Configuration (primary) organization.
                 type: boolean
             type: object
@@ -61210,6 +61228,7 @@ components:
         Possible flag values:
         - CYCLE: A cyclic dependency was detected in group membership
         - INVALID_GROUP_REFERENCE: The group reference is invalid or does not exist
+        - INVALID_QUERY: The member query of the Dynamic Group is invalid
 
         The `member_query_error_flags` as a field supports array-based filtering:
         - `CO`: Contains Overlap - check if array overlaps with the specified array (use `["VALUE"]` for single value)
@@ -78913,7 +78932,7 @@ components:
             properties:
               exclude_provider_activity:
                 type: boolean
-                description: When SP-9645-EP-DI-EVENTS is enabled, this excludes provider-pillar events only and requires an organization scope. It does not exclude primary-organization events when the primary organization ID is included in the resolved organization IDs. When the flag is disabled, the field is forwarded using legacy behavior.
+                description: When SP-9645-EP-DI-EVENTS is enabled, this excludes provider-pillar events only and requires an organization scope. It does not exclude primary-organization events when the primary organization ID is included in the resolved organization IDs. When the flag is disabled, the field is forwarded using legacy behavior. On an OU provider, callers without Enterprise Configuration access always have this forced to true, including when they send false or omit it. An empty organization_ids array from those callers is rejected with 403.
               organization_scope:
                 type: string
                 enum:
