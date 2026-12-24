@@ -6962,7 +6962,7 @@ paths:
             - "name"  => sort by name ascending
             - "-name" => sort by name descending
 
-            Supported fields: name, status, created_at, created_by, updated_at.
+            Supported fields: name, status, created_at, created_by, updated_at, organization_id.
           schema:
             type: string
       responses:
@@ -7449,16 +7449,40 @@ paths:
           description: |
             Comma-separated filters using the format: field:operator:value.
 
-            Supported fields: organization_id.
+            Supported fields: started_at, status, workflow_id, name, organization_id.
 
             Operators:
-            - Organization IDs (organization_id / Managed By): eq, ne, in, nin (hex-encoded organization ObjectIDs; in/nin use pipe (|) separators)
+            - started_at: gt, ge, lt, le. Date (`2026-12-01`) or datetime (`2026-12-01T15:04:05Z`). Time is optional; if omitted, 00:00:00 UTC is used. One lower (gt/ge) and one upper (lt/le) bound. When both are sent, the upper bound must be after the lower bound and the window cannot exceed 366 days. A calendar window should use ge + lt (exclusive end), not le on a date.
+            - status: eq, ne, in, nin (completed, failed, running, cancelled)
+            - workflow_id: eq, in (hex-encoded workflow ObjectIDs). ANDed with the workflow_id query parameter.
+            - name: eq, ne, in, nin, search
+            - organization_id (Managed By), hex-encoded organization ObjectIDs:
+              - Aggregate read (x-org-id: -): eq, in. Every ID must be one of the organizations the caller may read; an ID outside that set is rejected.
+              - Single organization: eq, ne, in, nin. An ID outside the selected organization returns no runs.
 
-            Multiple filters can be combined with commas and are ANDed together.
+            in/nin use pipe (|) separators. Multiple filters can be combined with commas and are ANDed together.
+            Each field may appear once, except started_at, which takes one lower and one upper bound.
+            Repeated organization_id filters are ANDed together.
+
+            When x-org-id is - and the workflow_id query parameter is omitted, a started_at lower and upper bound is required.
+            A single-organization request does not require that window.
 
             Example:
-            - organization_id:eq:507f1f77bcf86cd799439011,
-              organization_id:in:507f1f77bcf86cd799439011|507f1f77bcf86cd799439012
+            - started_at:ge:2026-12-01T00:00:00.000Z,started_at:lt:2026-12-08T00:00:00.000Z,status:eq:failed
+            - organization_id:in:507f1f77bcf86cd799439011|507f1f77bcf86cd799439012
+          schema:
+            type: string
+        - name: sort
+          in: query
+          description: |
+            Optional sort field.
+
+            Syntax:
+            - "startedAt"  => sort by start time ascending
+            - "-startedAt" => sort by start time descending (default)
+
+            Supported fields: startedAt, status, name, duration, organization_id. duration is completedAt - startedAt;
+            running runs sort last ascending and first descending.
           schema:
             type: string
         - name: limit
@@ -7486,7 +7510,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/jumpcloud.http.workflows.WorkflowRunListResponse'
         '400':
-          description: Bad request - invalid ID format
+          description: Bad request - invalid ID, filter, or sort
           content:
             application/json:
               schema:
@@ -7514,7 +7538,7 @@ paths:
           label: Shell
           source: |-
             curl --request GET \
-              --url 'https://console.jumpcloud.com/api/v2/workflows/runs?workflow_id=SOME_STRING_VALUE&filter=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&skip=SOME_INTEGER_VALUE' \
+              --url 'https://console.jumpcloud.com/api/v2/workflows/runs?workflow_id=SOME_STRING_VALUE&filter=SOME_STRING_VALUE&sort=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&skip=SOME_INTEGER_VALUE' \
               --header 'x-api-key: {API_KEY}'
         - lang: Python
           label: Python
@@ -7523,7 +7547,7 @@ paths:
 
             url = "https://console.jumpcloud.com/api/v2/workflows/runs"
 
-            querystring = {"workflow_id":"SOME_STRING_VALUE","filter":"SOME_STRING_VALUE","limit":"SOME_INTEGER_VALUE","skip":"SOME_INTEGER_VALUE"}
+            querystring = {"workflow_id":"SOME_STRING_VALUE","filter":"SOME_STRING_VALUE","sort":"SOME_STRING_VALUE","limit":"SOME_INTEGER_VALUE","skip":"SOME_INTEGER_VALUE"}
 
             headers = {"x-api-key": "{API_KEY}"}
 
@@ -7535,7 +7559,7 @@ paths:
           source: |-
             $headers=@{}
             $headers.Add("x-api-key", "{API_KEY}")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/workflows/runs?workflow_id=SOME_STRING_VALUE&filter=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&skip=SOME_INTEGER_VALUE' -Method GET -Headers $headers
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/workflows/runs?workflow_id=SOME_STRING_VALUE&filter=SOME_STRING_VALUE&sort=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&skip=SOME_INTEGER_VALUE' -Method GET -Headers $headers
   /workflows/runs/{runId}:
     get:
       tags:
