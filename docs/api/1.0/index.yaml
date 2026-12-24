@@ -5818,7 +5818,6 @@ paths:
     x-functionalities-tags:
       - admin
   /users/generateApiKey:
-    parameters: []
     x-functionalities-tags:
       - admin
   /users/getSelf:

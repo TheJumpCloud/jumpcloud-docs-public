@@ -3392,7 +3392,6 @@ paths:
     x-functionalities-tags:
       - admin
   /api/users/generateApiKey:
-    parameters: []
     x-functionalities-tags:
       - admin
   /api/users/getSelf:
@@ -33171,9 +33170,6 @@ paths:
                 properties: {}
         "204":
           description: Settings successfully changed.
-          content:
-            application/json:
-              schema: {}
         "400":
           description: Bad Request
           content:
@@ -33685,9 +33681,6 @@ paths:
                 properties: {}
         "204":
           description: Setting successfully changed.
-          content:
-            application/json:
-              schema: {}
         "400":
           description: Bad Request
           content:
@@ -34317,9 +34310,6 @@ paths:
                 properties: {}
         "204":
           description: No Content
-          content:
-            application/json:
-              schema: {}
         "401":
           description: Unauthorized
           content:
@@ -35309,9 +35299,6 @@ paths:
                 $ref: "#/components/schemas/jumpcloud.apple_mdm.CommandResponse"
         "204":
           description: A successful response.
-          content:
-            application/json:
-              schema: {}
         "401":
           description: Unauthorized
           content:
@@ -35463,9 +35450,6 @@ paths:
                 properties: {}
         "204":
           description: Settings successfully changed.
-          content:
-            application/json:
-              schema: {}
         "400":
           description: Bad Request
           content:
@@ -36512,9 +36496,6 @@ paths:
                 properties: {}
         "204":
           description: Success deleting a Custom Report.
-          content:
-            application/json:
-              schema: {}
         "401":
           description: Unauthorized
           content:
@@ -37119,9 +37100,6 @@ paths:
                 properties: {}
         "204":
           description: No Content
-          content:
-            application/json:
-              schema: {}
       parameters:
         - name: id
           in: path
@@ -45494,9 +45472,6 @@ paths:
                 $ref: "#/components/schemas/jumpcloud.apple_mdm.CommandResponse"
         "204":
           description: A successful response.
-          content:
-            application/json:
-              schema: {}
         "401":
           description: Unauthorized
           content:
@@ -47927,9 +47902,6 @@ paths:
                 properties: {}
         "204":
           description: No Content
-          content:
-            application/json:
-              schema: {}
       parameters:
         - name: slackTeamId
           description: represents the slack team identifier.
@@ -48545,9 +48517,6 @@ paths:
                 properties: {}
         "204":
           description: Setting successfully changed.
-          content:
-            application/json:
-              schema: {}
         "400":
           description: Bad Request
           content:
