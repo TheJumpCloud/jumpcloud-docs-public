@@ -2736,7 +2736,7 @@ paths:
         the full export catalogue (at most 25 explicit slugs per request). Multiple types are
         processed in ascending slug order within each page.
         The time window `(until - since)` must not exceed one hour. Requests with `until` beyond the
-        writer freshness horizon (`now - 15 minutes`) return HTTP 422 with `available_until`.
+        writer freshness horizon (`now - 5 minutes`) return HTTP 422 with `available_until`.
         Send `Accept: application/json` for raw partitions or `Accept: application/ocsf+json` for OCSF.
         Responses use Cache-Control no-store.
       tags:
@@ -3085,7 +3085,7 @@ components:
           description: Latest until timestamp currently materialized in S3
         message:
           type: string
-          example: Data is available up to 2026-08-20T15:25:00Z. Retry after the writer catches up.
+          example: Data is available up to 2026-08-20T15:35:00Z. Retry after the writer catches up.
     SiemConnectionTestResponse:
       type: object
       required:
@@ -3332,7 +3332,7 @@ tags:
       ## Time windows and freshness
 
       - Each request covers **at most 1 hour**: `(until − since) ≤ 1 hour`. Wider windows return **HTTP 400**.
-      - `until` cannot exceed **approximately 15 minutes before current time** (writer materialization lag). If too recent, the API returns **HTTP 422** with `available_until`.
+      - `until` cannot exceed **approximately 5 minutes before current time** (writer materialization lag). If too recent, the API returns **HTTP 422** with `available_until`.
 
       ## Pagination and delivery semantics
 
@@ -3368,7 +3368,7 @@ tags:
       2. Run **`POST /data-export/v2/siem/connection-test`**.
       3. Choose event types from the [SIEM Event Types catalogue](../others/siem-event-types/index.html).
       4. Configure your collector to poll **`GET /data-export/v2/events`** on a schedule with the desired `event_types` (or `event_types=all` to ingest the full catalogue).
-      5. Request consecutive **≤1-hour windows**; keep `until` **≥ ~15 minutes behind now** for live tailing.
+      5. Request consecutive **≤1-hour windows**; keep `until` **≥ ~5 minutes behind now** for live tailing.
       6. Paginate with **`next_cursor`** until exhausted for each window.
       7. Select **raw** or **OCSF** via `Accept`.
       8. **Deduplicate** in your SIEM on raw **`event_id`** or OCSF **`metadata.uid`**.
@@ -3381,7 +3381,7 @@ tags:
       | **API host** | `https://api.jumpcloud.com` |
       | **Authentication** | Use the Directory Insights API key (`x-api-key` header) |
       | **Connection test** | Call `POST /data-export/v2/siem/connection-test` before enabling scheduled pulls |
-      | **Poll schedule** | Cron or interval (e.g. every 15–60 minutes). Respect 1-hour windows and ~15-minute freshness. |
+      | **Poll schedule** | Cron or interval (e.g. every 15–60 minutes). Respect 1-hour windows and ~5-minute freshness. |
       | **Event types** | `event_types` slugs from the catalogue; comma-separated (recommended), repeated parameter, or `all` (max 25 explicit slugs) |
       | **Schema** | Raw or OCSF via Accept header |
       | **Time windows** | Consecutive 1-hour slices; advance checkpoint after each successful window |
