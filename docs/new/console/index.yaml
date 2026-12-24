@@ -41392,6 +41392,7 @@ paths:
             schema:
               $ref: "#/components/schemas/jumpcloud.privileged_access.ImportCustomExcelInit"
           application/octet-stream: {}
+        required: false
       tags:
         - Privileged Access
       security:
@@ -47449,6 +47450,7 @@ paths:
             schema:
               $ref: "#/components/schemas/jumpcloud.privileged_access.ImportCredentialsCustomExcelInit"
           application/octet-stream: {}
+        required: false
       tags:
         - Privileged Access
       security:
