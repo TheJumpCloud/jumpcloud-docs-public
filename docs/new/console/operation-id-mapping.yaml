@@ -1332,10 +1332,10 @@ operations:
     legacy_operation_id: graph_office365TraverseUser
     standardized_operation_id: getApiV2Office365sByOffice365IdUsers
   - method: get
-    host_root_path: /api/v2/organizations/{organization_id}/inheritance/{setting_key}
+    host_root_path: /api/v2/organizations/{organization_id}/inheritance
     base_path: /api/v2
     legacy_operation_id: enterpriseSettingsInheritance_getChildStatus
-    standardized_operation_id: getApiV2OrganizationsByOrganizationIdInheritanceBySettingKey
+    standardized_operation_id: getApiV2OrganizationsByOrganizationIdInheritance
   - method: patch
     host_root_path: /api/v2/organizations/{organization_id}/inheritance/{setting_key}
     base_path: /api/v2

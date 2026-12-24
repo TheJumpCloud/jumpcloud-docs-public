@@ -18667,34 +18667,41 @@ paths:
           type: string
     x-functionalities-tags:
       - m365-read
-  /organizations/{organization_id}/inheritance/{setting_key}:
+  /organizations/{organization_id}/inheritance:
     parameters:
       - in: path
         name: organization_id
         required: true
         schema:
           type: string
-      - description: The logical key of a registered setting.
-        in: path
-        name: setting_key
-        required: true
-        schema:
-          type: string
     get:
       description: |-
-        This endpoint returns the inheritance governance of one setting for one Child Organization.
+        This endpoint returns the inheritance governance of one or more settings for one Child Organization.
 
-        The caller must be able to access the Organization and must hold a read permission for the setting. An unregistered setting returns 404. When inheritance does not apply to the Organization, or the Primary Organization has not adopted the setting, a 200 response reports it in `status` and `reason`.
+        The response has one result for each key in `settingKeys`, in the order of the request, also when the request names a single key. A result holds `data` when the setting could be read. When the setting is not registered, or the caller does not hold its read permission, the result holds `error` instead, with `errorCode` SETTING_NOT_REGISTERED or SETTING_PERMISSION_REQUIRED, and the other settings are still read. When inheritance does not apply to the Organization, or the Primary Organization has not adopted a setting, `data` reports it in `status` and `reason`.
+
+        The caller must be able to access the Organization.
       operationId: enterpriseSettingsInheritance_getChildStatus
+      parameters:
+        - description: The logical keys of the settings to read, separated by commas. From 1 to 20 keys, each listed once.
+          in: query
+          name: settingKeys
+          required: true
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChildInheritanceStatus'
+                $ref: '#/components/schemas/ChildInheritanceStatusList'
         '400':
-          description: A malformed setting key returns `errorCode` INVALID_REQUEST. A malformed Organization id, or a session Organization header that differs from the path, is rejected before the request reaches the service, with a 400 that has no `errorCode`.
+          description: A setting key that is malformed or listed twice, or more than 20 keys, returns `errorCode` INVALID_REQUEST. A missing `settingKeys`, a malformed Organization id, or a session Organization header that differs from the path, is rejected before the request reaches the service, with a 400 that has no `errorCode`.
           content:
             application/json:
               schema:
@@ -18702,13 +18709,13 @@ paths:
         '401':
           $ref: '#/components/responses/trait_standardErrors_401'
         '403':
-          description: 'A service account, an Organization header from a caller that is not a session, or a caller without the `organizations` or `organizations.readonly` scope gets 403 with no `errorCode`, before the request reaches the service. `errorCode` SETTING_PERMISSION_REQUIRED: the caller does not hold the read permission of the setting.'
+          description: A service account, an Organization header from a caller that is not a session, or a caller without the `organizations` or `organizations.readonly` scope gets 403 with no `errorCode`, before the request reaches the service. A setting the caller cannot read is reported in its result, not with a 403.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorWithErrorCode'
         '404':
-          description: '`errorCode` ORGANIZATION_NOT_FOUND: the Organization does not exist or the caller is not a member of it. `errorCode` SETTING_NOT_REGISTERED: the setting is not registered.'
+          description: '`errorCode` ORGANIZATION_NOT_FOUND: the Organization does not exist or the caller is not a member of it. A setting that is not registered is reported in its result, not with a 404.'
           content:
             application/json:
               schema:
@@ -18723,7 +18730,7 @@ paths:
                 $ref: '#/components/schemas/Error'
       security:
         - x-api-key: []
-      summary: Get the inheritance governance of a setting for a Child Organization
+      summary: Get the inheritance governance of settings for a Child Organization
       tags:
         - Organizations
       x-scopes:
@@ -18734,18 +18741,20 @@ paths:
           label: Shell
           source: |-
             curl --request GET \
-              --url https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key} \
+              --url 'https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance?settingKeys=SOME_ARRAY_VALUE' \
               --header 'x-api-key: {API_KEY}'
         - lang: Python
           label: Python
           source: |-
             import requests
 
-            url = "https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key}"
+            url = "https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance"
+
+            querystring = {"settingKeys":"SOME_ARRAY_VALUE"}
 
             headers = {"x-api-key": "{API_KEY}"}
 
-            response = requests.request("GET", url, headers=headers)
+            response = requests.request("GET", url, headers=headers, params=querystring)
 
             print(response.text)
         - lang: Powershell
@@ -18753,7 +18762,20 @@ paths:
           source: |-
             $headers=@{}
             $headers.Add("x-api-key", "{API_KEY}")
-            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance/{setting_key}' -Method GET -Headers $headers
+            $response = Invoke-RestMethod -Uri 'https://console.jumpcloud.com/api/v2/organizations/{organization_id}/inheritance?settingKeys=SOME_ARRAY_VALUE' -Method GET -Headers $headers
+  /organizations/{organization_id}/inheritance/{setting_key}:
+    parameters:
+      - in: path
+        name: organization_id
+        required: true
+        schema:
+          type: string
+      - description: The logical key of a registered setting.
+        in: path
+        name: setting_key
+        required: true
+        schema:
+          type: string
     patch:
       description: |-
         This endpoint changes the inheritance state of one setting for one Child Organization, from the Child Organization's own context. OVERRIDDEN lets the Child Organization keep its own value; INHERITED returns it to the Primary Organization's value.
@@ -83922,10 +83944,6 @@ components:
       type: object
       description: The inheritance governance of one setting for one Child Organization. `configuration` is present only when `status` is CONFIGURED, and null otherwise.
       properties:
-        settingKey:
-          type: string
-        organizationId:
-          type: string
         supportedModes:
           type: array
           items:
@@ -83950,6 +83968,33 @@ components:
         canUpdateState:
           type: boolean
           description: A hint for the UI. It never grants access, and every update is authorized again.
+    ChildInheritanceStatusList:
+      type: object
+      description: The inheritance governance of the requested settings for one Child Organization, with one result for each setting key, in the order of the request.
+      additionalProperties: false
+      required:
+        - organizationId
+        - results
+      properties:
+        organizationId:
+          type: string
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChildInheritanceStatusResult'
+    ChildInheritanceStatusResult:
+      type: object
+      description: 'The result for one requested setting. `data` is present when the setting could be read. `error` is present instead when it could not: `errorCode` SETTING_NOT_REGISTERED (code 404) when the setting is not registered, or SETTING_PERMISSION_REQUIRED (code 403) when the caller does not hold the read permission of the setting. A field that does not apply is absent.'
+      additionalProperties: false
+      required:
+        - settingKey
+      properties:
+        settingKey:
+          type: string
+        data:
+          $ref: '#/components/schemas/ChildInheritanceStatus'
+        error:
+          $ref: '#/components/schemas/ErrorWithErrorCode'
     EnterpriseInheritanceCounts:
       description: Counts over every Child the caller can access, before filter and search.
       properties:
